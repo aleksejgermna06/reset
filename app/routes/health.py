@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify
+from flask import jsonify
 from flask_restx import Namespace, Resource
 from sqlalchemy import text
 from app import db

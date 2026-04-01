@@ -72,15 +72,19 @@ class Register(Resource):
         if User.query.filter_by(username=data['username']).first():
             return {'error': 'Username already exists'}, 409
 
-        user = User(
-            email=data['email'],
-            username=data['username'],
-            role=data.get('role', 'client')
-        )
-        user.set_password(data['password'])
+        try:
+            user = User(
+                email=data['email'],
+                username=data['username'],
+                role=data.get('role', 'client')
+            )
+            user.set_password(data['password'])
 
-        db.session.add(user)
-        db.session.commit()
+            db.session.add(user)
+            db.session.commit()
+        except ValueError as e:
+            db.session.rollback()
+            return {'error': str(e)}, 400
 
         profile = Profile(user_id=user.id)
         db.session.add(profile)
@@ -156,7 +160,6 @@ class Login(Resource):
 class RefreshToken(Resource):
     @auth_ns.expect(refresh_model)
     @auth_ns.response(200, 'Токен обновлен')
-    @auth_ns.response(401, 'Невалидный или истекший refresh token')
     def post(self):
         data = request.get_json()
         refresh_token = data.get('refresh_token')
@@ -173,7 +176,7 @@ class RefreshToken(Resource):
             decoded = decode_token(refresh_token, allow_expired=True)
             exp_timestamp = decoded.get('exp')
 
-            if exp_timestamp and datetime.utcnow().timestamp() > exp_timestamp:
+            if exp_timestamp and datetime.now().timestamp() >  exp_timestamp: #if exp_timestamp and datetime.utcnow().timestamp() > exp_timestamp:
                 user.clear_refresh_token()
                 db.session.commit()
                 return {'error': 'Refresh token expired'}, 401

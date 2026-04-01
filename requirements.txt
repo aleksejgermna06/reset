@@ -14,7 +14,11 @@ Flask-Cors==4.0.1
 python-dotenv==1.0.1
 gunicorn==22.0.0
 
-
+celery==5.4.0
+Pillow==10.4.0
+pytest==9.0.2
+boto3==1.35.99
+redis==5.0.8
 
 
 
