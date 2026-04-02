@@ -45,13 +45,11 @@ def test_register_error_email(client, payload):
 
 
 @pytest.mark.parametrize("duplicate_field, payload", [
-    #Почта уже занята
     ("email", {
         "email": "unique_detective@plants.com",
         "username": "another_user",
         "password": "Password123"
     }),
-    #Имя пользователя уже занято
     ("username", {
         "email": "completely_new@plants.com",
         "username": "plant_detective",

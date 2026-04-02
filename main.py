@@ -1,14 +1,15 @@
+import os
+
 from app import create_app
 
 app = create_app()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(
-        app,
-        host='0.0.0.0',
-        port=8080,
-        debug=True,
+        host=os.getenv("HOST", "0.0.0.0"),
+        port=int(os.getenv("PORT", "8080")),
+        debug=app.config.get("DEBUG", False),
         use_reloader=False,
     )
 

@@ -8,6 +8,7 @@ def make_celery() -> Celery:
         __name__,
         broker=os.getenv("CELERY_BROKER_URL", "memory://"),
         backend=os.getenv("CELERY_RESULT_BACKEND", "cache+memory://"),
+        include=["app.tasks.image_analysis"]
     )
 
     task_always_eager = os.getenv("CELERY_TASK_ALWAYS_EAGER", "true").lower() == "true"

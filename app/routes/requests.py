@@ -8,12 +8,17 @@ from flask_jwt_extended import get_jwt_identity, jwt_required
 from flask_restx import Namespace, Resource, fields
 
 from app import db
-from app.models.request import DiagnosticRequest, RequestPhoto
+from app.models.request_photo import RequestPhoto
+from app.models.diagnostic_request import DiagnosticRequest
 from app.tasks.image_analysis import process_request_photo
 from app.utils.time import utc_now
 
 from app.utils.s3_storage import upload_fileobj_to_s3
 
+from app.models.enums import PaymentStatus, PhotoMlStatus, RequestStatus
+from app.schemas.requests import CreateRequestJsonBody
+from app.schemas.validation import format_validation_error
+from pydantic import ValidationError
 requests_ns = Namespace("requests", description="Заявки на диагностику")
 
 
@@ -108,10 +113,16 @@ class RequestsCollection(Resource):
             care_conditions = {k: v for k, v in care_conditions.items() if v is not None}
 
         else:
-            data = flask_request.get_json(silent=True) or {}
-            description = data.get("description")
-            care_conditions = _parse_care_conditions(data.get("care_conditions"))
-            photos_payload = data.get("photos") or []
+            try:
+                json_body = CreateRequestJsonBody.model_validate(
+                    flask_request.get_json(silent=True) or {}
+                )
+            except ValidationError as e:
+                return {"error": format_validation_error(e)}, 400
+
+            description = json_body.description
+            care_conditions = _parse_care_conditions(json_body.care_conditions)
+            photos_payload = json_body.photos or []
 
         if not description:
             return {"error": "description is required", "received_form": list(flask_request.form.keys())}, 400
@@ -142,7 +153,7 @@ class RequestsCollection(Resource):
             for idx, f in enumerate(files):
                 if not f:
                     continue
-                photo_obj = _save_multipart_photo(f, request_id=req_model.id, index=idx, upload_dir=upload_dir)
+                photo_obj = _save_multipart_photo(f, request_id=req_model.id, index=idx, user_id=_get_user_id())
                 db.session.add(photo_obj)
                 photos.append(photo_obj)
 
@@ -171,7 +182,11 @@ class RequestsCollection(Resource):
                     thumbnail_url=thumbnail_url,
                     is_main=is_main,
                     uploaded_at=utc_now(),
-                    ml_status="pending" if not thumbnail_url else "processing",
+                    ml_status=(
+                        PhotoMlStatus.PENDING
+                        if not thumbnail_url
+                        else PhotoMlStatus.PROCESSING
+                    ),
                 )
                 db.session.add(photo_obj)
                 photos.append(photo_obj)

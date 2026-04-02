@@ -2,8 +2,8 @@ from app import db
 from app.utils.time import utc_now
 
 import bcrypt
-
-
+from sqlalchemy import Enum as SAEnum
+from app.models.enums import UserRole, enum_values
 import re
 from sqlalchemy.orm import validates
 
@@ -15,9 +15,9 @@ class User(db.Model):
     username = db.Column(db.String(100), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(
-        db.Enum("client", "expert", "admin", name="user_role_enum"),
+        SAEnum(UserRole, name="user_role_enum", values_callable=enum_values),
         nullable=False,
-        default="client",
+        default=UserRole.CLIENT,
     )
     is_verified = db.Column(db.Boolean, default=False, nullable=False)
     created_at = db.Column(db.DateTime, default=utc_now)
@@ -49,7 +49,6 @@ class User(db.Model):
         if not any(char.isupper() for char in password):
             raise ValueError("Password must contain at least one uppercase letter")
 
-        # ДОБАВЬТЕ ЭТО:
         if not any(char.islower() for char in password):
             raise ValueError("Password must contain at least one lowercase letter")
 

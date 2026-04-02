@@ -9,7 +9,6 @@ def utc_now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 def _safe_make_jpg(img: Image.Image) -> Image.Image:
-    # Convert to RGB for consistent JPEG encoding.
     if img.mode not in ("RGB",):
         return img.convert("RGB")
     return img
@@ -44,7 +43,6 @@ def create_web_compressed(
 
 
 def nsfw_check_stub(_image_path: str) -> bool:
-    # TODO: Replace with real NSFW / content moderation model.
     return False
 
 
@@ -52,10 +50,6 @@ def analyze_primary_diseases_stub(
     image_path: str,
     care_conditions: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[str], str]:
-    """
-    Lightweight placeholder "ML" analysis.
-    Returns (primary_diseases, short_report).
-    """
     with Image.open(image_path) as img:
         img = _safe_make_jpg(img)
         small = img.resize((64, 64), Image.Resampling.BILINEAR)
@@ -84,7 +78,6 @@ def analyze_primary_diseases_stub(
         report_parts.append("Для более точного вывода требуется фото листьев ближе и при хорошем освещении.")
 
     if care_conditions:
-        # care_conditions is free-form; keep it short.
         for k in ("light", "watering", "soil", "полив", "свет", "грунт"):
             if k in care_conditions and care_conditions[k]:
                 report_parts.append(f"Условия от клиента ({k}): {care_conditions[k]}")

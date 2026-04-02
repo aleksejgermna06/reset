@@ -11,49 +11,22 @@ from datetime import datetime, timedelta
 from app import db
 from app.models.user import User, Profile
 
-auth_ns = Namespace('auth', description='Аутентификация и управление пользователями')
-
-register_model = auth_ns.model('Register', {
-    'email': fields.String(required=True, description='Email пользователя'),
-    'username': fields.String(required=True, description='Имя пользователя'),
-    'password': fields.String(required=True, description='Пароль'),
-    'role': fields.String(description='Роль', enum=['client', 'expert', 'admin'], default='client')
-})
-
-login_model = auth_ns.model('Login', {
-    'login': fields.String(required=True, description='Email или имя пользователя'),
-    'password': fields.String(required=True, description='Пароль')
-})
-
-refresh_model = auth_ns.model('Refresh', {
-    'refresh_token': fields.String(required=True, description='Refresh токен')
-})
-
-profile_update_model = auth_ns.model('ProfileUpdate', {
-    'full_name': fields.String(description='Полное имя'),
-    'phone': fields.String(description='Телефон'),
-    'avatar': fields.String(description='URL аватара'),
-    'bio': fields.String(description='О себе')
-})
-
-user_model = auth_ns.model('User', {
-    'id': fields.Integer,
-    'email': fields.String,
-    'username': fields.String,
-    'role': fields.String,
-    'is_verified': fields.Boolean,
-    'created_at': fields.String
-})
-
-token_response_model = auth_ns.model('TokenResponse', {
-    'access_token': fields.String,
-    'refresh_token': fields.String,
-    'token_type': fields.String,
-    'access_expires_in': fields.Integer,
-    'refresh_expires_in': fields.Integer,
-    'user': fields.Nested(user_model)
-})
-
+from app.routes.auth_ns import (
+    auth_ns,
+    login_model,
+    profile_update_model,
+    register_model,
+    token_response_model,
+    user_model,
+)
+from app.schemas.auth import LoginBody, ProfileUpdateBody, RegisterBody
+from app.schemas.validation import format_validation_error
+from app.services.user_service import UserService
+from pydantic import ValidationError
+from app import db
+from app.models.enums import UserRole
+from app.models.user import User
+from app.repositories.user_repository import UserRepository
 
 @auth_ns.route('/register')
 class Register(Resource):
@@ -61,45 +34,30 @@ class Register(Resource):
     @auth_ns.response(201, 'Пользователь создан', user_model)
     @auth_ns.response(409, 'Пользователь уже существует')
     def post(self):
-        data = request.get_json()
-
-        if not data.get('email') or not data.get('username') or not data.get('password'):
-            return {'error': 'Email, username and password are required'}, 400
-
-        if User.query.filter_by(email=data['email']).first():
-            return {'error': 'Email already exists'}, 409
-
-        if User.query.filter_by(username=data['username']).first():
-            return {'error': 'Username already exists'}, 409
-
         try:
-            user = User(
-                email=data['email'],
-                username=data['username'],
-                role=data.get('role', 'client')
+            body = RegisterBody.model_validate(request.get_json() or {})
+        except ValidationError as e:
+            return {"error": format_validation_error(e)}, 400
+
+        service = UserService()
+        try:
+            _user, payload = service.register(
+                email=body.email,
+                username=body.username,
+                password=body.password,
+                role=body.role,
             )
-            user.set_password(data['password'])
-
-            db.session.add(user)
-            db.session.commit()
         except ValueError as e:
-            db.session.rollback()
-            return {'error': str(e)}, 400
-
-        profile = Profile(user_id=user.id)
-        db.session.add(profile)
-        db.session.commit()
+            msg = str(e)
+            if msg == "EMAIL_EXISTS":
+                return {"error": "Email already exists"}, 409
+            if msg == "USERNAME_EXISTS":
+                return {"error": "Username already exists"}, 409
+            return {"error": msg}, 400
 
         return {
-            'message': 'User created successfully',
-            'user': {
-                'id': user.id,
-                'email': user.email,
-                'username': user.username,
-                'role': user.role,
-                'is_verified': user.is_verified,
-                'created_at': user.created_at.isoformat()
-            }
+            "message": "User created successfully",
+            "user": payload,
         }, 201
 
 
@@ -153,54 +111,6 @@ class Login(Resource):
                 'role': user.role,
                 'is_verified': user.is_verified
             }
-        }, 200
-
-
-@auth_ns.route('/refresh')
-class RefreshToken(Resource):
-    @auth_ns.expect(refresh_model)
-    @auth_ns.response(200, 'Токен обновлен')
-    def post(self):
-        data = request.get_json()
-        refresh_token = data.get('refresh_token')
-
-        if not refresh_token:
-            return {'error': 'Refresh token required'}, 400
-
-        user = User.query.filter_by(refresh_token=refresh_token).first()
-
-        if not user:
-            return {'error': 'Invalid refresh token'}, 401
-
-        try:
-            decoded = decode_token(refresh_token, allow_expired=True)
-            exp_timestamp = decoded.get('exp')
-
-            if exp_timestamp and datetime.now().timestamp() >  exp_timestamp: #if exp_timestamp and datetime.utcnow().timestamp() > exp_timestamp:
-                user.clear_refresh_token()
-                db.session.commit()
-                return {'error': 'Refresh token expired'}, 401
-
-        except Exception:
-            user.clear_refresh_token()
-            db.session.commit()
-            return {'error': 'Invalid refresh token'}, 401
-
-        additional_claims = {
-            'role': user.role,
-            'user_id': user.id
-        }
-
-        new_access_token = create_access_token(
-            identity=str(user.id),
-            additional_claims=additional_claims,
-            expires_delta=timedelta(minutes=15)
-        )
-
-        return {
-            'access_token': new_access_token,
-            'token_type': 'Bearer',
-            'expires_in': 900
         }, 200
 
 

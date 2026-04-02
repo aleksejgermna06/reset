@@ -6,7 +6,9 @@ from PIL import UnidentifiedImageError
 
 from app import db, create_app
 from app.celery_app import celery
-from app.models.request import DiagnosticRequest, RequestPhoto
+from app.models.request_photo import RequestPhoto
+from app.models.diagnostic_request import DiagnosticRequest
+from app.models.enums import PhotoMlStatus
 from app.utils.photo_processing import (
     analyze_primary_diseases_stub,
     create_thumbnail,
@@ -98,7 +100,7 @@ def process_request_photo(self, photo_id: int) -> None:
             return
 
         try:
-            photo.ml_status = "processing"
+            photo.ml_status = PhotoMlStatus.PROCESSING
             db.session.commit()
 
             request: DiagnosticRequest = photo.request or DiagnosticRequest.query.get(photo.request_id)
@@ -146,7 +148,7 @@ def process_request_photo(self, photo_id: int) -> None:
                 photo.s3_url = web_url
             photo.primary_diseases = primary_diseases
             photo.analysis_report = analysis_report
-            photo.ml_status = "done"
+            photo.ml_status = PhotoMlStatus.DONE
 
             try:
                 os.remove(raw_path)
@@ -156,12 +158,12 @@ def process_request_photo(self, photo_id: int) -> None:
             db.session.commit()
 
         except UnidentifiedImageError:
-            photo.ml_status = "failed"
+            photo.ml_status = PhotoMlStatus.FAILED
             photo.analysis_report = "Невозможно распознать изображение (невалидный формат/повреждение)."
             db.session.commit()
             return
         except Exception as e:
-            photo.ml_status = "failed"
+            photo.ml_status = PhotoMlStatus.FAILED
             photo.analysis_report = f"Ошибка обработки изображения: {str(e)}"
             db.session.commit()
             raise

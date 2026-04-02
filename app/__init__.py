@@ -1,8 +1,8 @@
-from flask import Flask
+from flask import Flask, Blueprint
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 
-from app.config import DevelopmentConfig, ProdConfig, TestingConfig
+from app.config import Config
 from flask_jwt_extended import JWTManager
 from flask_restx import Api
 
@@ -12,6 +12,7 @@ db = SQLAlchemy()
 migrate = Migrate()
 jwt = JWTManager()
 
+api_bp = Blueprint("api_v1", __name__, url_prefix="/api/v1")
 
 api = Api(
     title='Detective for Plants API',
@@ -33,37 +34,25 @@ api = Api(
 
 
 
-def create_app(config_name = "development"):
-    app = Flask(__name__)
+def create_app(config_object=None):
+    flask_app = Flask(__name__)
 
-    configs = {
-        "development": DevelopmentConfig,
-        "production": ProdConfig,
-        "testing": TestingConfig
-    }
+    if config_object is not None:
+        flask_app.config.from_object(config_object)
+    else:
+        flask_app.config.from_object(Config)
 
-    config_obj = configs.get(config_name, DevelopmentConfig)
-    app.config.from_object(config_obj)
+    db.init_app(flask_app)
+    migrate.init_app(flask_app, db)
+    jwt.init_app(flask_app)
 
-    #if config_name == "development":
-    #    app.config.from_object(DevelopmentConfig)
-    #else:
-    #    app.config.from_object(ProdConfig)
+    api.init_app(api_bp)
 
-    db.init_app(app)
-    migrate.init_app(app,db)
-    jwt.init_app(app)
-    api.init_app(app)
+    from app.routes.register import register_api_namespaces
 
-    from app.models.user import User, Profile
-    from app.routes.health import health_ns
-    from app.routes.auth import auth_ns
-    from app.routes.requests import requests_ns
-    from app.routes.uploads import uploads_ns
+    register_api_namespaces(api)
+    flask_app.register_blueprint(api_bp)
 
-    api.add_namespace(auth_ns, path='/auth')
-    api.add_namespace(health_ns, path='/health')
-    api.add_namespace(requests_ns, path="/api/v1/requests")
-    api.add_namespace(uploads_ns, path="/uploads")
+    import app.models
 
-    return app
+    return flask_app
