@@ -32,3 +32,32 @@ class PhotoMlStatus(str, Enum):
 
 def enum_values(enum_cls):
     return [e.value for e in enum_cls]
+
+
+class TrackerStatus(str, Enum):
+    PENDING = "pending"
+    COMPLETED = "completed"
+    SKIPPED = "skipped"
+
+
+class NotificationType(str, Enum):
+    IN_APP = "in_app"
+    EMAIL = "email"
+    PUSH = "push"
+
+
+class TransactionType(str, Enum):
+    INCOME = "income"
+    WITHDRAWAL = "withdrawal"
+    REFUND = "refund"
+
+
+class TransactionStatus(str, Enum):
+    PENDING = "pending"
+    COMPLETED = "completed"
+
+
+class ResponseStatus(str, Enum):
+    PENDING = "pending"
+    ACCEPTED = "accepted"
+    DECLINED = "declined"

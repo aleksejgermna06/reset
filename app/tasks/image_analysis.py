@@ -6,8 +6,10 @@ from PIL import UnidentifiedImageError
 
 from app import db, create_app
 from app.celery_app import celery
+from app.core.error_handlers.error_code import ErrorCode
+from app.core.error_handlers.service_error import ServiceError
 from app.models.request_photo import RequestPhoto
-from app.models.diagnostic_request import DiagnosticRequest
+from app.models.request import Request
 from app.models.enums import PhotoMlStatus
 from app.utils.photo_processing import (
     analyze_primary_diseases_stub,
@@ -24,36 +26,6 @@ from app.utils.s3_storage import (
 )
 
 
-def _uploads_dir() -> str:
-    return os.getenv("UPLOAD_DIR", os.path.join(os.path.dirname(__file__), "..", "..", "uploads"))
-
-
-def ensure_directories():
-    upload_dir = _uploads_dir()
-    subdirs = [
-        upload_dir,
-        os.path.join(upload_dir, 'raw', 'requests'),
-        os.path.join(upload_dir, 'thumbnails', 'requests'),
-        os.path.join(upload_dir, 'web', 'requests'),
-    ]
-    for dir_path in subdirs:
-        os.makedirs(dir_path, exist_ok=True)
-
-
-def _url_to_fs_path(url: str) -> str:
-    if not url:
-        raise ValueError("Empty url")
-
-    upload_prefix = "/uploads/"
-    if url.startswith(upload_prefix):
-        rel = url[len(upload_prefix) :]
-        return os.path.join(_uploads_dir(), rel)
-    if url.startswith("uploads/"):
-        rel = url[len("uploads/") :]
-        return os.path.join(_uploads_dir(), rel)
-    return os.path.join(_uploads_dir(), url)
-
-
 def _download_image_source(url: str) -> Tuple[str, Optional[Tuple[str, str]]]:
     bucket, key = parse_s3_url(url)
     if bucket and key:
@@ -61,17 +33,7 @@ def _download_image_source(url: str) -> Tuple[str, Optional[Tuple[str, str]]]:
         tmp.close()
         s3_client().download_file(bucket, key, tmp.name)
         return tmp.name, (bucket, key)
-    return _url_to_fs_path(url), None
-
-
-def _derive_output_urls(request_id: int, file_stem: str) -> Tuple[str, str, str, str]:
-    thumb_path = os.path.join(_uploads_dir(), f"thumbnails/requests/{request_id}/{file_stem}_thumb.jpg")
-    web_path = os.path.join(_uploads_dir(), f"web/requests/{request_id}/{file_stem}_web.jpg")
-
-    thumb_url = f"/uploads/thumbnails/requests/{request_id}/{file_stem}_thumb.jpg"
-    web_url = f"/uploads/web/requests/{request_id}/{file_stem}_web.jpg"
-
-    return thumb_path, web_path, thumb_url, web_url
+    raise ServiceError(code=ErrorCode.S3_ONLY)
 
 
 def _upload_processed_to_s3(request_id: int, file_stem: str, thumb_path: str, web_path: str) -> Tuple[str, str]:
@@ -93,8 +55,6 @@ def _upload_processed_to_s3(request_id: int, file_stem: str, thumb_path: str, we
 )
 def process_request_photo(self, photo_id: int) -> None:
     with create_app().app_context():
-        ensure_directories()
-
         photo: Optional[RequestPhoto] = RequestPhoto.query.get(photo_id)
         if not photo:
             return
@@ -103,7 +63,7 @@ def process_request_photo(self, photo_id: int) -> None:
             photo.ml_status = PhotoMlStatus.PROCESSING
             db.session.commit()
 
-            request: DiagnosticRequest = photo.request or DiagnosticRequest.query.get(photo.request_id)
+            request: Request = photo.request or Request.query.get(photo.request_id)
             care_conditions = request.care_conditions if request else None
 
             raw_path, source_object = _download_image_source(photo.s3_url)
@@ -113,10 +73,13 @@ def process_request_photo(self, photo_id: int) -> None:
             raw_filename = os.path.basename(raw_path)
             file_stem, _ext = os.path.splitext(raw_filename)
 
-            thumb_path, web_path, thumb_url, web_url = _derive_output_urls(
-                request_id=photo.request_id,
-                file_stem=file_stem,
-            )
+            thumb_tmp = tempfile.NamedTemporaryFile(suffix="_thumb.jpg", delete=False)
+            thumb_path = thumb_tmp.name
+            thumb_tmp.close()
+
+            web_tmp = tempfile.NamedTemporaryFile(suffix="_web.jpg", delete=False)
+            web_path = web_tmp.name
+            web_tmp.close()
 
             create_thumbnail(raw_path, thumb_path)
 
@@ -134,24 +97,28 @@ def process_request_photo(self, photo_id: int) -> None:
                 primary_diseases = ["Нецелевой/невалидный контент (NSFW предположительно)"]
                 analysis_report = "Обнаружены признаки нецелевого/невалидного контента; требуется ручная проверка."
 
-            if source_object:
-                uploaded_thumb_url, uploaded_web_url = _upload_processed_to_s3(
-                    request_id=photo.request_id,
-                    file_stem=file_stem,
-                    thumb_path=thumb_path,
-                    web_path=web_path,
-                )
-                photo.thumbnail_url = uploaded_thumb_url
-                photo.s3_url = uploaded_web_url
-            else:
-                photo.thumbnail_url = thumb_url
-                photo.s3_url = web_url
+            uploaded_thumb_url, uploaded_web_url = _upload_processed_to_s3(
+                request_id=photo.request_id,
+                file_stem=file_stem,
+                thumb_path=thumb_path,
+                web_path=web_path,
+            )
+            photo.thumbnail_url = uploaded_thumb_url
+            photo.s3_url = uploaded_web_url
             photo.primary_diseases = primary_diseases
             photo.analysis_report = analysis_report
             photo.ml_status = PhotoMlStatus.DONE
 
             try:
                 os.remove(raw_path)
+            except OSError:
+                pass
+            try:
+                os.remove(thumb_path)
+            except OSError:
+                pass
+            try:
+                os.remove(web_path)
             except OSError:
                 pass
 

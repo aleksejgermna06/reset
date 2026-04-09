@@ -6,7 +6,7 @@ from app.utils.time import utc_now
 from sqlalchemy.dialects.postgresql import JSONB
 
 
-class DiagnosticRequest(db.Model):
+class Request(db.Model):
 
     __tablename__ = "requests"
 
@@ -58,6 +58,8 @@ class DiagnosticRequest(db.Model):
         cascade="all, delete-orphan",
         lazy="selectin",
     )
+
+    responses = db.relationship("ExpertResponse", back_populates="request", cascade="all, delete-orphan")
 
     def to_dict(self, include_photos: bool = False) -> dict:
         status = self.status.value if isinstance(self.status, RequestStatus) else self.status

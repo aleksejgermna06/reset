@@ -35,8 +35,6 @@ class Config:
 
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
 
-    UPLOAD_DIR = os.getenv("UPLOAD_DIR", os.path.join(os.getcwd(), "uploads"))
-
     S3_ENDPOINT_URL = os.getenv("S3_ENDPOINT_URL", "http://minio:9000")
     S3_PUBLIC_ENDPOINT = os.getenv("S3_PUBLIC_ENDPOINT", "http://localhost:9000")
     S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY", "minioadmin")

@@ -59,15 +59,20 @@ def analyze_primary_diseases_stub(
     primary: List[str] = []
     report_parts: List[str] = []
 
-    if avg_g < 70:
-        primary.append("Дефицит света (предположительно)")
-        report_parts.append("По визуальным признакам зелёная часть растения выглядит ослабленной.")
-    if avg_r > avg_g + 20:
-        primary.append("Стресс растения / возможное ухудшение условий (предположительно)")
-        report_parts.append("Отмечается повышенная доля тёплых тонов на изображении.")
-    if avg_b > avg_g + 20:
-        primary.append("Возможное переувлажнение/холодный стресс (предположительно)")
-        report_parts.append("Доминируют холодные оттенки; возможно, условия полива/температуры неблагоприятны.")
+
+    if avg_g > avg_r and avg_g > avg_b:
+        report_parts.append("Растение выглядит преимущественно зеленым.")
+    else:
+        primary.append("Обнаружено изменение пигментации")
+        if avg_r > avg_g:
+            primary.append("Пожелтение/Хлороз")
+            report_parts.append("Наблюдается преобладание желтых или бурых оттенков.")
+        if avg_b > avg_g:
+            primary.append("Признаки переохлаждения")
+            report_parts.append("Замечены нетипичные холодные тона.")
+    if (avg_r + avg_g + avg_b) / 3 < 50:
+        primary.append("Слишком темное фото")
+        report_parts.append("Низкая освещенность мешает анализу.")
 
     if not primary:
         primary = ["Не удалось уверенно определить заболевание по этому фото (предварительно)"]

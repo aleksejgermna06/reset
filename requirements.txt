@@ -21,6 +21,8 @@ pytest==9.0.2
 boto3==1.35.99
 redis==5.0.8
 
+injector==0.22.0
+flask-injector==0.15.0
 
 
 

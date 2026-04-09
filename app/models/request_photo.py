@@ -10,7 +10,7 @@ class RequestPhoto(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    request_id = db.Column(
+    diagnostic_request_id = db.Column(
         db.Integer,
         db.ForeignKey("requests.id", ondelete="CASCADE"),
         nullable=False,
@@ -36,7 +36,11 @@ class RequestPhoto(db.Model):
     primary_diseases = db.Column(JSONB, nullable=True)
     analysis_report = db.Column(db.Text, nullable=True)
 
-    request = db.relationship("DiagnosticRequest", back_populates="photos")
+    request = db.relationship("Request", back_populates="photos")
+
+    @property
+    def url(self) -> str:
+        return self.s3_url
 
     def to_dict(self) -> dict:
         ml = self.ml_status.value if isinstance(self.ml_status, PhotoMlStatus) else self.ml_status

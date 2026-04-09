@@ -7,3 +7,4 @@ def format_validation_error(exc: ValidationError) -> str:
         loc = ".".join(str(x) for x in err.get("loc", ()))
         parts.append(f"{loc}: {err.get('msg', 'invalid')}")
     return "; ".join(parts) if parts else "Validation failed"
+
