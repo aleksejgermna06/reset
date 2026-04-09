@@ -31,7 +31,7 @@ class LoginBody(BaseModel):
     password: str = Field(..., min_length=1)
 
 
-class ProfileUpdateBody(BaseModel):
+class ProfileBody(BaseModel):
     full_name: Optional[str] = None
     phone: Optional[str] = None
     avatar: Optional[str] = None
@@ -59,7 +59,7 @@ class UserFullResponse(BaseModel):
     username: str
     role: UserRole
     is_verified: bool
-    profile: Optional[ProfileUpdateBody] = None
+    profile: Optional[ProfileBody] = None
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -22,16 +22,6 @@ login_model = auth_ns.model(
     },
 )
 
-profile_update_model = auth_ns.model(
-    "ProfileUpdate",
-    {
-        "full_name": fields.String(required=False),
-        "phone": fields.String(required=False),
-        "avatar": fields.String(required=False),
-        "bio": fields.String(required=False),
-    },
-)
-
 token_response_model = auth_ns.model(
     "TokenResponse",
     {

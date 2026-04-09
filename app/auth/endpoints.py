@@ -8,7 +8,6 @@ from app.auth.service import UserService
 from app.auth.schemas import (
     register_model,
     login_model,
-    profile_update_model,
     token_response_model,
     user_model,
     auth_ns,
@@ -74,37 +73,6 @@ class Logout(Resource):
     def post(self):
         self._auth.logout_user(get_current_user_id())
         return {"message": "Successfully logged out"}, 200
-
-
-@auth_ns.route("/me")
-class CurrentUser(Resource):
-    @inject
-    def __init__(self, auth_service: UserService, *args, **kwargs):
-        self._auth = auth_service
-        super().__init__(*args, **kwargs)
-
-    @jwt_required()
-    @auth_ns.response(200, "Информация о пользователе")
-    def get(self):
-        return self._auth.get_me_payload(get_current_user_id()), 200
-
-
-@auth_ns.route("/profile")
-class UpdateProfile(Resource):
-    @inject
-    def __init__(self, auth_service: UserService, *args, **kwargs):
-        self._auth = auth_service
-        super().__init__(*args, **kwargs)
-
-    @jwt_required()
-    @auth_ns.expect(profile_update_model)
-    @auth_ns.response(200, "Профиль обновлен")
-    def put(self):
-        profile = self._auth.update_user_profile(
-            user_id=get_current_user_id(),
-            data=request.get_json() or {},
-        )
-        return profile.model_dump(), 200
 
 
 @refresh_ns.route("")
