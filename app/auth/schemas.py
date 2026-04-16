@@ -1,7 +1,6 @@
 from flask_restx import Namespace, fields
 
 auth_ns = Namespace("auth", description="Аутентификация и профиль")
-refresh_ns = Namespace("refresh", description="Обновление токена")
 
 
 register_model = auth_ns.model(
@@ -45,3 +44,10 @@ user_model = auth_ns.model(
 )
 
 
+change_password_model = auth_ns.model(
+    "ChangePassword",
+    {
+        "current_password": fields.String(required=True),
+        "new_password": fields.String(required=True)
+    }
+)

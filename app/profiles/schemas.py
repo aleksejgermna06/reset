@@ -13,5 +13,11 @@ profile_update_model = profiles_ns.model(
     },
 )
 
+verify_code_model = profiles_ns.model(
+    "VerifyCode",
+    {
+        "code": fields.String(required=True, min_length=8, max_length=8, description="8-значный код верификации")
+    }
+)
 
 

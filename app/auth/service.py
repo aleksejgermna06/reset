@@ -79,3 +79,19 @@ class UserService:
         self._users.commit()
 
         return tokens
+
+    def change_password(self, user_id: int, current_password: str, new_password: str) -> dict:
+        user = self._users.find_by_id(user_id)
+        if not user:
+            raise ServiceError(code=ErrorCode.USER_NOT_FOUND)
+
+        if not user.check_password(current_password):
+            raise ServiceError(code=ErrorCode.INVALID_CREDENTIALS)
+
+        if len(new_password) < 6:
+            raise ServiceError(code=ErrorCode.VALIDATION_ERROR, message="Password must be at least 6 characters")
+
+        user.set_password(new_password)
+        self._users.commit()
+
+        return {"message": "Password changed successfully"}
