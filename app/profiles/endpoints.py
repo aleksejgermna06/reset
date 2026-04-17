@@ -38,38 +38,39 @@ class UserProfileMe(Resource):
 
 
 @profiles_ns.route("/verify/send")
-@profiles_ns.route("/verify")
-class VerificationHandler(Resource):
+class VerificationSend(Resource):
     @inject
-    def __init__(self, auth_service: UserProfile, **kwargs):
-        self._auth = auth_service
+    def __init__(self, profile_service: UserProfile, **kwargs):
+        self._profile_service = profile_service
         super().__init__(**kwargs)
 
-    def post(self):
-        path = request.path
-
-        if path.endswith('/verify/send'):
-            return self._send_verification()
-
-        elif path.endswith('/verify'):
-            return self._verify_email()
-
-        return {"message": "Endpoint not found"}, 404
-
     @jwt_required()
-    def _send_verification(self):
-        result = self._auth.send_verification_email(
+    @profiles_ns.response(200, 'Код подтверждения отправлен')
+    @profiles_ns.response(401, 'Требуется авторизация')
+    def post(self):
+        result = self._profile_service.send_verification_email(
             user_id=get_current_user_id()
         )
         return result, 200
 
-    @profiles_ns.expect(verify_code_model)
+
+@profiles_ns.route("/verify")
+class VerificationConfirm(Resource):
+    @inject
+    def __init__(self, profile_service: UserProfile, **kwargs):
+        self._profile_service = profile_service
+        super().__init__(**kwargs)
+
     @jwt_required()
-    def _verify_email(self):
+    @profiles_ns.expect(verify_code_model)
+    @profiles_ns.response(200, 'Email подтвержден')
+    @profiles_ns.response(400, 'Неверный код')
+    @profiles_ns.response(401, 'Требуется авторизация')
+    def post(self):
         data = request.get_json() or {}
         code = data.get('code')
 
-        result = self._auth.verify_email(
+        result = self._profile_service.verify_email(
             user_id=get_current_user_id(),
             code=code
         )

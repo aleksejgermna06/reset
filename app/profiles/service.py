@@ -11,8 +11,9 @@ from app.tasks.mail_push_sms import EmailService
 
 class UserProfile:
     @inject
-    def __init__(self, users: UserRepository):
+    def __init__(self, users: UserRepository, expert_service: ExpertService):
         self._users = users
+        self._expert_service = expert_service
 
 
     def update_user_profile(self, user_id: int, data: dict) -> ProfileUpdateBody:
@@ -37,7 +38,7 @@ class UserProfile:
 
         payload = UserFullResponse.model_validate(user).model_dump()
         if user.role == UserRole.EXPERT:
-            stats = ExpertService.get_expert_stats(user)
+            stats = self._expert_service.get_expert_stats(user.id)
             if stats is not None:
                 payload["expert_stats"] = stats
         return payload
