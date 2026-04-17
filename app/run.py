@@ -8,14 +8,15 @@ from flask_restx import Api
 
 
 from flask_injector import FlaskInjector
-from injector import singleton
 from app.configure import configure
+import os
+from flask_mail import Mail
+from app.frontend.routers import frontend_bp
 
 db = SQLAlchemy()
 migrate = Migrate()
 jwt = JWTManager()
-
-api_bp = Blueprint("api_v1", __name__, url_prefix="/api/v1")
+mail = Mail()
 
 api = Api(
     title='Detective for Plants API',
@@ -34,28 +35,6 @@ api = Api(
 )
 
 
-# def configure(binder):
-#     from app.auth.repository import UserRepository
-#     from app.auth.service import UserService
-#     from app.expert.service import ExpertService
-#     from app.health.service import HealthService
-#     from app.requests.repository import RequestRepository
-#     from app.requests.service import PhotoService, RequestService
-#     from app.uploads.service import UploadService
-#
-#     binder.bind(UserRepository, to=UserRepository, scope=singleton)
-#     #binder.bind(RequestRepository, to=RequestRepository, scope=singleton)
-#     binder.bind(UserService, to=UserService, scope=singleton)
-#     binder.bind(RequestService, to=RequestService, scope=singleton)
-#     binder.bind(ExpertService, to=ExpertService, scope=singleton)
-#     binder.bind(HealthService, to=HealthService, scope=singleton)
-#     binder.bind(UploadService, to=UploadService, scope=singleton)
-#     binder.bind(RequestRepository, to=lambda i: RequestRepository(db.session))
-#     binder.bind(SQLAlchemy, to=db, scope=singleton)
-#     binder.bind(PhotoService, to=PhotoService, scope=singleton)
-
-
-
 def create_app(config_object=None):
     flask_app = Flask(__name__)
 
@@ -68,6 +47,7 @@ def create_app(config_object=None):
     migrate.init_app(flask_app, db)
     jwt.init_app(flask_app)
 
+    api_bp = Blueprint("api_v1", __name__, url_prefix="/api/v1")
     from app.core.dependencies import register_api_namespaces
     from app.core.error_handlers.error_handlers import register_error_handlers
 
@@ -76,8 +56,17 @@ def create_app(config_object=None):
 
     api.init_app(api_bp)
 
+    flask_app.config['MAIL_SERVER'] = os.environ.get('MAIL_SERVER')
+    flask_app.config['MAIL_PORT'] = int(os.environ.get('MAIL_PORT', 587))
+    flask_app.config['MAIL_USE_TLS'] = os.environ.get('MAIL_USE_TLS', 'True').lower() == 'true'
+    flask_app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
+    flask_app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
+    flask_app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_DEFAULT_SENDER')
+
+    mail.init_app(flask_app)
 
     flask_app.register_blueprint(api_bp)
+    flask_app.register_blueprint(frontend_bp)
 
     import app.models
 
