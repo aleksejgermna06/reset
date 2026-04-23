@@ -54,27 +54,6 @@ def build_object_key(user_id: int, filename: str, prefix: str = "raw/requests") 
     return f"{prefix}/{user_id}/{uuid.uuid4().hex}_{safe_name}"
 
 
-def generate_presigned_put(filename: str, user_id: int, content_type: Optional[str] = None) -> dict:
-    cfg = s3_settings()
-    client = s3_client()
-    object_key = build_object_key(user_id=user_id, filename=filename)
-    params = {"Bucket": cfg["bucket"], "Key": object_key}
-    if content_type:
-        params["ContentType"] = content_type
-    upload_url = client.generate_presigned_url(
-        "put_object",
-        Params=params,
-        ExpiresIn=cfg["expires"],
-        HttpMethod="PUT",
-    )
-    return {
-        "upload_url": upload_url,
-        "object_key": object_key,
-        "s3_url": f"s3://{cfg['bucket']}/{object_key}",
-        "public_url": build_public_url(cfg["bucket"], object_key),
-        "expires_in": cfg["expires"],
-    }
-
 
 def parse_s3_url(value: str) -> Tuple[Optional[str], Optional[str]]:
     if not value:
@@ -119,3 +98,39 @@ def upload_fileobj_to_s3(file_obj, user_id: int, filename: str) -> str:
 
     return f"s3://{cfg['bucket']}/{object_key}"
 
+
+def build_public_url_from_s3_url(s3_url: str) -> str:
+    bucket, key = parse_s3_url(s3_url)
+    if bucket and key:
+        public_url = build_public_url(bucket, key)
+        if public_url.startswith(('http://', 'https://')):
+            return public_url
+    return "/test_data/img_1.png"
+
+
+def delete_file_from_s3(key: str) -> bool:
+    cfg = s3_settings()
+    client = s3_client()
+
+    try:
+        client.delete_object(Bucket=cfg["bucket"], Key=key)
+        return True
+    except ClientError as e:
+        raise Exception(f"Ошибка удаления из S3: {e}")
+
+
+def generate_presigned_get(object_key: str, expires_in: int = 3600) -> str:
+    """Генерирует presigned URL для просмотра файла"""
+    cfg = s3_settings()
+    client = s3_client()
+
+    try:
+        url = client.generate_presigned_url(
+            'get_object',
+            Params={'Bucket': cfg['bucket'], 'Key': object_key},
+            ExpiresIn=expires_in
+        )
+        return url
+    except ClientError as e:
+        current_app.logger.error(f"Failed to generate presigned URL: {e}")
+        return ""

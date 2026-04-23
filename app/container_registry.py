@@ -4,8 +4,8 @@ from flask_sqlalchemy import SQLAlchemy
 
 
 
-def configure(binder):
-    from app.auth.repository import UserRepository
+def registry(binder):
+    from app.auth.user_repository import UserRepository
     from app.auth.service import UserService
     from app.expert.service import ExpertService
     from app.health.service import HealthService

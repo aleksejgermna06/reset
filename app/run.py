@@ -8,7 +8,7 @@ from flask_restx import Api
 
 
 from flask_injector import FlaskInjector
-from app.configure import configure
+from app.container_registry import registry
 import os
 from flask_mail import Mail
 from app.frontend.routers import frontend_bp
@@ -70,5 +70,5 @@ def create_app(config_object=None):
 
     import app.models
 
-    FlaskInjector(app=flask_app, modules=[configure])
+    FlaskInjector(app=flask_app, modules=[registry])
     return flask_app

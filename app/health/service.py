@@ -1,4 +1,4 @@
-from sqlalchemy import text
+from sqlalchemy import text, inspect
 
 from app import db
 
@@ -12,6 +12,6 @@ class HealthService:
             return False
 
     def get_tables_count(self) -> int:
-        result = db.session.execute(text("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public'"))
-        return result.scalar()
+        inspector = inspect(db.engine)
+        return len(inspector.get_table_names())
 

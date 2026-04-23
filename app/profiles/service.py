@@ -3,7 +3,7 @@ from typing import Any, Dict
 from app.core.error_handlers.error_code import ErrorCode
 from app.expert.service import ExpertService
 from app.profiles.model import ProfileUpdateBody, UserFullResponse
-from app.auth.repository import UserRepository
+from app.auth.user_repository import UserRepository
 from injector import inject
 from app.core.error_handlers.service_error import ServiceError
 from app.tasks.mail_push_sms import EmailService
@@ -30,7 +30,7 @@ class UserProfile:
         return ProfileUpdateBody.model_validate(user)
 
     def get_me_payload(self, user_id: int) -> Dict[str, Any]:
-        from app.models.enums import UserRole
+        from app.auth.enums.user_role_enum import UserRole
 
         user = self._users.find_by_id(user_id)
         if not user:

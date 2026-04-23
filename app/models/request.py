@@ -1,7 +1,8 @@
 from sqlalchemy import Enum as SAEnum
 
 from app import db
-from app.models.enums import PaymentStatus, RequestStatus, enum_values
+from app.expert_moderation.enums.enums import enum_values
+from app.requests.enums.statuses import RequestStatus, PaymentStatus
 from app.utils.time import utc_now
 from sqlalchemy.dialects.postgresql import JSONB
 
@@ -58,8 +59,8 @@ class Request(db.Model):
         cascade="all, delete-orphan",
         lazy="selectin",
     )
-
     responses = db.relationship("ExpertResponse", back_populates="request", cascade="all, delete-orphan")
+    client = db.relationship("User", back_populates="requests", lazy="selectin")
 
     def to_dict(self, include_photos: bool = False) -> dict:
         status = self.status.value if isinstance(self.status, RequestStatus) else self.status

@@ -1,15 +1,15 @@
 from app import db
+from app.expert_moderation.enums.enums import enum_values
+from app.uploads.enums.photo_ml_status_enum import PhotoMlStatus
 from app.utils.time import utc_now
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy import Enum as SAEnum
-from app.models.enums import PhotoMlStatus, enum_values
 
 
 class RequestPhoto(db.Model):
     __tablename__ = "request_photos"
 
     id = db.Column(db.Integer, primary_key=True)
-
     diagnostic_request_id = db.Column(
         db.Integer,
         db.ForeignKey("requests.id", ondelete="CASCADE"),
@@ -46,7 +46,7 @@ class RequestPhoto(db.Model):
         ml = self.ml_status.value if isinstance(self.ml_status, PhotoMlStatus) else self.ml_status
         return {
             "id": self.id,
-            "request_id": self.request_id,
+            "request_id": self.diagnostic_request_id,
             "s3_url": self.s3_url,
             "thumbnail_url": self.thumbnail_url,
             "is_main": self.is_main,
@@ -57,4 +57,4 @@ class RequestPhoto(db.Model):
         }
 
     def __repr__(self) -> str:
-        return f"<RequestPhoto id={self.id} request_id={self.request_id} main={self.is_main}>"
+        return f"<RequestPhoto id={self.id} request_id={self.diagnostic_request_id} main={self.is_main}>"

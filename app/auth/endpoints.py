@@ -3,7 +3,7 @@ from flask_jwt_extended import get_jwt_identity, jwt_required
 from flask_restx import Resource
 from injector import inject
 
-from app.auth.model import RegisterBody
+from app.auth.request_bodies import RegisterBody
 from app.auth.service import UserService
 from app.auth.schemas import (
     register_model,
@@ -11,7 +11,8 @@ from app.auth.schemas import (
     token_response_model,
     user_model,
     auth_ns,
-    change_password_model
+    change_password_model,
+    ChangePasswordBody
 )
 from app.tasks.mail_push_sms import EmailService
 
@@ -108,10 +109,10 @@ class ChangePasswordHandler(Resource):
     @auth_ns.response(400, 'Неверный текущий пароль')
     @auth_ns.response(401, 'Требуется авторизация')
     def post(self):
-        data = request.get_json() or {}
+        data = ChangePasswordBody.model_validate(request.get_json() or {})
         result = self.auth_service.change_password(
             user_id=get_current_user_id(),
-            current_password=data.get("current_password"),
-            new_password=data.get("new_password")
+            current_password=data.current_password,
+            new_password=data.new_password
         )
         return result, 200

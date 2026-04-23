@@ -4,13 +4,13 @@ from typing import Optional, Tuple
 
 from PIL import UnidentifiedImageError
 
-from app import db, create_app
+from app import db
 from app.celery_app import celery
 from app.core.error_handlers.error_code import ErrorCode
 from app.core.error_handlers.service_error import ServiceError
-from app.models.request_photo import RequestPhoto
+
 from app.models.request import Request
-from app.models.enums import PhotoMlStatus
+from app.uploads.enums.photo_ml_status_enum import PhotoMlStatus
 from app.utils.photo_processing import (
     analyze_primary_diseases_stub,
     create_thumbnail,
@@ -53,85 +53,80 @@ def _upload_processed_to_s3(request_id: int, file_stem: str, thumb_path: str, we
     retry_backoff=True,
     retry_kwargs={"max_retries": 5},
 )
-def process_request_photo(self, photo_id: int) -> None:
-    with create_app().app_context():
-        photo: Optional[RequestPhoto] = RequestPhoto.query.get(photo_id)
-        if not photo:
-            return
+def process_request_photo(self, photo_id: int) -> dict:
+    from app.models.request_photo import RequestPhoto
+    photo: Optional[RequestPhoto] = RequestPhoto.query.get(photo_id)
 
-        try:
-            photo.ml_status = PhotoMlStatus.PROCESSING
-            db.session.commit()
+    try:
+        photo.ml_status = PhotoMlStatus.PROCESSING
+        db.session.commit()
 
-            request: Request = photo.request or Request.query.get(photo.request_id)
-            care_conditions = request.care_conditions if request else None
+        request: Request = photo.request or Request.query.get(photo.diagnostic_request_id)
+        care_conditions = request.care_conditions if request else None
 
-            raw_path, source_object = _download_image_source(photo.s3_url)
-            if not os.path.exists(raw_path):
-                raise FileNotFoundError(f"Image not found: {raw_path}")
+        raw_path, source_object = _download_image_source(photo.s3_url)
+        if not os.path.exists(raw_path):
+            raise FileNotFoundError(f"Image not found: {raw_path}")
 
-            raw_filename = os.path.basename(raw_path)
-            file_stem, _ext = os.path.splitext(raw_filename)
+        raw_filename = os.path.basename(raw_path)
+        file_stem, _ext = os.path.splitext(raw_filename)
 
-            thumb_tmp = tempfile.NamedTemporaryFile(suffix="_thumb.jpg", delete=False)
-            thumb_path = thumb_tmp.name
-            thumb_tmp.close()
+        thumb_tmp = tempfile.NamedTemporaryFile(suffix="_thumb.jpg", delete=False)
+        thumb_path = thumb_tmp.name
+        thumb_tmp.close()
 
-            web_tmp = tempfile.NamedTemporaryFile(suffix="_web.jpg", delete=False)
-            web_path = web_tmp.name
-            web_tmp.close()
+        web_tmp = tempfile.NamedTemporaryFile(suffix="_web.jpg", delete=False)
+        web_path = web_tmp.name
+        web_tmp.close()
 
-            create_thumbnail(raw_path, thumb_path)
+        create_thumbnail(raw_path, thumb_path)
+        create_web_compressed(raw_path, web_path)
 
-            create_web_compressed(raw_path, web_path)
+        nsfw_enabled = os.getenv("ENABLE_NSFW_CHECK", "false").lower() == "true"
+        _is_nsfw = nsfw_check_stub(raw_path) if nsfw_enabled else False
 
-            nsfw_enabled = os.getenv("ENABLE_NSFW_CHECK", "false").lower() == "true"
-            _is_nsfw = nsfw_check_stub(raw_path) if nsfw_enabled else False
+        primary_diseases, analysis_report = analyze_primary_diseases_stub(
+            image_path=web_path,
+            care_conditions=care_conditions,
+        )
 
-            primary_diseases, analysis_report = analyze_primary_diseases_stub(
-                image_path=web_path,
-                care_conditions=care_conditions,
-            )
+        if _is_nsfw:
+            primary_diseases = ["Нецелевой/невалидный контент (NSFW предположительно)"]
+            analysis_report = "Обнаружены признаки нецелевого/невалидного контента; требуется ручная проверка."
 
-            if _is_nsfw:
-                primary_diseases = ["Нецелевой/невалидный контент (NSFW предположительно)"]
-                analysis_report = "Обнаружены признаки нецелевого/невалидного контента; требуется ручная проверка."
+        uploaded_thumb_url, uploaded_web_url = _upload_processed_to_s3(
+            request_id=photo.diagnostic_request_id,
+            file_stem=file_stem,
+            thumb_path=thumb_path,
+            web_path=web_path,
+        )
+        photo.thumbnail_url = uploaded_thumb_url
+        photo.s3_url = uploaded_web_url
+        photo.primary_diseases = primary_diseases
+        photo.analysis_report = analysis_report
+        photo.ml_status = PhotoMlStatus.DONE
 
-            uploaded_thumb_url, uploaded_web_url = _upload_processed_to_s3(
-                request_id=photo.request_id,
-                file_stem=file_stem,
-                thumb_path=thumb_path,
-                web_path=web_path,
-            )
-            photo.thumbnail_url = uploaded_thumb_url
-            photo.s3_url = uploaded_web_url
-            photo.primary_diseases = primary_diseases
-            photo.analysis_report = analysis_report
-            photo.ml_status = PhotoMlStatus.DONE
-
+        for temp_file in [raw_path, thumb_path, web_path]:
             try:
-                os.remove(raw_path)
-            except OSError:
-                pass
-            try:
-                os.remove(thumb_path)
-            except OSError:
-                pass
-            try:
-                os.remove(web_path)
+                os.remove(temp_file)
             except OSError:
                 pass
 
-            db.session.commit()
+        db.session.commit()
+        return {
+            'status': 'success',
+            'photo_id': photo_id,
+            'diseases': primary_diseases
+        }
 
-        except UnidentifiedImageError:
-            photo.ml_status = PhotoMlStatus.FAILED
-            photo.analysis_report = "Невозможно распознать изображение (невалидный формат/повреждение)."
-            db.session.commit()
-            return
-        except Exception as e:
-            photo.ml_status = PhotoMlStatus.FAILED
-            photo.analysis_report = f"Ошибка обработки изображения: {str(e)}"
-            db.session.commit()
-            raise
+    except UnidentifiedImageError:
+        photo.ml_status = PhotoMlStatus.FAILED
+        photo.analysis_report = "Невозможно распознать изображение (невалидный формат/повреждение)."
+        db.session.commit()
+        return {'error': 'Invalid image format', 'photo_id': photo_id}
+    except Exception as e:
+        photo.ml_status = PhotoMlStatus.FAILED
+        photo.analysis_report = f"Ошибка обработки изображения: {str(e)}"
+        db.session.commit()
+        raise
 

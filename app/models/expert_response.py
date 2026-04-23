@@ -1,7 +1,7 @@
 from app import db
+from app.expert_moderation.enums.enums import ResponseStatus, enum_values
 from app.utils.time import utc_now
 from sqlalchemy import Numeric, Enum as SAEnum
-from app.models.enums import ResponseStatus, enum_values
 
 
 class ExpertResponse(db.Model):

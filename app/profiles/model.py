@@ -2,7 +2,7 @@ from typing import Any, Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr, field_validator, model_validator
 
-from app.models.enums import UserRole
+from app.auth.enums.user_role_enum import UserRole
 from app.models.user import User
 
 

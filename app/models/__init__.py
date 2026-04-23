@@ -6,3 +6,7 @@ from app.models.diagnosis import Diagnosis
 from app.models.recovery_tracker import RecoveryTracker
 from app.models.notification import Notification
 from app.models.treatment_history import TreatmentHistory
+from app.models.expert_rating import ExpertRating
+from app.models.directory_diseases import DirectoryDisease
+from app.models.expert_applications import ExpertApplication
+from app.models.expert_transaction import Transaction

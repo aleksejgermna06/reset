@@ -1,7 +1,8 @@
 from sqlalchemy import Enum as SAEnum
 from app import db
+from app.expert_moderation.enums.enums import enum_values
+from app.profiles.enums.notification_type_enum import NotificationType
 from app.utils.time import utc_now
-from app.models.enums import NotificationType, enum_values
 
 
 class Notification(db.Model):
@@ -9,7 +10,7 @@ class Notification(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    user_id = db.Column(
+    to_user_id = db.Column(
         db.Integer,
         db.ForeignKey('users.id', ondelete="CASCADE"),
         nullable=False,
@@ -34,14 +35,14 @@ class Notification(db.Model):
 
     created_at = db.Column(db.DateTime, default=utc_now, nullable=False)
 
-    recipient = db.relationship("User", foreign_keys=[user_id], backref="notifications")
+    recipient = db.relationship("User", foreign_keys=[to_user_id], backref="notifications")
     sender = db.relationship("User", foreign_keys=[from_user_id])
 
     def to_dict(self) -> dict:
         n_type = self.notification_type.value if hasattr(self.notification_type, 'value') else self.notification_type
         return {
             "id": self.id,
-            "user_id": self.user_id,
+            "to_user_id": self.to_user_id,
             "from_user_id": self.from_user_id,
             "message": self.message,
             "is_read": self.is_read,
@@ -50,4 +51,4 @@ class Notification(db.Model):
         }
 
     def __repr__(self) -> str:
-        return f"<Notification id={self.id} to={self.user_id} read={self.is_read}>"
+        return f"<Notification id={self.id} to={self.to_user_id} read={self.is_read}>"

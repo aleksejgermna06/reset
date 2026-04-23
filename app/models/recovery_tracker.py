@@ -2,8 +2,9 @@ from datetime import timedelta
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import JSONB
 from app import db
+from app.expert_moderation.enums.enums import enum_values
+from app.profiles.enums.tracker_status_enum import TrackerStatus
 from app.utils.time import utc_now
-from app.models.enums import TrackerStatus, enum_values
 
 
 def get_default_scheduled_date():

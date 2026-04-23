@@ -1,3 +1,5 @@
+import re
+from pydantic import BaseModel, Field, field_validator
 from flask_restx import Namespace, fields
 
 auth_ns = Namespace("auth", description="Аутентификация и профиль")
@@ -51,3 +53,15 @@ change_password_model = auth_ns.model(
         "new_password": fields.String(required=True)
     }
 )
+
+class ChangePasswordBody(BaseModel):
+    current_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=6)
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_password_strength(cls, v: str) -> str:
+        pattern = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$"
+        if not re.match(pattern, v):
+            raise ValueError("Password must be at least 6 characters, include upper/lower case and a digit.")
+        return v

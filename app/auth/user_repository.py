@@ -22,9 +22,6 @@ class UserRepository:
     def find_by_login(self, login: str) -> Optional[User]:
         return self._session.query(User).filter((User.email == login) | (User.username == login)).first()
 
-    def find_by_refresh_token(self, token: str) -> Optional[User]:
-        return self._session.query(User).filter_by(refresh_token=token).first()
-
     def add(self, user: User) -> None:
         self._session.add(user)
 

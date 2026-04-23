@@ -1,8 +1,10 @@
 import bcrypt
 from sqlalchemy import Enum as SAEnum
 from app import db
-from app.models.enums import UserRole, enum_values
+from app.auth.enums.user_role_enum import UserRole
+from app.expert_moderation.enums.enums import enum_values
 from app.utils.time import utc_now
+from typing import Any, Dict
 
 
 class User(db.Model):
@@ -20,12 +22,14 @@ class User(db.Model):
     is_verified = db.Column(db.Boolean, default=False, nullable=False)
     created_at = db.Column(db.DateTime, default=utc_now)
 
-    refresh_token = db.Column(db.String(500), unique=True, nullable=True)
+    refresh_token = db.Column(db.String(500), nullable=True)
 
     full_name = db.Column(db.String(255), nullable=True)
     phone = db.Column(db.String(50), nullable=True)
     avatar = db.Column(db.String(500), nullable=True)
     bio = db.Column(db.Text, nullable=True)
+
+    requests = db.relationship("Request", back_populates="client", lazy="dynamic")
 
     def __repr__(self) -> str:
         return f"<User {self.username} ({self.role})>"
@@ -45,3 +49,18 @@ class User(db.Model):
 
     def clear_refresh_token(self):
         self.refresh_token = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "id": self.id,
+            "email": self.email,
+            "username": self.username,
+            "role": self.role.value if hasattr(self.role, 'value') else self.role,
+            "is_verified": self.is_verified,
+            "profile": {
+                "full_name": self.full_name,
+                "phone": self.phone,
+                "avatar": self.avatar,
+                "bio": self.bio,
+            }
+        }
