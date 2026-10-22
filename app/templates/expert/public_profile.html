@@ -1,0 +1,821 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Профиль эксперта - Detective for Plants</title>-->
+
+<!--    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">-->
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        * { margin: 0; padding: 0; box-sizing: border-box; }-->
+
+<!--        body {-->
+<!--            background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);-->
+<!--            font-family: 'Inter', sans-serif;-->
+<!--            position: relative;-->
+<!--            min-height: 100vh;-->
+<!--        }-->
+
+<!--        body::before {-->
+<!--            content: '';-->
+<!--            position: fixed;-->
+<!--            top: -50%;-->
+<!--            right: -30%;-->
+<!--            width: 80%;-->
+<!--            height: 80%;-->
+<!--            background: radial-gradient(circle, rgba(76,175,80,0.1) 0%, transparent 70%);-->
+<!--            border-radius: 50%;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        .decor-leaf {-->
+<!--            position: fixed;-->
+<!--            opacity: 0.08;-->
+<!--            font-size: 120px;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        .navbar {-->
+<!--            background: rgba(255, 255, 255, 0.95);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);-->
+<!--            padding: 15px 0;-->
+<!--            position: relative;-->
+<!--            z-index: 1;-->
+<!--        }-->
+
+<!--        .navbar-brand {-->
+<!--            font-weight: 700;-->
+<!--            font-size: 24px;-->
+<!--            color: #2e7d32 !important;-->
+<!--        }-->
+
+<!--        .profile-card {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            border-radius: 32px;-->
+<!--            padding: 40px;-->
+<!--            margin-bottom: 30px;-->
+<!--            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);-->
+<!--            position: relative;-->
+<!--            z-index: 1;-->
+<!--        }-->
+
+<!--        .avatar {-->
+<!--            width: 180px;-->
+<!--            height: 180px;-->
+<!--            border-radius: 50%;-->
+<!--            object-fit: cover;-->
+<!--            border: 4px solid #4CAF50;-->
+<!--            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);-->
+<!--            transition: transform 0.3s;-->
+<!--        }-->
+
+<!--        .avatar:hover {-->
+<!--            transform: scale(1.05);-->
+<!--        }-->
+
+<!--        .stat-card {-->
+<!--            background: #f8f9fa;-->
+<!--            border-radius: 20px;-->
+<!--            padding: 20px;-->
+<!--            text-align: center;-->
+<!--            transition: all 0.3s;-->
+<!--            border: 1px solid rgba(0,0,0,0.05);-->
+<!--        }-->
+
+<!--        .stat-card:hover {-->
+<!--            transform: translateY(-5px);-->
+<!--            box-shadow: 0 10px 25px rgba(0,0,0,0.1);-->
+<!--        }-->
+
+<!--        .stat-value {-->
+<!--            font-size: 32px;-->
+<!--            font-weight: 700;-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+
+<!--        .reviews-section {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            border-radius: 32px;-->
+<!--            padding: 40px;-->
+<!--            position: relative;-->
+<!--            z-index: 1;-->
+<!--        }-->
+
+<!--        .review-card {-->
+<!--            border-bottom: 1px solid #e0e0e0;-->
+<!--            padding: 25px;-->
+<!--            transition: background 0.3s;-->
+<!--        }-->
+
+<!--        .review-card:hover {-->
+<!--            background: #f8f9fa;-->
+<!--            border-radius: 20px;-->
+<!--        }-->
+
+<!--        .review-avatar {-->
+<!--            width: 55px;-->
+<!--            height: 55px;-->
+<!--            border-radius: 50%;-->
+<!--            object-fit: cover;-->
+<!--        }-->
+
+<!--        .rating-stars {-->
+<!--            color: #ffc107;-->
+<!--            font-size: 16px;-->
+<!--            letter-spacing: 2px;-->
+<!--        }-->
+
+<!--        .btn-order {-->
+<!--            background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);-->
+<!--            border: none;-->
+<!--            border-radius: 16px;-->
+<!--            padding: 14px 35px;-->
+<!--            font-weight: 600;-->
+<!--            font-size: 16px;-->
+<!--            color: white;-->
+<!--            transition: all 0.3s;-->
+<!--            text-decoration: none;-->
+<!--            display: inline-block;-->
+<!--        }-->
+
+<!--        .btn-order:hover {-->
+<!--            transform: translateY(-2px);-->
+<!--            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        .achievement-badge {-->
+<!--            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);-->
+<!--            color: white;-->
+<!--            padding: 6px 15px;-->
+<!--            border-radius: 20px;-->
+<!--            font-size: 13px;-->
+<!--            display: inline-block;-->
+<!--            margin-right: 8px;-->
+<!--            margin-bottom: 8px;-->
+<!--        }-->
+
+<!--        .pagination-btn {-->
+<!--            margin: 0 3px;-->
+<!--            padding: 8px 14px;-->
+<!--            border-radius: 10px;-->
+<!--        }-->
+
+<!--        @media (max-width: 768px) {-->
+<!--            .profile-card { padding: 25px; }-->
+<!--            .avatar { width: 120px; height: 120px; }-->
+<!--            .stat-value { font-size: 24px; }-->
+<!--            .reviews-section { padding: 25px; }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--    <i class="fas fa-leaf decor-leaf" style="bottom: 20px; left: 20px; transform: rotate(-15deg);"></i>-->
+<!--    <i class="fas fa-seedling decor-leaf" style="top: 50px; right: 30px; transform: rotate(25deg);"></i>-->
+
+<!--    <nav class="navbar">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand" href="/">-->
+<!--                <i class="fas fa-leaf"></i>-->
+<!--                Detective for Plants-->
+<!--            </a>-->
+<!--            <a href="/experts" class="btn btn-outline-success rounded-pill">-->
+<!--                <i class="fas fa-arrow-left me-2"></i>Все эксперты-->
+<!--            </a>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+<!--    <div class="container py-4">-->
+<!--        <div id="content" class="text-center py-5">-->
+<!--            <div class="spinner-border text-success" style="width: 3rem; height: 3rem;"></div>-->
+<!--            <p class="mt-3">Загрузка профиля...</p>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <script>-->
+<!--        var expertId = window.location.pathname.split('/').pop();-->
+
+<!--        function escapeHtml(text) {-->
+<!--            if (!text) return '';-->
+<!--            return text.replace(/[&<>]/g, function(m) {-->
+<!--                if (m === '&') return '&amp;';-->
+<!--                if (m === '<') return '&lt;';-->
+<!--                if (m === '>') return '&gt;';-->
+<!--                return m;-->
+<!--            });-->
+<!--        }-->
+
+<!--        function getStars(rating) {-->
+<!--            var full = Math.floor(rating);-->
+<!--            var empty = 5 - full;-->
+<!--            var stars = '';-->
+<!--            for (var i = 0; i < full; i++) stars += '★';-->
+<!--            for (var i = 0; i < empty; i++) stars += '☆';-->
+<!--            return stars;-->
+<!--        }-->
+
+<!--        // Функция для получения аватара из любого места объекта-->
+<!--        function getAvatarUrl(user) {-->
+<!--            if (!user) return '/static/placeholder.png';-->
+<!--            // Прямой путь-->
+<!--            if (user.avatar) return user.avatar;-->
+<!--            // Через profile-->
+<!--            if (user.profile && user.profile.avatar) return user.profile.avatar;-->
+<!--            // avatar_url-->
+<!--            if (user.avatar_url) return user.avatar_url;-->
+<!--            // Заглушка-->
+<!--            return '/static/placeholder.png';-->
+<!--        }-->
+
+<!--        function loadProfile() {-->
+<!--            fetch('/api/v1/experts/requests/public/' + expertId)-->
+<!--                .then(function(response) {-->
+<!--                    if (!response.ok) throw new Error('Эксперт не найден');-->
+<!--                    return response.json();-->
+<!--                })-->
+<!--                .then(function(expert) {-->
+<!--                    var stars = getStars(expert.rating);-->
+<!--                    var avatarUrl = getAvatarUrl(expert);-->
+
+<!--                    var html = '';-->
+<!--                    html += '<div class="profile-card">';-->
+<!--                    html += '<div class="row align-items-center">';-->
+<!--                    html += '<div class="col-md-3 text-center mb-4 mb-md-0">';-->
+<!--                    html += '<img src="' + avatarUrl + '" class="avatar" onerror="this.src=\'/static/placeholder.png\'">';-->
+<!--                    html += '</div>';-->
+<!--                    html += '<div class="col-md-9">';-->
+<!--                    html += '<h1 class="display-4 fw-bold mb-2" style="color: #1a1a2e;">' + escapeHtml(expert.full_name) + '</h1>';-->
+<!--                    html += '<p class="text-success fs-4 mb-2"><i class="fas fa-graduation-cap me-2"></i>' + escapeHtml(expert.specialization) + '</p>';-->
+<!--                    html += '<div class="mb-4">';-->
+<!--                    html += '<span class="rating-stars fs-3">' + stars + '</span>';-->
+<!--                    html += ' <span class="text-muted fs-5">(' + expert.reviews_count + ' отзывов)</span>';-->
+<!--                    html += '</div>';-->
+
+<!--                    html += '<div class="row g-3 mb-4">';-->
+<!--                    html += '<div class="col-md-3 col-6"><div class="stat-card"><div class="stat-value">' + expert.completed_orders + '</div><div class="text-muted">Выполнено заказов</div></div></div>';-->
+<!--                    html += '<div class="col-md-3 col-6"><div class="stat-card"><div class="stat-value">' + expert.avg_response_time + '</div><div class="text-muted">Среднее время ответа</div></div></div>';-->
+<!--                    html += '<div class="col-md-3 col-6"><div class="stat-card"><div class="stat-value">' + expert.price_from + ' ₽</div><div class="text-muted">Минимальная цена</div></div></div>';-->
+<!--                    html += '<div class="col-md-3 col-6"><div class="stat-card"><div class="stat-value">' + expert.rating.toFixed(1) + '</div><div class="text-muted">Рейтинг</div></div></div>';-->
+<!--                    html += '</div>';-->
+
+<!--                    if (expert.about) {-->
+<!--                        html += '<p class="text-muted fs-5"><i class="fas fa-info-circle me-2 text-success"></i>' + escapeHtml(expert.about) + '</p>';-->
+<!--                    }-->
+
+<!--                    if (expert.achievements && expert.achievements.length > 0) {-->
+<!--                        html += '<div class="mb-3">';-->
+<!--                        for (var i = 0; i < expert.achievements.length; i++) {-->
+<!--                            html += '<span class="achievement-badge">' + expert.achievements[i] + '</span>';-->
+<!--                        }-->
+<!--                        html += '</div>';-->
+<!--                    }-->
+
+<!--                    html += '<div class="mt-4"><a href="/create-request?expert=' + expert.id + '" class="btn-order"><i class="fas fa-calendar-check me-2"></i>Заказать консультацию</a></div>';-->
+<!--                    html += '</div></div></div>';-->
+<!--                    html += '<div class="reviews-section" id="reviews"></div>';-->
+
+<!--                    document.getElementById('content').innerHTML = html;-->
+
+<!--                    loadReviews(1);-->
+<!--                })-->
+<!--                .catch(function(error) {-->
+<!--                    document.getElementById('content').innerHTML = '<div class="alert alert-danger">❌ ' + error.message + '</div>';-->
+<!--                });-->
+<!--        }-->
+
+<!--        function loadReviews(page) {-->
+<!--            var container = document.getElementById('reviews');-->
+<!--            if (!container) return;-->
+
+<!--            container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-3">Загрузка отзывов...</p></div>';-->
+
+<!--            fetch('/api/v1/experts/requests/public/' + expertId + '/reviews?page=' + page + '&per_page=5')-->
+<!--                .then(function(response) {-->
+<!--                    return response.json();-->
+<!--                })-->
+<!--                .then(function(data) {-->
+<!--                    if (!data.reviews || data.reviews.length === 0) {-->
+<!--                        container.innerHTML = '<div class="text-center py-5"><i class="fas fa-comment-slash fa-3x text-muted mb-3"></i><p class="text-muted fs-5">Пока нет отзывов</p></div>';-->
+<!--                        return;-->
+<!--                    }-->
+
+<!--                    var html = '<h2 class="mb-4"><i class="fas fa-star text-warning me-2"></i>Отзывы клиентов</h2>';-->
+
+<!--                    for (var i = 0; i < data.reviews.length; i++) {-->
+<!--                        var r = data.reviews[i];-->
+<!--                        var stars = getStars(r.rating);-->
+
+<!--                        // Получаем аватар клиента из отзыва-->
+<!--                        var clientAvatar = getAvatarUrl(r);-->
+
+<!--                        html += '<div class="review-card">';-->
+<!--                        html += '<div class="d-flex gap-3">';-->
+<!--                        html += '<img src="' + clientAvatar + '" class="review-avatar" onerror="this.src=\'/static/default-avatar.png\'">';-->
+<!--                        html += '<div style="flex: 1;">';-->
+<!--                        html += '<div class="fw-bold fs-5">' + escapeHtml(r.client_name) + '</div>';-->
+<!--                        html += '<div class="text-muted small mb-1">' + r.created_at + '</div>';-->
+<!--                        html += '<div class="rating-stars mb-2">' + stars + '</div>';-->
+<!--                        html += '<p class="mt-2 text-secondary">' + escapeHtml(r.comment) + '</p>';-->
+<!--                        html += '</div></div></div>';-->
+<!--                    }-->
+
+<!--                    if (data.total_pages > 1) {-->
+<!--                        html += '<div class="d-flex justify-content-center gap-2 mt-4">';-->
+<!--                        for (var p = 1; p <= data.total_pages; p++) {-->
+<!--                            var activeClass = (p === page) ? 'btn-success' : 'btn-outline-secondary';-->
+<!--                            html += '<button class="btn ' + activeClass + ' pagination-btn" onclick="loadReviews(' + p + ')">' + p + '</button>';-->
+<!--                        }-->
+<!--                        html += '</div>';-->
+<!--                    }-->
+
+<!--                    container.innerHTML = html;-->
+<!--                })-->
+<!--                .catch(function(error) {-->
+<!--                    container.innerHTML = '<div class="alert alert-warning">⚠️ Не удалось загрузить отзывы</div>';-->
+<!--                });-->
+<!--        }-->
+
+<!--        loadProfile();-->
+<!--    </script>-->
+
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--    <script src="/templates/common.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Профиль эксперта - Detective for Plants</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Detective for Plants — expert area. Forest ink + bone paper, one cool accent (sage). */
+:root{--ink:#06130f;--ink2:#0c231c;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* ---- nav ---- */
+nav.nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;color:#fff;transition:.4s}
+nav.nav.s{background:rgba(6,19,15,.8);backdrop-filter:blur(18px) saturate(1.4);padding:11px 0;box-shadow:0 1px 0 var(--hair)}
+nav.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font:500 1.5rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand i{color:var(--sage);font-size:1rem}
+.tag{font:400 .68rem 'Onest',sans-serif;letter-spacing:.14em;padding:3px 10px;border-radius:99px;border:1px solid rgba(207,232,214,.4);color:var(--mint)}
+.menu{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.menu a.l{opacity:.74;font-size:.9rem;font-weight:400;transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap;display:inline-flex;align-items:center}
+.menu a.l:hover{opacity:1}
+.menu a.l>i:first-child{margin-right:7px;color:var(--sage);opacity:.85}
+.menu a.l.act{opacity:1;border-color:var(--sage)}
+.menu .rt{display:inline-flex;gap:5px;align-items:center;margin-right:10px;padding:2px 10px;border-radius:99px;border:1px solid var(--hair);font-size:.8rem}
+.menu .rt i{color:var(--mint);margin:0!important}
+.menu .dropdown-toggle{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:var(--ink2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px;color:#dfeee4}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(207,232,214,.1);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.menu .dropdown-header{color:#fff;font-family:var(--serif);font-size:1.2rem}
+.menu .badge{font-size:.62rem}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+
+/* ---- header band ---- */
+.ph{background:radial-gradient(760px 520px at 80% 40%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:128px 0 150px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .pg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
+.ph h1{font-size:clamp(2.8rem,5.6vw,4.9rem);font-weight:400;letter-spacing:-.025em;margin-bottom:18px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p.sub{color:#b3c9bc;max-width:27em;margin:0 0 26px;font-size:1.08rem}
+.crumb{display:flex;gap:10px;align-items:center;font-size:.84rem;color:#8fa99b;margin-bottom:20px;flex-wrap:wrap}
+.crumb a:hover{color:var(--mint)}
+.crumb i{font-size:.6rem;opacity:.6}
+.crumb b{font-weight:400;color:#dfeee4}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:400px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.8rem;color:#8fa99b;white-space:nowrap;padding:4px 14px;border:1px solid var(--hair);border-radius:99px;background:rgba(6,19,15,.5)}
+.stage .cap b{color:var(--mint);font-weight:500}
+
+.main-content{margin-top:-84px;position:relative;z-index:3;padding-bottom:110px}
+.main-content>.container{max-width:1200px}
+
+/* ---- buttons ---- */
+.btn{border-radius:999px;font-weight:500;font-size:.93rem;padding:11px 26px;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn-sm{padding:7px 18px;font-size:.84rem}
+.btn-lg{padding:14px 34px}
+.btn-premium,.btn-success,.btn-primary{background:var(--ink)!important;border:1px solid var(--ink)!important;color:#fff!important}
+.btn-premium:hover,.btn-success:hover,.btn-primary:hover{background:var(--deep)!important;border-color:var(--deep)!important;transform:translateY(-2px);color:#fff!important}
+.btn-premium:disabled{opacity:.5;transform:none}
+.btn-outline-premium,.btn-outline-success,.btn-outline-primary,.btn-outline-secondary{background:none!important;border:1px solid rgba(20,35,29,.3)!important;color:var(--tx)!important}
+.btn-outline-premium:hover,.btn-outline-success:hover,.btn-outline-primary:hover,.btn-outline-secondary:hover{border-color:var(--tx)!important;background:none!important;color:var(--tx)!important}
+.btn-outline-danger{background:none!important;border:1px solid rgba(140,43,29,.4)!important;color:#8c2b1d!important}
+.btn-outline-danger:hover{background:#8c2b1d!important;color:#fff!important}
+.btn-danger{background:#8c2b1d!important;border-color:#8c2b1d!important}
+.btn-light{background:var(--bone)!important;color:var(--ink)!important;border:0!important}
+.btn-warning{background:#ece6d4!important;color:#5f4d1f!important;border:0!important}
+.btn-info{background:var(--mint)!important;color:var(--ink)!important;border:0!important}
+.btn-respond-premium,.btn-video-premium{background:var(--ink)!important;color:var(--mint)!important;border:1px solid var(--deep)!important}
+.btn-respond-premium:hover,.btn-video-premium:hover{background:var(--deep)!important;color:#fff!important}
+.btn-save{background:var(--ink);border:1px solid var(--ink);color:#fff;padding:11px 26px;border-radius:999px;cursor:pointer}
+.btn-cancel{background:none;border:1px solid rgba(20,35,29,.3);color:var(--tx);padding:11px 26px;border-radius:999px;cursor:pointer}
+.ph .btn-outline-premium{border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+.ph .btn-outline-premium:hover{border-color:#fff!important;color:#fff!important}
+.ph .btn-light{background:var(--bone)!important}
+
+/* ---- cards ---- */
+.card-premium,.stat-card-premium,.reviews-card{background:#fbf9f4;border:1px solid var(--line);border-radius:26px}
+.card-premium{padding:30px;margin-bottom:24px}
+.card-title-premium{font:500 1.7rem var(--serif);margin-bottom:20px;display:flex;align-items:center;gap:10px;line-height:1.1}
+.card-title-premium i{color:var(--deep);font-size:1rem}
+.card-header-premium{padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.card-header-premium h5{font:500 1.6rem var(--serif);margin:0}
+.card-header-premium h5 i{color:var(--deep)}
+.stat-card-premium{padding:26px;text-align:center;height:100%}
+.stat-icon-premium{width:44px;height:44px;border-radius:50%;background:var(--ink)!important;color:var(--mint);display:grid;place-items:center;margin:0 auto 14px;font-size:.95rem}
+.stat-number-premium{font:500 2.8rem/1 var(--serif)}
+.stat-label{color:var(--mu);font-size:.9rem}
+.stat-card-premium .d-flex .stat-icon-premium{margin:0}
+.stat-card-premium h6{font:500 1.4rem var(--serif)}
+.hero-section,.hero-premium{display:none}
+.empty-state-premium{text-align:center;padding:60px 20px;color:var(--mu)}
+.empty-state-premium i{color:var(--deep);opacity:.7}
+.text-muted{color:var(--mu)!important}
+.text-secondary{color:#3b4a43!important}
+.text-success{color:var(--deep)!important}
+.text-warning{color:#6d5522!important}
+.text-primary{color:var(--deep)!important}
+.text-danger{color:#8c2b1d!important}
+.border-bottom,.border-top{border-color:var(--line)!important}
+hr{border-color:var(--line);opacity:1}
+
+/* ---- tabs, filters, pagination ---- */
+.tabs-premium,.nav-tabs-premium{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;list-style:none;padding:0;scrollbar-width:none}
+.tab-premium,.nav-link-premium,.nav-tabs-premium .nav-link{padding:16px 20px;cursor:pointer;color:var(--mu);position:relative;white-space:nowrap;border:0;background:none;font-weight:400;border-radius:0}
+.tab-premium i,.nav-link-premium i,.nav-tabs-premium .nav-link i{color:var(--deep);margin-right:6px}
+.tab-premium:hover,.nav-link-premium:hover,.nav-tabs-premium .nav-link:hover{color:var(--tx)}
+.tab-premium.active,.nav-link-premium.active,.nav-tabs-premium .nav-link.active{color:var(--tx);font-weight:500;background:none}
+.tab-premium.active::after,.nav-link-premium.active::after,.nav-tabs-premium .nav-link.active::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--deep)}
+.tab-premium .badge,.nav-link-premium .badge,.nav-tabs-premium .badge{background:rgba(20,35,29,.08)!important;color:var(--tx)!important;font-weight:500}
+.nav-tabs-premium .nav-item{list-style:none}
+.filter-bar-premium{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.pagination-premium{display:flex;justify-content:center;gap:8px;list-style:none;padding:0}
+.page-link-premium{display:grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border-radius:50%;border:1px solid rgba(20,35,29,.18);font:500 1.1rem var(--serif);color:var(--tx);transition:.25s;cursor:pointer;background:none}
+.page-link-premium:hover{border-color:var(--deep);color:var(--deep)}
+.page-item-premium.active .page-link-premium{background:var(--ink);border-color:var(--ink);color:var(--mint)}
+.page-item-premium.disabled{opacity:.35;pointer-events:none}
+
+/* ---- list rows: requests, transactions, withdrawals, reviews ---- */
+.request-card-premium,.transaction-card-premium,.withdrawal-card-premium,.review-card-premium{background:#fbf9f4;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-bottom:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;animation:rise .5s both}
+.request-card-premium:hover,.transaction-card-premium:hover,.withdrawal-card-premium:hover{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 30px 44px -30px rgba(20,35,29,.4)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.request-card-premium{cursor:pointer}
+.request-image-premium{width:84px;height:84px;border-radius:18px;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:1.5rem;flex:none;overflow:hidden}
+.request-image-premium img{width:100%;height:100%;object-fit:cover}
+.request-card-premium .fw-bold,.transaction-card-premium h6,.withdrawal-card-premium h6{font:500 1.45rem/1.1 var(--serif)}
+.transaction-card-premium h6 i,.withdrawal-card-premium h6 i{color:var(--deep);font-size:.9rem}
+.transaction-card-premium .h5,.withdrawal-card-premium .h5{font:500 1.7rem var(--serif)!important;color:var(--tx)!important;margin-bottom:4px}
+.plant-badge-premium{display:inline-block;padding:1px 12px;border-radius:99px;background:#e8efe6;color:var(--deep);font-size:.78rem}
+.chat-icon{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--deep);cursor:pointer;transition:.25s}
+.chat-icon:hover{border-color:var(--deep)}
+.badge-notification{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.65rem;display:grid;place-items:center;padding:0 5px}
+.review-card-premium{padding:22px 0;border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;margin:0}
+.review-card-premium:last-child{border-bottom:0}
+
+/* ---- status badges ---- */
+.status-badge-premium{display:inline-block;white-space:nowrap;font-size:.76rem;font-weight:500;padding:5px 14px;border-radius:99px;border:1px solid transparent}
+.status-new-premium,.status-available-premium{background:#dcebe1;color:#1d5a3f}
+.status-in-progress-premium,.status-progress-premium,.status-processing-premium,.status-expert-premium{background:#e4ebe6;color:#2f6b4f;border-color:rgba(47,107,79,.25)}
+.status-completed-premium,.status-success-premium,.status-paid-premium,.status-diagnosed-premium{background:var(--ink);color:var(--mint)}
+.status-pending-premium,.status-waiting-premium{background:none;border:1px dashed rgba(20,35,29,.4);color:#4d5a53}
+.status-declined-premium,.status-rejected-premium{background:#f4dcd8;color:#8c2b1d}
+.status-closed-premium{background:#e7e5dc;color:#6b6f68}
+
+/* ---- forms ---- */
+.form-label{font-weight:500;font-size:.88rem;margin-bottom:8px}
+.form-control,.form-select,.form-control-premium,.filter-select-premium{width:100%;border:1px solid var(--line);border-radius:14px;background-color:#fff;padding:12px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
+.filter-select-premium{width:auto;min-width:180px}
+.form-control:focus,.form-select:focus,.form-control-premium:focus,.filter-select-premium:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14);background:#fff}
+textarea.form-control,textarea.form-control-premium{line-height:1.6}
+.form-text{color:var(--mu)}
+.form-check-input:checked{background-color:var(--deep);border-color:var(--deep)}
+
+/* ---- alerts, toasts ---- */
+.alert{border:0;border-radius:14px}
+.alert-premium{padding:14px 20px;border-radius:14px;font-weight:400}
+.alert-success-premium,.alert-success{background:#dcebe1;color:#1d5a3f}
+.alert-info-premium,.alert-info{background:#ebe7dc;color:#44514a}
+.alert-warning-premium,.alert-warning{background:#f3ead2;color:#6d5522}
+.alert-danger-premium,.alert-danger{background:#f4dcd8;color:#8c2b1d}
+.toast,.toast-premium{border-radius:16px!important;border:1px solid var(--hair)!important;background:var(--ink)!important;color:#fff!important}
+.toast.bg-success{border-left:3px solid #5ee6a0!important}.toast.bg-danger{border-left:3px solid #f0a9a0!important}
+.spinner-border.text-success,.spinner-border.text-primary{color:var(--deep)!important}
+.badge.bg-success,.badge.bg-primary{background:var(--ink)!important;color:var(--mint)!important}
+.badge.bg-danger{background:#a8321f!important}
+.badge.bg-warning{background:#ece6d4!important;color:#5f4d1f!important}
+.badge.bg-white{background:rgba(20,35,29,.08)!important;color:var(--tx)!important}
+.bg-success.bg-opacity-10{background:rgba(47,107,79,.1)!important}
+
+/* ---- modals ---- */
+.modal-content{border:1px solid var(--hair);border-radius:24px;background:#fbf9f4;overflow:hidden}
+.modal-header{border-bottom:1px solid var(--line);padding:20px 28px}
+.modal-title{font:500 1.6rem var(--serif)}
+.modal-title i{color:var(--deep)}
+.modal-body{padding:28px}
+.modal-footer{border-top:1px solid var(--line);padding:16px 28px}
+.modal-backdrop.show{opacity:.7;background:var(--ink)}
+
+/* ---- request detail: photos, conditions, ML, diagnosis, progress ---- */
+.photo-grid,.photo-gallery-premium{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.photo-item-premium{position:relative;border-radius:16px;overflow:hidden;background:#ebe7dc;border:1px solid var(--line);cursor:pointer}
+.photo-item-premium img{display:block;width:100%;height:130px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo-item-premium:hover img{transform:scale(1.06)}
+.condition-tag-premium{display:inline-flex;gap:6px;align-items:center;padding:5px 14px;border-radius:99px;background:#efeadf;border:1px solid var(--line);font-size:.82rem;margin:0 6px 6px 0}
+.condition-tag-premium i{color:var(--deep)}
+.ml-card-premium{background:#f0ede4;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.ml-badge,.disease-badge{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.76rem;font-weight:500}
+.diagnosis-card-premium{background:#f0ede4;border:1px solid var(--line);border-left:3px solid var(--deep);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.progress-premium{height:8px;border-radius:8px;background:#e4e9e1;overflow:hidden}
+.progress-bar-premium{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--deep),var(--sage))}
+.progress-bar{background:var(--deep)}
+
+/* ---- statistics ---- */
+.rating-circle-premium{width:190px;height:190px;border-radius:50%;margin:0 auto 22px;display:grid;place-content:center;text-align:center;background:var(--ink);color:#fff;border:1px solid var(--hair);box-shadow:0 30px 40px -26px rgba(6,19,15,.7)}
+.rating-number-premium{font:500 3.8rem/1 var(--serif)}
+.rating-stars-premium{color:var(--mint);letter-spacing:3px;font-size:1rem}
+.rt-bal{background:#f0ede4!important;border:1px solid var(--line)}
+
+/* ---- embedded chat (request detail) ---- */
+.chat-container{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fbf9f4}
+.chat-messages{height:440px;overflow-y:auto;padding:22px;background:var(--bone);display:flex;flex-direction:column;gap:6px}
+.chat-messages>.text-center{margin:auto}
+.message{display:flex;animation:rise .35s both}
+.message-own{justify-content:flex-end}
+.message-bubble{position:relative;max-width:min(78%,520px);padding:10px 15px 7px;border-radius:18px;font-size:.94rem;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.message-other .message-bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px}
+.message-own .message-bubble{background:var(--ink);color:#f1f7f3;border-radius:18px 18px 4px 18px}
+.message-time{font-size:.7rem;margin-top:4px;opacity:.6;text-align:right}
+.read-icon{font-size:.68rem;margin-left:4px}
+.message-own .read-icon.text-primary{color:var(--sage)!important}
+.message-own .read-icon.text-muted{color:rgba(255,255,255,.55)!important}
+.message-edited,.message-deleted{font-size:.7rem;opacity:.6}
+.message-reactions{display:flex;gap:6px;flex-wrap:wrap}
+.message-reactions:empty{display:none}
+.reaction{font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:#f4f1ea;color:var(--tx);cursor:pointer;margin-top:6px}
+.message-own .reaction{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.reaction-active{border-color:var(--sage)!important;background:rgba(157,195,171,.28)!important}
+.message-actions{position:absolute;top:-15px;right:10px;display:none;gap:2px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 6px;box-shadow:0 12px 24px -12px rgba(6,19,15,.35)}
+.message-bubble:hover .message-actions{display:flex}
+.message-actions button{border:0;background:none;color:var(--mu);width:26px;height:26px;border-radius:50%;font-size:.72rem;cursor:pointer}
+.message-date-divider{display:flex;justify-content:center;margin:14px 0 6px}
+.message-date-divider span{font-size:.76rem;color:var(--mu);padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:#fbf9f4}
+.typing-indicator{padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.82rem;color:var(--mu)}
+.chat-input{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#fbf9f4;border-top:1px solid var(--line)}
+.input-wrapper{position:relative;flex:1}
+.input-wrapper input{width:100%;padding:12px 52px 12px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:300 1rem 'Onest',sans-serif}
+.input-wrapper input:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+.emoji-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mu);border-radius:50%;cursor:pointer}
+.chat-input>button{padding:11px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 .92rem 'Onest',sans-serif;cursor:pointer;transition:.3s}
+.chat-input>button:hover{background:var(--deep)}
+.reactions-picker,.emoji-panel{background:#fff!important;border:1px solid var(--line);box-shadow:0 30px 50px -20px rgba(6,19,15,.35)!important}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.edit-modal{position:fixed;inset:0;background:rgba(6,19,15,.7);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:3000}
+.edit-modal-content{width:min(520px,calc(100% - 32px));background:#fbf9f4;border-radius:24px;overflow:hidden;border:1px solid var(--hair)}
+.edit-modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.edit-modal-header h5{font-size:1.6rem}
+.edit-modal-close{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--mu);cursor:pointer}
+.edit-modal-body{padding:24px 26px}
+.edit-modal-body textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font:300 1rem 'Onest',sans-serif}
+.edit-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px;border-top:1px solid var(--line)}
+.chat-error-toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:4000;padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;border:1px solid var(--hair)}
+
+/* ---- notifications (dashboard) ---- */
+.notification-item{padding:12px 16px;border-bottom:1px solid var(--hair);color:#dfeee4;font-size:.9rem;position:relative}
+.notification-item.unread{background:rgba(207,232,214,.08)}
+.notification-close{background:none;border:0;color:#8fa99b;position:absolute;top:8px;right:10px;cursor:pointer}
+
+/* ---- responsive ---- */
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:22px 24px;gap:16px}
+  .menu.open{display:flex}
+  .menu .dropdown-menu{position:static!important;transform:none!important;margin-top:8px}
+}
+@media(max-width:900px){
+  .ph{padding:112px 0 120px}
+  .ph .pg{grid-template-columns:1fr;gap:8px}
+  .stage{height:300px}
+  .card-premium{padding:22px}
+  .request-card-premium,.transaction-card-premium,.withdrawal-card-premium{padding:18px}
+  .request-image-premium{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+
+.nlink{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:.9rem;font-weight:400;transition:.3s}
+.nlink:hover{border-color:#fff;color:#fff}
+.ph{padding-bottom:160px}
+.ph h1{font-size:clamp(2.6rem,5.2vw,4.4rem)}
+.ph h1 em{font-style:italic}
+.rate-row{display:flex;align-items:center;gap:14px;color:#b3c9bc;font-size:.95rem}
+.rate-row .stars{color:var(--mint);letter-spacing:3px;font-size:1.15rem}
+.rate-row .stars i{color:#4f6a5e;font-style:normal}
+
+/* 3D medal: the brand hexagon with orbiting stat tiles */
+.medal{perspective:1500px;height:440px;display:grid;place-items:center}
+.medal-in{position:relative;width:250px;height:288px;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-16deg);transition:transform .45s ease-out}
+.hx{--c:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);clip-path:var(--c);position:absolute;display:grid;place-content:center;text-align:center}
+.hx::before{content:'';position:absolute;inset:2px;clip-path:var(--c);background:linear-gradient(155deg,#17392e,#0a1d17)}
+.hx-main{inset:0;background:linear-gradient(160deg,var(--mint),var(--sage) 50%,var(--deep))}
+.hx-main::before{inset:3px}
+.hx-main img{position:relative;width:216px;height:250px;object-fit:cover;clip-path:var(--c);display:block}
+.hx-s{left:50%;top:50%;width:104px;height:120px;margin:-60px 0 0 -52px;background:linear-gradient(160deg,var(--mint),var(--sage));animation:orb 27s linear infinite;animation-delay:var(--d)}
+.hx-s b{position:relative;font:500 1.5rem/1 var(--serif);color:#fff}
+.hx-s span{position:relative;font-size:.68rem;color:#a6bdb0;margin-top:2px}
+@keyframes orb{from{transform:translateY(var(--y)) rotateY(0deg) translateZ(var(--r)) rotateY(0deg)}to{transform:translateY(var(--y)) rotateY(360deg) translateZ(var(--r)) rotateY(-360deg)}}
+
+/* content */
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:26px;background:#fff}
+.pstats>div{padding:22px 18px;text-align:center;border-left:1px solid var(--line)}
+.pstats>div:first-child{border-left:0}
+.stat-value{font:500 2.3rem/1 var(--serif);white-space:nowrap}
+.stat-cap{color:var(--mu);font-size:.8rem;margin-top:8px}
+.about{font-size:1.1rem;color:#3b4a43;margin-bottom:22px;max-width:46em}
+.about i{color:var(--deep);margin-right:10px}
+.ach{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.achievement-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;background:#efeadf;border:1px solid var(--line);font-size:.84rem}
+.achievement-badge::before{content:'';width:8px;height:9px;background:var(--deep);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.btn-order{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:999px;background:var(--ink);color:#fff;font:500 .95rem 'Onest',sans-serif;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn-order:hover{background:var(--deep);transform:translateY(-2px);color:#fff}
+.rv-title{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.rv-title i{color:var(--deep);font-size:1.1rem}
+.rv-title h2{font-size:2rem}
+.review{display:flex;gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+.review:first-of-type{border-top:0}
+.review-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid var(--line);padding:2px;background:#fff;flex:none}
+.review .nm{font:500 1.35rem var(--serif)}
+.review .dt{font-size:.78rem;color:var(--mu)}
+.review .st{color:var(--tx);letter-spacing:2px;font-size:.85rem;margin:4px 0 6px}
+.review .st i{color:#c4c8bd;font-style:normal}
+.review p{margin:0;color:#3b4a43}
+.loadbox{text-align:center;padding:70px 20px;color:var(--mu)}
+.loadbox>i{color:var(--deep);font-size:2.2rem;margin-bottom:12px;display:block}
+.page-link-premium{display:grid}
+@media(max-width:900px){
+  .medal{height:340px}
+  .medal-in{width:190px;height:219px}
+  .hx-main img{width:164px;height:190px}
+  .hx-s{width:84px;height:97px;margin:-48px 0 0 -42px}
+  .hx-s b{font-size:1.2rem}
+  .pstats{grid-template-columns:1fr 1fr}
+  .pstats>div:nth-child(3){border-left:0}
+  .pstats>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="brand" href="/"><i class="fas fa-leaf"></i>Detective for Plants</a>
+<a href="/experts" class="nlink"><i class="fas fa-arrow-left"></i>Все эксперты</a>
+</div></nav>
+<header class="ph"><div class="wrap pg">
+<div>
+<div class="crumb"><a href="/experts">Эксперты</a><i class="fas fa-chevron-right"></i><b id="crumbName">Профиль</b></div>
+<h1 id="pName">Загрузка<em>...</em></h1>
+<p class="sub" id="pSpec">&nbsp;</p>
+<div class="rate-row"><span class="stars" id="pStars"></span><span id="pCount"></span></div>
+</div>
+<div class="medal" id="medal" aria-hidden="true"><div class="medal-in" id="medalIn">
+<div class="hx hx-main"><img id="pAvatar" src="/static/placeholder.png" alt="" onerror="this.onerror=null;this.src='/static/placeholder.png'"></div>
+<div class="hx hx-s" style="--y:-96px;--r:215px;--d:0s"><b id="mRate">—</b><span>рейтинг</span></div>
+<div class="hx hx-s" style="--y:30px;--r:235px;--d:-9s"><b id="mOrd">—</b><span>заказов</span></div>
+<div class="hx hx-s" style="--y:118px;--r:205px;--d:-18s"><b id="mPrice">—</b><span>цена от</span></div>
+</div></div>
+</div></header>
+<div class="main-content"><div class="container" id="content"><div class="card-premium loadbox"><div class="spinner-border text-success" style="width:2.6rem;height:2.6rem"></div><p class="mt-3 mb-0">Загрузка профиля...</p></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+const burgerEl = document.getElementById('burger');
+if (burgerEl && menuEl) burgerEl.addEventListener('click', () => menuEl.classList.toggle('open'));
+</script>
+<script>
+
+var expertId = window.location.pathname.split('/').pop();
+function escapeHtml(text) {
+  if (text === null || text === undefined) return '';
+  return String(text).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; });
+}
+function getStars(rating) {
+  var full = Math.max(0, Math.min(5, Math.round(rating)));
+  return '★'.repeat(full) + '<i>' + '★'.repeat(5 - full) + '</i>';
+}
+function getAvatarUrl(user) {
+  if (!user) return '/static/placeholder.png';
+  if (user.avatar) return user.avatar;
+  if (user.profile && user.profile.avatar) return user.profile.avatar;
+  if (user.avatar_url) return user.avatar_url;
+  return '/static/placeholder.png';
+}
+function loadProfile() {
+  fetch('/api/v1/experts/requests/public/' + expertId)
+    .then(function (response) { if (!response.ok) throw new Error('Эксперт не найден'); return response.json(); })
+    .then(function (expert) {
+      var rating = Number(expert.rating) || 0;
+      document.title = (expert.full_name || 'Эксперт') + ' - Detective for Plants';
+      document.getElementById('crumbName').textContent = expert.full_name || 'Профиль';
+      document.getElementById('pName').textContent = expert.full_name || '';
+      document.getElementById('pSpec').innerHTML = '<i class="fas fa-graduation-cap me-2"></i>' + escapeHtml(expert.specialization);
+      document.getElementById('pStars').innerHTML = getStars(rating);
+      document.getElementById('pCount').textContent = '(' + expert.reviews_count + ' отзывов)';
+      var av = document.getElementById('pAvatar'); av.src = getAvatarUrl(expert);
+      document.getElementById('mRate').textContent = rating.toFixed(1);
+      document.getElementById('mOrd').textContent = expert.completed_orders;
+      document.getElementById('mPrice').textContent = expert.price_from + ' ₽';
+
+      var html = '<div class="card-premium">';
+      html += '<div class="pstats">';
+      html += '<div><div class="stat-value">' + escapeHtml(expert.completed_orders) + '</div><div class="stat-cap">Выполнено заказов</div></div>';
+      html += '<div><div class="stat-value">' + escapeHtml(expert.avg_response_time) + '</div><div class="stat-cap">Среднее время ответа</div></div>';
+      html += '<div><div class="stat-value">' + escapeHtml(expert.price_from) + ' ₽</div><div class="stat-cap">Минимальная цена</div></div>';
+      html += '<div><div class="stat-value">' + rating.toFixed(1) + '</div><div class="stat-cap">Рейтинг</div></div>';
+      html += '</div>';
+      if (expert.about) html += '<p class="about"><i class="fas fa-info-circle"></i>' + escapeHtml(expert.about) + '</p>';
+      if (expert.achievements && expert.achievements.length > 0) {
+        html += '<div class="ach">';
+        for (var i = 0; i < expert.achievements.length; i++) html += '<span class="achievement-badge">' + escapeHtml(expert.achievements[i]) + '</span>';
+        html += '</div>';
+      }
+      html += '<a href="/create-request?expert=' + encodeURIComponent(expert.id) + '" class="btn-order"><i class="fas fa-calendar-check"></i>Заказать консультацию</a>';
+      html += '</div>';
+      html += '<div class="card-premium" id="reviews"></div>';
+      document.getElementById('content').innerHTML = html;
+      loadReviews(1);
+    })
+    .catch(function (error) {
+      document.getElementById('pName').textContent = 'Эксперт не найден';
+      document.getElementById('content').innerHTML = '<div class="card-premium loadbox"><i class="fas fa-exclamation-triangle"></i><p class="mb-0">' + escapeHtml(error.message) + '</p></div>';
+    });
+}
+function loadReviews(page) {
+  var container = document.getElementById('reviews');
+  if (!container) return;
+  container.innerHTML = '<div class="loadbox"><div class="spinner-border text-success"></div><p class="mt-3 mb-0">Загрузка отзывов...</p></div>';
+  fetch('/api/v1/experts/requests/public/' + expertId + '/reviews?page=' + page + '&per_page=5')
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      if (!data.reviews || data.reviews.length === 0) {
+        container.innerHTML = '<div class="loadbox"><i class="fas fa-comment-slash"></i><p class="mb-0">Пока нет отзывов</p></div>';
+        return;
+      }
+      var html = '<div class="rv-title"><i class="fas fa-star"></i><h2>Отзывы клиентов</h2></div>';
+      for (var i = 0; i < data.reviews.length; i++) {
+        var r = data.reviews[i];
+        html += '<div class="review"><img src="' + escapeHtml(getAvatarUrl(r)) + '" class="review-avatar" alt="" onerror="this.onerror=null;this.src=\'/static/default-avatar.png\'">';
+        html += '<div style="flex:1"><div class="nm">' + escapeHtml(r.client_name) + '</div><div class="dt">' + escapeHtml(r.created_at) + '</div>';
+        html += '<div class="st">' + getStars(r.rating) + '</div><p>' + escapeHtml(r.comment) + '</p></div></div>';
+      }
+      if (data.total_pages > 1) {
+        html += '<div class="pagination-premium" style="margin-top:18px">';
+        for (var p = 1; p <= data.total_pages; p++) {
+          html += '<button class="page-link-premium' + (p === page ? ' act' : '') + '" onclick="loadReviews(' + p + ')"' + (p === page ? ' style="background:var(--ink);border-color:var(--ink);color:var(--mint)"' : '') + '>' + p + '</button>';
+        }
+        html += '</div>';
+      }
+      container.innerHTML = html;
+    })
+    .catch(function () {
+      container.innerHTML = '<div class="loadbox"><i class="fas fa-exclamation-triangle"></i><p class="mb-0">Не удалось загрузить отзывы</p></div>';
+    });
+}
+(function () {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ph = document.querySelector('.ph'), m = document.getElementById('medalIn');
+    ph.addEventListener('pointermove', function (e) { var b = ph.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; m.style.transform = 'rotateX(' + (12 - y * 16) + 'deg) rotateY(' + (-16 + x * 26) + 'deg)'; });
+  }
+})();
+loadProfile();
+
+</script>
+<script src="/templates/common.js"></script>
+</body>
+</html>

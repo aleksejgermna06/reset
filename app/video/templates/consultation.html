@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Видео-консультация — Detective for Plants</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/video/static/css/consultation.css">
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <div>Видео-консультация</div>
+                <small style="color: var(--text-muted); font-weight: 400;">Заявка #{{ request_id or '—' }}</small>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span id="roleLabel" style="font-size: 13px; color: var(--text-muted);"></span>
+            <span id="latencyBadge" class="latency-badge">WebRTC</span>
+            <span id="connectionStatus" class="status-pill connecting">Подключение…</span>
+        </div>
+    </header>
+
+    <main class="stage">
+        <section class="video-main">
+            <video id="mainVideo" autoplay playsinline></video>
+            <canvas id="arCanvas" class="ar-overlay"></canvas>
+
+            <div class="video-pip">
+                <video id="pipVideo" autoplay playsinline muted></video>
+            </div>
+
+            <div id="waitingOverlay" class="waiting-overlay">
+                <div class="spinner"></div>
+                <p>Ожидаем подключения собеседника…</p>
+                <p style="color: var(--text-muted); font-size: 14px;">Низкая задержка через WebRTC (~100–300 ms)</p>
+            </div>
+        </section>
+
+        <aside id="expertTools" class="sidebar hidden">
+            <h3>AR-разметка</h3>
+            <div class="tool-grid">
+                <button type="button" class="tool-btn active" data-tool="pen" title="Кисть"><i class="fas fa-pen"></i></button>
+                <button type="button" class="tool-btn" data-tool="arrow" title="Стрелка"><i class="fas fa-long-arrow-alt-right"></i></button>
+                <button type="button" class="tool-btn" data-tool="circle" title="Область"><i class="far fa-circle"></i></button>
+                <button type="button" class="tool-btn" data-tool="clear" title="Очистить"><i class="fas fa-eraser"></i></button>
+            </div>
+            <div class="color-row">
+                <span class="color-swatch active" data-color="#ff5252" style="background:#ff5252"></span>
+                <span class="color-swatch" data-color="#ffeb3b" style="background:#ffeb3b"></span>
+                <span class="color-swatch" data-color="#4caf50" style="background:#4caf50"></span>
+                <span class="color-swatch" data-color="#29b6f6" style="background:#29b6f6"></span>
+            </div>
+            <ul class="hint-list">
+                <li>Указывайте проблемные зоны прямо на видео</li>
+                <li>Клиент видит разметку в реальном времени</li>
+                <li>Работает в браузере без установки</li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer class="controls">
+        <button type="button" id="btnBack" class="ctrl-btn" title="Назад"><i class="fas fa-arrow-left"></i></button>
+        <button type="button" id="btnMute" class="ctrl-btn" title="Микрофон"><i class="fas fa-microphone"></i></button>
+        <button type="button" id="btnVideo" class="ctrl-btn" title="Камера"><i class="fas fa-video"></i></button>
+        <button type="button" id="btnScreenShare" class="ctrl-btn" title="Поделиться экраном"><i class="fas fa-desktop"></i></button>
+        <button type="button" id="btnEnd" class="ctrl-btn end-call" title="Завершить"><i class="fas fa-phone-slash"></i></button>
+        <button type="button" id="btnExpertMode" class="ctrl-btn" title="Режим эксперта" style="background: #ff9800; color: #000;">
+            <i class="fas fa-user-shield"></i>
+        </button>
+    </footer>
+</div>
+
+<script>
+    window.VIDEO_ROOM_ID = {{ room_id|tojson }};
+    window.VIDEO_IS_EXPERT = {{ 'true' if is_expert else 'false' }};
+    console.log('Video page loaded:', {room_id: window.VIDEO_ROOM_ID, is_expert: window.VIDEO_IS_EXPERT});
+</script>
+<script src="/video/static/js/consultation.js"></script>
+</body>
+</html>

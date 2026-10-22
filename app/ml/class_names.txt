@@ -1,0 +1,38 @@
+Apple Scab
+Apple Black Rot
+Apple Cedar Rust
+Apple healthy
+Blueberry healthy
+Cherry healthy
+Cherry Powdery Mildew
+Corn Gray Leaf Spot
+Corn Common Rust
+Corn Northern Leaf Blight
+Corn healthy
+Grape Black Rot
+Grape Black Measles
+Grape Leaf Blight
+Grape healthy
+Orange Huanglongbing
+Peach Bacterial Spot
+Peach healthy
+Pepper Bacterial Spot
+Pepper healthy
+Potato Early Blight
+Potato Late Blight
+Potato healthy
+Raspberry healthy
+Soybean healthy
+Squash Powdery Mildew
+Strawberry healthy
+Strawberry Leaf Scorch
+Tomato Bacterial Spot
+Tomato Early Blight
+Tomato Late Blight
+Tomato Leaf Mold
+Tomato Septoria Leaf Spot
+Tomato Spider Mites
+Tomato Target Spot
+Tomato Yellow Leaf Curl Virus
+Tomato Mosaic Virus
+Tomato healthy

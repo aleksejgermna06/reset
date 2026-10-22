@@ -1,14 +1,13 @@
 from sqlalchemy import Enum as SAEnum
+from sqlalchemy.dialects.postgresql import JSONB
 
 from app import db
 from app.expert_moderation.enums.enums import enum_values
-from app.requests.enums.statuses import RequestStatus, PaymentStatus
+from app.requests.enums.statuses import PaymentStatus, RequestStatus
 from app.utils.time import utc_now
-from sqlalchemy.dialects.postgresql import JSONB
 
 
 class Request(db.Model):
-
     __tablename__ = "requests"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -59,11 +58,15 @@ class Request(db.Model):
         cascade="all, delete-orphan",
         lazy="selectin",
     )
-    responses = db.relationship("ExpertResponse", back_populates="request", cascade="all, delete-orphan")
+    responses = db.relationship(
+        "ExpertResponse", back_populates="request", cascade="all, delete-orphan"
+    )
     client = db.relationship("User", back_populates="requests", lazy="selectin")
 
     def to_dict(self, include_photos: bool = False) -> dict:
-        status = self.status.value if isinstance(self.status, RequestStatus) else self.status
+        status = (
+            self.status.value if isinstance(self.status, RequestStatus) else self.status
+        )
         payment = (
             self.payment_status.value
             if isinstance(self.payment_status, PaymentStatus)

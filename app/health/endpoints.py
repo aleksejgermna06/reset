@@ -1,11 +1,8 @@
 from flask_restx import Resource
 from injector import inject
 
+from app.health.schemas import health_model, health_ns
 from app.health.service import HealthService
-from app.health.schemas import (
-    health_model,
-    health_ns,
-)
 
 
 @health_ns.route("")
@@ -22,5 +19,8 @@ class Health(Resource):
         if not self._health.check_db_connection():
             return {"status": "error", "database": "disconnected"}, 500
 
-        return {"status": "ok", "database": "ok", "tables_count": self._health.get_tables_count()}
-
+        return {
+            "status": "ok",
+            "database": "ok",
+            "tables_count": self._health.get_tables_count(),
+        }

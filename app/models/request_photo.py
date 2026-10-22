@@ -1,9 +1,10 @@
+from sqlalchemy import Enum as SAEnum
+from sqlalchemy.dialects.postgresql import JSONB
+
 from app import db
 from app.expert_moderation.enums.enums import enum_values
 from app.uploads.enums.photo_ml_status_enum import PhotoMlStatus
 from app.utils.time import utc_now
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy import Enum as SAEnum
 
 
 class RequestPhoto(db.Model):
@@ -43,7 +44,11 @@ class RequestPhoto(db.Model):
         return self.s3_url
 
     def to_dict(self) -> dict:
-        ml = self.ml_status.value if isinstance(self.ml_status, PhotoMlStatus) else self.ml_status
+        ml = (
+            self.ml_status.value
+            if isinstance(self.ml_status, PhotoMlStatus)
+            else self.ml_status
+        )
         return {
             "id": self.id,
             "request_id": self.diagnostic_request_id,

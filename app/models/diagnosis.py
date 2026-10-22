@@ -3,17 +3,23 @@ from app.utils.time import utc_now
 
 
 class Diagnosis(db.Model):
-    __tablename__ = 'diagnoses'
+    __tablename__ = "diagnoses"
 
     id = db.Column(db.Integer, primary_key=True)
     request_id = db.Column(
-        db.Integer, db.ForeignKey('requests.id', ondelete="CASCADE"),
-        nullable=False, unique=True
+        db.Integer,
+        db.ForeignKey("requests.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
     )
     expert_id = db.Column(
-        db.Integer, db.ForeignKey('users.id', ondelete="CASCADE"),
-        nullable=False, index=True
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
+    qr_token = db.Column(db.String(64), unique=True, nullable=True)
+    plant_name = db.Column(db.String(200), nullable=True)
 
     diagnosis_text = db.Column(db.Text, nullable=False)
     treatment_text = db.Column(db.Text)
@@ -22,12 +28,18 @@ class Diagnosis(db.Model):
     recommendation = db.Column(db.Text)
 
     created_at = db.Column(db.DateTime, default=utc_now, nullable=False)
-    updated_at = db.Column(db.DateTime, default=utc_now, onupdate=utc_now, nullable=False)
+    updated_at = db.Column(
+        db.DateTime, default=utc_now, onupdate=utc_now, nullable=False
+    )
 
     request = db.relationship("Request", backref=db.backref("diagnosis", uselist=False))
     expert = db.relationship("User", backref="expert_diagnoses")
-    tracker = db.relationship("RecoveryTracker", back_populates="diagnosis", uselist=False,
-                              cascade="all, delete-orphan")
+    tracker = db.relationship(
+        "RecoveryTracker",
+        back_populates="diagnosis",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )
 
     def to_dict(self) -> dict:
         return {
@@ -45,6 +57,3 @@ class Diagnosis(db.Model):
 
     def __repr__(self) -> str:
         return f"<Diagnosis id={self.id} request_id={self.request_id}>"
-
-
-

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Детектив растений — карта полей</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f3f6f2;--panel:rgba(255,255,255,.84);--ink:#13231b;--mute:#5b6e64;--line:rgba(19,35,27,.11);--brand:#1c8a5a;--on:#fff;--sh:0 10px 30px rgba(10,30,20,.16)}
+[data-theme=dark]{--bg:#0d1612;--panel:rgba(16,27,22,.85);--ink:#e5efe9;--mute:#90a69a;--line:rgba(229,239,233,.12);--brand:#3fc88b;--on:#06150e;--sh:0 10px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+#map{position:fixed;inset:0;background:var(--bg)}
+.glass{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 12px}
+button:hover{background:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pri{background:var(--brand);color:var(--on);border-color:transparent;font-weight:600}.pri:hover{background:var(--brand);filter:brightness(1.1)}
+small{color:var(--mute);font-size:12px}
+input[type=search],input:not([type]),select,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.side{position:fixed;left:12px;top:12px;bottom:12px;width:340px;z-index:500;display:flex;flex-direction:column;gap:10px;padding:14px}
+.brand{display:flex;align-items:center;gap:10px}.brand div{flex:1}.brand b{display:block;font-size:16px;font-weight:800}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--brand);font-size:20px}
+.tabs,.seg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px}.tabs button,.seg button{flex:1;border:0}
+.tabs .on,.seg .on{background:var(--brand);color:var(--on);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border-radius:99px;padding:4px 10px;font-size:12px}.chip.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.item:hover,.item.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.item div{flex:1;min-width:0}.item b,.item small{display:block}.item i{width:10px;height:10px;border-radius:50%;flex:none}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
+.empty{color:var(--mute);margin:8px 2px}.side footer{display:grid;gap:6px}
+.right{position:fixed;right:12px;top:12px;width:300px;max-height:calc(100vh - 110px);z-index:500;display:flex;flex-direction:column;gap:10px;pointer-events:none}.right>*{pointer-events:auto}
+.layers{padding:12px;display:grid;gap:8px}.sw{display:flex;gap:8px;align-items:center;cursor:pointer}.sw input{accent-color:var(--brand)}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1;padding:6px 8px;font-size:12px}
+.detail{padding:14px;overflow:auto}.dh{display:flex;justify-content:space-between;gap:8px}.dh h2{margin:0;font-size:18px}
+.gauge{display:flex;align-items:center;gap:12px;margin:12px 0}.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:8}.ring .bg{stroke:var(--line)}.ring text{font:800 18px Manrope,sans-serif;fill:var(--ink);text-anchor:middle}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.stats b{font-size:18px;display:block}
+h4{margin:12px 0 6px;font-size:13px}
+.bars{display:flex;gap:6px;height:76px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.bars i{width:100%;background:#4aa3e8;border-radius:5px 5px 2px 2px;display:block}
+.note{margin:12px 0;padding:10px 12px;border-radius:12px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}.note p{margin:2px 0 0;color:var(--mute)}
+.acts{display:grid;gap:6px}
+.player{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 740px));min-width:300px;z-index:500;display:flex;gap:10px;align-items:center;padding:10px 14px}
+.player input[type=range]{flex:1;accent-color:var(--brand)}.player #po{flex:none;width:64px}.player span{font-size:12px;min-width:112px}
+.bar{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:600;padding:10px 14px;display:flex;gap:8px;align-items:center}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+dialog{width:min(420px,92vw);border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:20px;box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(5,15,10,.5);backdrop-filter:blur(3px)}dialog h3{margin:0 0 12px;font-size:18px}
+dialog label{display:grid;gap:4px;margin:10px 0;color:var(--mute);font-size:12px}#pv{width:100%;max-height:160px;object-fit:cover;border-radius:10px}
+#toasts{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:900;display:grid;gap:6px}
+.toast{padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:var(--sh);animation:in .25s}@keyframes in{from{opacity:0;translate:0 8px}}
+[data-theme=dark] .base-tiles{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink);backdrop-filter:blur(12px)}
+.leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.pp{display:grid;gap:6px}.pp p{margin:0}.pp img{width:100%;border-radius:8px;max-height:130px;object-fit:cover}
+@media(max-width:900px){.side{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:40vh}.right{left:8px;right:8px;width:auto;top:64px;max-height:46vh}
+.player{width:calc(100vw - 16px);min-width:0;bottom:calc(40vh + 16px)}.leaflet-control-zoom{display:none}.bar{width:calc(100vw - 16px);top:8px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<aside class="side glass">
+  <header class="brand"><span class="logo">🌿</span><div><b>Детектив растений</b><small>Поля, погода и случаи болезней</small></div>
+    <button id="theme" aria-label="Сменить тему">◐</button></header>
+  <div class="tabs"><button data-tab="fields" class="on">Поля</button><button data-tab="cases">Случаи</button></div>
+  <input id="q" type="search" placeholder="Найти поле" aria-label="Поиск">
+  <div id="chips" class="chips"></div>
+  <div id="list" class="list"></div>
+  <footer><button class="pri" id="addField">Нарисовать поле</button><button id="addCase">Сообщить о болезни</button><button class="pri" id="exit">Главное меню</button></footer>
+</aside>
+
+<section class="right">
+  <div class="glass layers">
+    <div class="seg" id="base"><button data-b="map" class="on">Схема</button><button data-b="sat">Спутник</button></div>
+    <label class="sw"><input type="checkbox" id="lRain"> Осадки (радар)</label>
+    <label class="sw"><input type="checkbox" id="lFields" checked> Поля</label>
+    <label class="sw"><input type="checkbox" id="lCases" checked> Случаи болезней</label>
+    <div class="row"><button id="gWorld">Весь мир</button><button id="gFields">Мои поля</button><button id="gMe">Где я</button></div>
+  </div>
+  <div id="detail" class="glass detail" hidden></div>
+</section>
+
+<div id="player" class="glass player" hidden>
+  <button id="pp" aria-label="Пуск">▶</button>
+  <input type="range" id="ps" min="0" max="0" value="0" aria-label="Время радара"><span id="pt"></span>
+  <input type="range" id="po" min=".2" max="1" step=".1" value=".7" aria-label="Прозрачность">
+</div>
+<div id="bar" class="glass bar" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toasts"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API='/api/v1/satellite',IS_EXPERT=true; // TODO: взять роль из профиля пользователя
+const HEX={low:'#1f9d63',medium:'#e0920a',high:'#d63f2d',unknown:'#8696a0'},C=r=>HEX[r]||HEX.unknown;
+const RISK={low:'Низкий',medium:'Средний',high:'Высокий',unknown:'Нет данных'};
+const RTXT={low:'Растительность в норме',medium:'Вегетация ослаблена, проверьте поле',high:'Сильное угнетение, нужен осмотр',unknown:'Спутниковый скан ещё не готов'};
+const ST={new:['Ждёт эксперта','#d63f2d'],work:['Эксперт в работе','#e0920a'],done:['Вылечено','#1f9d63']};
+const S={fields:[],cases:[],sel:null,tab:'fields',flt:'all',mode:null,pts:[],prev:null,demo:false};
+const PAD=()=>innerWidth>900?{paddingTopLeft:[370,40],paddingBottomRight:[330,90],maxZoom:15}:{padding:[40,40],maxZoom:15};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)};
+
+async function api(path,method='GET',body){
+  const fd=body instanceof FormData;
+  const r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+localStorage.getItem('access_token'),...(body&&!fd?{'Content-Type':'application/json'}:{})},body:fd?body:body&&JSON.stringify(body)});
+  if(!r.ok){let m;try{m=(await r.json()).message}catch{}throw new Error(m||r.status)}
+  return r.status===204?null:r.json();
+}
+
+/* ---------- демо-данные, если API недоступен ---------- */
+const sq=(x,y,w,h)=>JSON.stringify({type:'Polygon',coordinates:[[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]]]});
+const ago=d=>new Date(Date.now()-d*864e5).toISOString();
+const DEMO_F=()=>[
+  {id:1,name:'Северное поле',geometry:sq(27.46,53.93,.03,.016),risk:{risk_level:'low',ndvi:.72,last_scan:ago(2)}},
+  {id:2,name:'Яблоневый сад',geometry:sq(27.52,53.9,.02,.012),risk:{risk_level:'medium',ndvi:.46,last_scan:ago(3)}},
+  {id:3,name:'Картофель у реки',geometry:sq(27.43,53.88,.025,.014),risk:{risk_level:'high',ndvi:.24,last_scan:ago(1)}}];
+const DEMO_C=()=>[
+  {id:1,culture:'Картофель',symptoms:['Пятна на листьях','Увядание'],text:'Бурые пятна после недели дождей, края листьев чернеют.',lat:53.887,lng:27.44,status:'new',author:'Игорь',ts:Date.now()-864e5},
+  {id:2,culture:'Яблоня',symptoms:['Налёт'],text:'Белёсый налёт на молодых листьях.',lat:53.905,lng:27.53,status:'work',expert:'Мария К.',author:'Анна',ts:Date.now()-3*864e5}];
+
+/* ---------- карта ---------- */
+const map=L.map('map',{zoomControl:false,worldCopyJump:true,minZoom:2}).setView([53.9,27.5],11);
+L.control.zoom({position:'bottomright'}).addTo(map);
+const gF=L.layerGroup().addTo(map),gC=L.layerGroup().addTo(map);
+let base='map',tile,theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+function setBase(){
+  if(tile)map.removeLayer(tile);
+  tile=base==='sat'
+    ?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri'})
+    :L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'base-tiles',attribution:'© OpenStreetMap'});
+  tile.addTo(map).bringToBack();
+}
+function applyTheme(){document.documentElement.dataset.theme=theme;setBase()}
+$('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+$$('#base button').forEach(b=>b.onclick=()=>{base=b.dataset.b;$$('#base button').forEach(x=>x.classList.toggle('on',x===b));setBase()});
+applyTheme();
+
+/* ---------- поля ---------- */
+const gj=f=>JSON.parse(f.geometry),ctr=f=>L.geoJSON(gj(f)).getBounds().getCenter();
+async function load(){
+  try{
+    S.fields=(await api('/fields')).filter(f=>{try{gj(f);return true}catch{return false}});
+    await Promise.all(S.fields.map(async f=>f.risk=await api(`/fields/${f.id}/risk`).catch(()=>({risk_level:'unknown'}))));
+    S.cases=await api('/reports').catch(()=>S.cases);S.demo=false;
+  }catch{S.demo=true;S.fields=DEMO_F();S.cases=DEMO_C()}
+  drawFields();drawCases();renderList();
+  if(S.fields.length)map.fitBounds(L.featureGroup(S.fields.map(f=>f.layer)).getBounds(),PAD());
+  if(S.demo)toast('Демо-режим: войдите, чтобы увидеть свои поля');
+}
+function drawFields(){
+  gF.clearLayers();
+  S.fields.forEach(f=>{const c=C(f.risk?.risk_level),on=f.id===S.sel;
+    f.layer=L.geoJSON(gj(f),{style:{color:c,weight:on?4:2,fillColor:c,fillOpacity:on?.45:.3}})
+      .bindTooltip(f.name,{sticky:true}).on('click',()=>{if(!S.mode)select(f.id)}).addTo(gF)});
+}
+function renderList(){
+  const q=$('#q').value.toLowerCase(),n={all:S.fields.length};
+  S.fields.forEach(f=>{const r=f.risk?.risk_level||'unknown';n[r]=(n[r]||0)+1});
+  $('#chips').hidden=S.tab!=='fields';
+  $('#chips').innerHTML=[['all','Все'],['high','Высокий'],['medium','Средний'],['low','Низкий']].map(([k,t])=>`<button class="chip${S.flt===k?' on':''}" data-f="${k}">${t} ${n[k]||0}</button>`).join('');
+  let h='';
+  if(S.tab==='fields'){
+    h=S.fields.filter(f=>(S.flt==='all'||f.risk?.risk_level===S.flt)&&f.name.toLowerCase().includes(q)).map(f=>{
+      const r=f.risk||{},c=C(r.risk_level);
+      return `<div class="item${S.sel===f.id?' on':''}" data-id="${f.id}" tabindex="0"><i style="background:${c}"></i><div><b>${esc(f.name)}</b><small>${r.ndvi!=null?'NDVI '+r.ndvi.toFixed(2):'ждём спутниковый скан'}</small></div><span class="tag" style="--c:${c}">${RISK[r.risk_level]||RISK.unknown}</span></div>`}).join('')
+      ||'<p class="empty">Полей нет. Нарисуйте первое на карте — спутник проверит его автоматически.</p>';
+  }else{
+    h=S.cases.filter(c=>(c.culture+c.symptoms.join()).toLowerCase().includes(q)).map(c=>{const s=ST[c.status];
+      return `<div class="item" data-case="${c.id}" tabindex="0"><i style="background:${s[1]}"></i><div><b>${esc(c.culture)}</b><small>${esc(c.symptoms.join(', '))}</small></div><span class="tag" style="--c:${s[1]}">${s[0]}</span></div>`}).join('')
+      ||'<p class="empty">Случаев нет. Заметили болезнь? Нажмите «Сообщить о болезни» и отметьте место на карте.</p>';
+  }
+  $('#list').innerHTML=h;
+}
+$('#list').onclick=e=>{const it=e.target.closest('.item');if(it)it.dataset.id?select(+it.dataset.id):focusCase(+it.dataset.case)};
+$('#list').onkeydown=e=>e.key==='Enter'&&e.target.click();
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.flt=b.dataset.f;renderList()}};
+$('#q').oninput=renderList;
+function tabs(){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===S.tab));$('#q').placeholder=S.tab==='fields'?'Найти поле':'Найти по культуре или симптому'}
+$$('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;tabs();renderList()});
+
+/* ---------- карточка поля и погода ---------- */
+async function wx(f){
+  const c=ctr(f),r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=precipitation_sum&timezone=auto&forecast_days=7`);
+  if(!r.ok)throw 0;return r.json();
+}
+function fungal(w){ // простая эвристика по влажности, температуре и осадкам
+  const c=w.current,p=w.daily.precipitation_sum.slice(0,3).reduce((a,b)=>a+b,0);
+  const s=(c.relative_humidity_2m>80?2:c.relative_humidity_2m>65?1:0)+(c.temperature_2m>=12&&c.temperature_2m<=28?1:0)+(p>8?2:p>2?1:0);
+  return s>=4?['high','Высокий риск грибковых болезней','Влажно, тепло и ждут осадки. Осмотрите листья и подумайте о профилактике.']
+    :s>=2?['medium','Умеренный риск грибковых болезней','Условия местами благоприятны для грибка. Проверяйте нижние листья.']
+    :['low','Погода спокойная','Быстрого развития грибка сейчас не ожидается.'];
+}
+const ring=(v,c)=>`<svg class="ring" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="34"/><circle cx="42" cy="42" r="34" stroke="${c}" stroke-linecap="round" stroke-dasharray="${(Math.max(0,v||0)*213.6).toFixed(1)} 213.6" transform="rotate(-90 42 42)"/><text x="42" y="47">${v!=null?v.toFixed(2):'—'}</text></svg>`;
+function showDetail(f){
+  const r=f.risk||{},c=C(r.risk_level),w=f.wx;
+  let wh='<p class="empty">Загружаем погоду…</p>';
+  if(w){
+    const d=w.daily.precipitation_sum,mx=Math.max(5,...d),fg=fungal(w);
+    wh=`<div class="stats"><div><b>${w.current.temperature_2m}°</b><small>температура</small></div><div><b>${w.current.relative_humidity_2m}%</b><small>влажность</small></div><div><b>${w.current.wind_speed_10m}</b><small>ветер, км/ч</small></div></div>
+    <h4>Осадки на 7 дней: ${d.reduce((a,b)=>a+b,0).toFixed(0)} мм</h4>
+    <div class="bars">${d.map((x,i)=>`<div title="${x} мм"><i style="height:${Math.max(4,x/mx*58)}px"></i><small>${new Date(w.daily.time[i]).toLocaleDateString('ru',{weekday:'short'})}</small></div>`).join('')}</div>
+    <div class="note" style="--c:${C(fg[0])}"><b>${fg[1]}</b><p>${fg[2]}</p></div>`;
+  }
+  $('#detail').innerHTML=`<div class="dh"><div><h2>${esc(f.name)}</h2><small>Скан: ${r.last_scan?new Date(r.last_scan).toLocaleDateString('ru'):'ещё нет'}</small></div><button data-a="close" aria-label="Закрыть">✕</button></div>
+  <div class="gauge">${ring(r.ndvi,c)}<div><span class="tag" style="--c:${c}">Риск: ${RISK[r.risk_level]||RISK.unknown}</span><p style="margin:6px 0 0">${RTXT[r.risk_level]||RTXT.unknown}</p></div></div>${wh}
+  <div class="acts"><button class="pri" data-a="report">Сообщить о проблеме на этом поле</button><button data-a="passport">Паспорт поля</button><button data-a="refresh">Обновить данные</button><button data-a="del">Удалить поле</button></div>`;
+  $('#detail').hidden=false;
+}
+async function select(id){
+  const f=S.fields.find(x=>x.id===id);if(!f)return;S.sel=id;
+  S.fields.forEach(x=>x.layer.setStyle({weight:x===f?4:2,fillOpacity:x===f?.45:.3}));
+  map.flyToBounds(f.layer.getBounds(),{...PAD(),maxZoom:16,duration:.8});
+  renderList();showDetail(f);
+  if(!f.wx){try{f.wx=await wx(f);if(S.sel===id)showDetail(f)}catch{toast('Не удалось загрузить погоду')}}
+}
+async function refresh(f){
+  f.wx=null;showDetail(f);
+  if(!S.demo){try{await api(`/fields/${f.id}/weather`,'POST');f.risk=await api(`/fields/${f.id}/risk`)}catch{toast('Сервер не обновил данные, показываем прогноз')}}
+  try{f.wx=await wx(f)}catch{}
+  drawFields();renderList();showDetail(f);toast('Данные обновлены');
+}
+$('#detail').onclick=async e=>{
+  const a=e.target.closest('[data-a]')?.dataset.a,f=S.fields.find(x=>x.id===S.sel);
+  if(a==='close'){S.sel=null;$('#detail').hidden=true;drawFields();renderList()}
+  if(a==='refresh'&&f)refresh(f);
+  if(a==='passport'&&f)location.href=location.pathname.replace(/\/?$/,'/')+'passport/'+f.id;
+  if(a==='report'&&f)openReport(ctr(f));
+  if(a==='del'&&f&&confirm(`Удалить поле «${f.name}»? Данные сканов тоже удалятся.`)){
+    try{if(!S.demo)await api('/fields/'+f.id,'DELETE')}catch(err){return toast('Не удалили: '+err.message)}
+    S.fields=S.fields.filter(x=>x!==f);S.sel=null;$('#detail').hidden=true;drawFields();renderList();toast('Поле удалено')}
+};
+
+/* ---------- радар осадков ---------- */
+const R={fr:[],ly:{},i:0,t:null};
+async function radarOn(){
+  $('#player').hidden=false;
+  if(!R.fr.length){
+    try{const j=await(await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+      R.host=j.host;R.fr=[...j.radar.past,...(j.radar.nowcast||[])];$('#ps').max=R.fr.length-1;R.i=j.radar.past.length-1}
+    catch{toast('Радар осадков сейчас недоступен');$('#lRain').checked=false;$('#player').hidden=true;return}
+  }
+  show(R.i);
+}
+function radarOff(){play(false);$('#player').hidden=true;Object.values(R.ly).forEach(l=>map.removeLayer(l))}
+function show(i){
+  R.i=i;const f=R.fr[i];Object.values(R.ly).forEach(l=>l.setOpacity(0));
+  if(!R.ly[i])R.ly[i]=L.tileLayer(`${R.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0,zIndex:350,maxNativeZoom:7,maxZoom:19});
+  if(!map.hasLayer(R.ly[i]))R.ly[i].addTo(map);
+  R.ly[i].setOpacity(+$('#po').value);$('#ps').value=i;
+  $('#pt').textContent=new Date(f.time*1000).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (прогноз)':'');
+}
+function play(on){if(R.t){clearInterval(R.t);R.t=null}if(on)R.t=setInterval(()=>show((R.i+1)%R.fr.length),650);$('#pp').textContent=on?'❚❚':'▶'}
+$('#pp').onclick=()=>play(!R.t);
+$('#ps').oninput=e=>{play(false);show(+e.target.value)};
+$('#po').oninput=()=>R.ly[R.i]?.setOpacity(+$('#po').value);
+$('#lRain').onchange=e=>e.target.checked?radarOn():radarOff();
+$('#lFields').onchange=e=>map[e.target.checked?'addLayer':'removeLayer'](gF);
+$('#lCases').onchange=e=>map[e.target.checked?'addLayer':'removeLayer'](gC);
+$('#gWorld').onclick=()=>map.flyTo([30,10],2);
+$('#gFields').onclick=()=>S.fields.length&&map.flyToBounds(L.featureGroup(S.fields.map(f=>f.layer)).getBounds(),PAD());
+$('#gMe').onclick=()=>map.locate({setView:true,maxZoom:14});
+map.on('locationfound',e=>L.circleMarker(e.latlng,{radius:7,color:'#fff',fillColor:'#2f80ed',fillOpacity:1}).addTo(map));
+map.on('locationerror',()=>toast('Нет доступа к геопозиции'));
+
+/* ---------- случаи болезней ---------- */
+function popup(c){
+  const s=ST[c.status];
+  return `<div class="pp">${c.photo?`<img src="${esc(c.photo)}" alt="Фото растения">`:''}<b>${esc(c.culture)}</b><span class="tag" style="--c:${s[1]}">${s[0]}</span><p>${esc(c.symptoms.join(', '))}</p><p>${esc(c.text)}</p><small>${esc(c.author)}, ${new Date(c.ts).toLocaleDateString('ru')}${c.expert?', эксперт: '+esc(c.expert):''}</small>${c.request_id?`<small>Заявка №${c.request_id}</small>`:c.mine!==false?`<button class="pri" onclick="callExpert(${c.id})">Создать заявку</button>`:''}${(c.can_manage!==undefined?c.can_manage:IS_EXPERT)&&c.status!=='done'?`<button onclick="setStatus(${c.id},'${c.status==='new'?'work':'done'}')">${c.status==='new'?'Взять в работу':'Отметить вылеченным'}</button>`:''}</div>`;
+}
+function drawCases(){
+  gC.clearLayers();
+  S.cases.forEach(c=>{c.marker=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:`<div class="pin" style="--c:${ST[c.status][1]}">${c.status==='done'?'✓':'!'}</div>`})}).bindPopup(()=>popup(c),{minWidth:220}).addTo(gC)});
+}
+async function callExpert(id){
+  const c=S.cases.find(x=>x.id===id);if(!c)return;
+  try{
+    if(S.demo){c.request_id=1;toast('Демо: заявка создаётся только для вошедших пользователей')}
+    else{const r=await api(`/reports/${id}/call-expert`,'POST');Object.assign(c,r);toast(`Заявка №${r.request_id} создана. Она в разделе «Заявки»`)}
+    drawCases();focusCase(id);
+  }catch(e){toast('Не удалось создать заявку: '+e.message)}
+}
+function focusCase(id){const c=S.cases.find(x=>x.id===id);if(!c)return;map.setView([c.lat,c.lng],Math.max(map.getZoom(),14));c.marker.openPopup()}
+async function setStatus(id,st){
+  const c=S.cases.find(x=>x.id===id);c.status=st;if(st==='work')c.expert='Вы';
+  try{await api(`/reports/${id}`,'PATCH',{status:st})}catch{}
+  drawCases();renderList();focusCase(id);toast(st==='work'?'Случай взят в работу':'Случай закрыт: вылечено');
+}
+const dlg=$('#dlg');dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+function openReport(ll){
+  setMode(null);
+  dlg.innerHTML=`<h3>Что случилось с растением?</h3>
+  <label>Культура<select id="rc">${['Томат','Картофель','Огурец','Яблоня','Виноград','Пшеница','Другое'].map(x=>`<option>${x}</option>`).join('')}</select></label>
+  <div class="chips" id="rs">${['Пятна на листьях','Налёт','Увядание','Жёлтые листья','Гниль','Вредители'].map(x=>`<button type="button" class="chip">${x}</button>`).join('')}</div>
+  <label>Опишите подробнее<textarea id="rt" rows="3" placeholder="Когда заметили и как быстро распространяется"></textarea></label>
+  <label>Фото листа или плода<input id="rp" type="file" accept="image/*"><img id="pv" alt="" hidden></label>
+  <small style="display:block;margin:4px 0 10px">Будет создана заявка: эксперты увидят её и откликнутся с предложением и ценой.</small>
+  <div class="row"><button class="pri" id="rok">Создать заявку</button><button id="rno">Отмена</button></div>`;
+  dlg.showModal();
+  $('#rs').onclick=e=>e.target.closest('.chip')?.classList.toggle('on');
+  $('#rp').onchange=e=>{const f=e.target.files[0];$('#pv').hidden=!f;if(f)$('#pv').src=URL.createObjectURL(f)};
+  $('#rno').onclick=()=>dlg.close();
+  $('#rok').onclick=async()=>{
+    const sy=$$('#rs .on').map(b=>b.textContent),file=$('#rp').files[0];
+    const c={id:Date.now(),culture:$('#rc').value,symptoms:sy.length?sy:['Без уточнения'],text:$('#rt').value||'Без описания',lat:ll.lat,lng:ll.lng,status:'new',author:'Вы',ts:Date.now(),photo:file?URL.createObjectURL(file):null,field_id:S.sel};
+    try{const fd=new FormData();fd.append('data',JSON.stringify({...c,photo:undefined}));if(file)fd.append('photo',file);Object.assign(c,await api('/reports','POST',fd))}catch(e){if(!S.demo){toast('Случай не сохранён: '+e.message);return}}
+    S.cases.unshift(c);S.tab='cases';tabs();drawCases();renderList();dlg.close();focusCase(c.id);toast(c.request_id?`Заявка №${c.request_id} создана, эксперты уведомлены`:'Случай сохранён (демо)');
+  };
+}
+
+/* ---------- режимы: рисование поля и выбор места ---------- */
+function setMode(m){
+  S.mode=m;S.pts=[];if(S.prev){map.removeLayer(S.prev);S.prev=null}
+  map.getContainer().style.cursor=m?'crosshair':'';$('#bar').hidden=!m;
+  if(m==='pin')$('#bar').innerHTML='<span>Кликните по карте там, где заметили проблему</span><button id="bx">Отмена</button>';
+  if(m==='draw')barDraw();
+}
+const barDraw=()=>$('#bar').innerHTML=`<span>Ставьте точки по углам поля: ${S.pts.length}</span><button id="bu" ${S.pts.length?'':'disabled'}>Убрать точку</button><button class="pri" id="bd" ${S.pts.length<3?'disabled':''}>Готово</button><button id="bx">Отмена</button>`;
+function drawPrev(){if(S.prev)map.removeLayer(S.prev);S.prev=(S.pts.length>2?L.polygon:L.polyline)(S.pts,{color:'#3fc88b',dashArray:'6 6',weight:3}).addTo(map);barDraw()}
+$('#bar').onclick=e=>{const id=e.target.id;if(id==='bx')setMode(null);if(id==='bu'){S.pts.pop();drawPrev()}if(id==='bd')nameField()};
+map.on('click',e=>{if(S.mode==='pin')openReport(e.latlng);else if(S.mode==='draw'){S.pts.push(e.latlng);drawPrev()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMode(null)});
+$('#addField').onclick=()=>{setMode('draw')};
+$('#addCase').onclick=()=>{setMode('pin')};
+$('#exit').onclick=()=>{
+    window.location.href = IS_EXPERT ? '/expert/dashboard' : '/dashboard';
+};
+
+function nameField(){
+  const pts=S.pts.slice();
+  dlg.innerHTML=`<h3>Как назвать поле?</h3><label>Название<input id="fn" value="Поле ${S.fields.length+1}"></label><div class="row"><button class="pri" id="fok">Сохранить поле</button><button id="fno">Отмена</button></div>`;
+  dlg.showModal();$('#fno').onclick=()=>dlg.close();
+  $('#fok').onclick=async()=>{
+    const ring=[...pts,pts[0]].map(p=>[+p.lng.toFixed(6),+p.lat.toFixed(6)]);
+    const geometry=JSON.stringify({type:'Polygon',coordinates:[ring]}),name=$('#fn').value.trim()||'Поле';
+    dlg.close();setMode(null);
+    try{await api('/fields','POST',{name,geometry});toast('Поле добавлено, спутник начал проверку');await load()}
+    catch(e){
+      if(!S.demo){toast('Поле не сохранено: '+e.message);return}
+      const f={id:Date.now(),name,geometry,risk:{risk_level:'unknown'}};S.fields.push(f);drawFields();renderList();select(f.id);toast('Демо: поле видно только на этой странице')}
+  };
+}
+
+load();
+</script>
+</body>
+</html>

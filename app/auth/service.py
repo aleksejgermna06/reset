@@ -1,12 +1,14 @@
 from typing import Any, Dict, Tuple
 
-from app.core.error_handlers.error_code import ErrorCode
-from app.core.security import generate_user_tokens
+from injector import inject
+
 from app.auth.request_bodies import UserFullResponse
 from app.auth.user_repository import UserRepository
-from app.models.user import User
-from injector import inject
+from app.core.error_handlers.error_code import ErrorCode
 from app.core.error_handlers.service_error import ServiceError
+from app.core.security import generate_user_tokens
+from app.models.user import User
+
 
 class UserService:
     @inject
@@ -19,8 +21,12 @@ class UserService:
         username: str,
         password: str,
         role_str: str,
+        referral_code: str = None,
+        ip_address: str = None,
+        user_agent: str = None,
     ) -> Tuple[User, Dict[str, Any]]:
         from app.auth.enums.user_role_enum import UserRole
+        from app.referral_systems.service import ReferralService
 
         try:
             role = UserRole(role_str)
@@ -42,6 +48,28 @@ class UserService:
             self._user_repository.rollback()
             raise
 
+        referral_service = ReferralService()
+        referral_service.get_or_create_profile(
+            user_id=user.id,
+            referrer_code=referral_code,
+            ip_address=ip_address,
+            user_agent=user_agent,
+        )
+
+        if referral_code:
+            from app.referral_systems.repository import ReferralRepository
+
+            repo = ReferralRepository()
+            referrer_profile = repo.get_profile_by_code(referral_code)
+            if referrer_profile:
+                referral_service.earn_bonus(
+                    user_id=referrer_profile.user_id,
+                    amount=100,
+                    description=f"Бонус за регистрацию пользователя {username}",
+                    reference_id=user.id,
+                )
+            repo.mark_conversion(referral_code, user.id)
+
         return user, User.to_dict(user)
 
     def authenticate_user(self, login, password):
@@ -53,6 +81,13 @@ class UserService:
         tokens = generate_user_tokens(user)
         user.set_refresh_token(tokens["refresh_token"])
         self._user_repository.commit()
+
+        from flask import session
+
+        from app.translation.service import normalize_locale
+
+        if getattr(user, "language", None):
+            session["lang"] = normalize_locale(user.language)
 
         return {
             **tokens,
@@ -77,7 +112,9 @@ class UserService:
 
         return tokens
 
-    def change_password(self, user_id: int, current_password: str, new_password: str) -> dict:
+    def change_password(
+        self, user_id: int, current_password: str, new_password: str
+    ) -> dict:
         user = self._user_repository.find_by_id(user_id)
         if not user:
             raise ServiceError(code=ErrorCode.USER_NOT_FOUND)

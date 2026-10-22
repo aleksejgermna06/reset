@@ -1,0 +1,375 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Detective for Plants — Админ-панель</title>-->
+<!--    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<button class="menu-btn" id="menuBtn" type="button"><i class="fas fa-bars"></i></button>-->
+<!--<div class="admin-shell">-->
+<!--    <aside class="admin-sidebar">-->
+<!--        <div class="brand">-->
+<!--            <div class="logo">🌿</div>-->
+<!--            <div>-->
+<!--                <b>Detective for Plants</b>-->
+<!--                <small>Управление платформой</small>-->
+<!--                <div class="admin-badge">ADMIN</div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="nav-group">Обзор</div>-->
+<!--        <a data-section="overview" href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i>Главная</a>-->
+<!--        <a data-section="system" href="/admin/system"><i class="fas fa-heartbeat"></i>Система</a>-->
+<!--        <div class="nav-group">Люди</div>-->
+<!--        <a data-section="users" href="/admin/users"><i class="fas fa-users"></i>Пользователи</a>-->
+<!--        <a data-section="experts" href="/admin/experts"><i class="fas fa-user-md"></i>Эксперты</a>-->
+<!--        <a data-section="applications" href="/admin/applications"><i class="fas fa-clipboard-list"></i>Заявки экспертов</a>-->
+<!--        <a data-section="ratings" href="/admin/ratings"><i class="fas fa-star"></i>Оценки</a>-->
+<!--        <div class="nav-group">Операции</div>-->
+<!--        <a data-section="requests" href="/admin/requests"><i class="fas fa-file-alt"></i>Все заявки</a>-->
+<!--        <a data-section="diagnoses" href="/admin/diagnoses"><i class="fas fa-stethoscope"></i>Диагнозы</a>-->
+<!--        <a data-section="complaints" href="/admin/complaints"><i class="fas fa-flag"></i>Жалобы</a>-->
+<!--        <a data-section="chats" href="/admin/chats"><i class="fas fa-comments"></i>Чаты</a>-->
+<!--        <div class="nav-group">Контент и ML</div>-->
+<!--        <a data-section="diseases" href="/admin/diseases"><i class="fas fa-book-medical"></i>Справочник</a>-->
+<!--        <a data-section="partners" href="/admin/partners"><i class="fas fa-seedling"></i>Каталог</a>-->
+<!--        <a data-section="satellite" href="/admin/satellite"><i class="fas fa-satellite"></i>Спутник</a>-->
+<!--        <a data-section="ml" href="/admin/ml"><i class="fas fa-brain"></i>ML</a>-->
+<!--        <div class="nav-group">Деньги и рост</div>-->
+<!--        <a data-section="finance" href="/admin/finance"><i class="fas fa-wallet"></i>Финансы</a>-->
+<!--        <a data-section="referrals" href="/admin/referrals"><i class="fas fa-share-alt"></i>Рефералы</a>-->
+<!--        <a data-section="notifications" href="/admin/notifications"><i class="fas fa-bullhorn"></i>Рассылки</a>-->
+<!--        <div class="nav-group">Аккаунт</div>-->
+<!--        <a href="/dashboard"><i class="fas fa-arrow-left"></i>На сайт</a>-->
+<!--        <a href="/satellite/"><i class="fas fa-map"></i>Карта полей</a>-->
+<!--        <a class="danger" href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i>Выйти</a>-->
+<!--    </aside>-->
+<!--    <main class="admin-main">-->
+<!--        <div class="admin-top">-->
+<!--            <div>-->
+<!--                <h1 id="pageTitle">Панель администратора</h1>-->
+<!--                <p id="pageSubtitle">Сводка по платформе</p>-->
+<!--            </div>-->
+<!--            <div class="who">-->
+<!--                <i class="fas fa-user-shield"></i>-->
+<!--                <span id="adminName">Администратор</span>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div id="view"></div>-->
+<!--    </main>-->
+<!--</div>-->
+
+<!--<div class="modal-backdrop" id="modalBackdrop">-->
+<!--    <div class="modal">-->
+<!--        <h3 id="modalTitle"></h3>-->
+<!--        <div id="modalBody"></div>-->
+<!--        <div class="modal-actions" id="modalFooter"></div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<div class="toasts" id="toasts"></div>-->
+
+<!--<script>window.API_BASE = '/api/v1'; var API_BASE = '/api/v1';</script>-->
+<!--<script src="{{ url_for('static', filename='common.js') }}"></script>-->
+<!--<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detective for Plants — Админ-панель</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;700;800&family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <style>
+:root{--ink:#06130f;--ink2:#0c231c;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+body{margin:0;background:var(--bone)!important;color:var(--tx);-webkit-font-smoothing:antialiased}
+.admin-shell{display:grid!important;grid-template-columns:276px minmax(0,1fr);min-height:100vh;gap:0!important}
+
+/* sidebar */
+.admin-sidebar{position:sticky!important;top:0!important;left:auto!important;width:auto!important;height:100vh!important;overflow-y:auto;background:radial-gradient(420px 320px at 0 0,rgba(74,166,117,.2),transparent 70%),var(--ink)!important;color:#dfeee4;padding:26px 16px 28px!important;border-right:1px solid var(--hair);transform:none;scrollbar-width:thin;scrollbar-color:rgba(207,232,214,.25) transparent}
+.admin-sidebar .brand{display:flex;align-items:center;gap:14px;padding:4px 10px 22px;border-bottom:1px solid var(--hair);margin:0 0 6px!important;background:none!important}
+.admin-sidebar .brand .mark{width:38px;height:34px;flex:none}
+.admin-sidebar .brand b{display:block;font:500 1.4rem/1.05 var(--serif);color:#fff;letter-spacing:.01em}
+.admin-sidebar .brand small{display:block;color:#8fa99b;font-size:.76rem;margin-top:3px}
+.admin-badge{display:inline-block;margin-top:8px;font:400 .62rem 'Onest',sans-serif;letter-spacing:.16em;padding:3px 10px;border-radius:99px;border:1px solid rgba(207,232,214,.4);color:var(--mint);background:none!important}
+.nav-group{margin:22px 14px 8px!important;font:500 .68rem 'Onest',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6f8a7c!important;background:none!important;padding:0!important}
+.admin-sidebar>a{display:flex!important;align-items:center;gap:12px;padding:10px 14px!important;margin:1px 0!important;border-radius:12px!important;color:#b9cfc3!important;font:400 .92rem 'Onest',sans-serif!important;transition:.25s;position:relative;text-decoration:none;background:none}
+.admin-sidebar>a i{width:18px;text-align:center;color:var(--sage)!important;font-size:.9rem}
+.admin-sidebar>a:hover{background:rgba(207,232,214,.08)!important;color:#fff!important}
+.admin-sidebar>a.active,.admin-sidebar>a[aria-current]{background:rgba(207,232,214,.14)!important;color:#fff!important}
+.admin-sidebar>a.active::before{content:'';position:absolute;left:-16px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--mint)}
+.admin-sidebar>a.danger{color:#f0a9a0!important}
+.admin-sidebar>a.danger i{color:#f0a9a0!important}
+
+/* main + header band with the 3D network */
+.admin-main{margin:0!important;padding:0!important;min-width:0;width:auto!important;background:var(--bone)!important}
+.admin-top{position:relative;display:block!important;background:radial-gradient(700px 380px at 82% 30%,rgba(74,166,117,.26),transparent 70%),var(--ink)!important;color:#fff;padding:40px 44px 78px!important;margin:0!important;min-height:230px;overflow:hidden;border:0!important;border-radius:0!important}
+.admin-top::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.admin-top>div:first-child{position:relative;z-index:2;max-width:560px}
+.admin-top h1{font:400 clamp(2.4rem,4vw,3.6rem)/1.02 var(--serif)!important;letter-spacing:-.02em;color:#fff!important;margin:0 0 10px!important}
+.admin-top p{color:#b3c9bc!important;margin:0!important;font-size:1.02rem}
+.who{position:absolute!important;top:26px;right:36px;z-index:3;display:inline-flex!important;align-items:center;gap:10px;padding:7px 16px!important;border-radius:99px!important;border:1px solid var(--hair)!important;background:rgba(6,19,15,.5)!important;color:#dfeee4!important;font-size:.85rem}
+.who i{color:var(--mint)}
+.gl-wrap{position:absolute;right:0;top:0;bottom:0;width:min(52%,560px);z-index:1;pointer-events:none}
+.gl-wrap canvas{width:100%;height:100%;display:block}
+#view{position:relative;z-index:2;margin-top:-44px;padding:0 44px 90px}
+
+/* menu button, modal, toasts */
+.menu-btn{display:none;position:fixed;top:14px;left:14px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:var(--ink);color:var(--mint);cursor:pointer}
+.modal-backdrop{background:rgba(6,19,15,.72)!important;backdrop-filter:blur(6px)}
+.modal-backdrop .modal{background:#fbf9f4!important;border:1px solid var(--hair)!important;border-radius:24px!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)!important;color:var(--tx)}
+.modal-backdrop .modal h3{font:500 1.7rem var(--serif)!important;color:var(--tx)!important}
+.toasts .toast,.toasts>div{border-radius:16px!important}
+
+@media(max-width:1000px){
+  .admin-shell{grid-template-columns:1fr}
+  .menu-btn{display:grid;place-items:center}
+  .admin-sidebar{position:fixed!important;z-index:95;width:290px!important;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .admin-sidebar.open{transform:none}
+  body.menu-open::after{content:'';position:fixed;inset:0;background:rgba(6,19,15,.55);z-index:90}
+  .admin-top{padding:78px 22px 70px!important}
+  .who{top:20px;right:16px}
+  .gl-wrap{opacity:.55;width:100%}
+  #view{padding:0 16px 70px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="brand">
+            <svg class="mark" viewBox="0 0 32 28" aria-hidden="true"><path fill="#fff" d="M16 2.3l5.37 3.1v6.2L16 14.7l-5.37-3.1V5.4z"/><path fill="#4aa675" d="M9.94 12.8l5.37 3.1v6.2L9.94 25.2l-5.37-3.1v-6.2z"/><path fill="#9dc3ab" d="M22.06 12.8l5.37 3.1v6.2L22.06 25.2l-5.37-3.1v-6.2z"/></svg>
+            <div>
+                <b>Detective for Plants</b>
+                <small>Управление платформой</small>
+                <div class="admin-badge">ADMIN</div>
+            </div>
+        </div>
+        <div class="nav-group">Обзор</div>
+        <a data-section="overview" href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i>Главная</a>
+        <a data-section="system" href="/admin/system"><i class="fas fa-heartbeat"></i>Система</a>
+        <div class="nav-group">Люди</div>
+        <a data-section="users" href="/admin/users"><i class="fas fa-users"></i>Пользователи</a>
+        <a data-section="experts" href="/admin/experts"><i class="fas fa-user-md"></i>Эксперты</a>
+        <a data-section="applications" href="/admin/applications"><i class="fas fa-clipboard-list"></i>Заявки экспертов</a>
+        <a data-section="ratings" href="/admin/ratings"><i class="fas fa-star"></i>Оценки</a>
+        <div class="nav-group">Операции</div>
+        <a data-section="requests" href="/admin/requests"><i class="fas fa-file-alt"></i>Все заявки</a>
+        <a data-section="diagnoses" href="/admin/diagnoses"><i class="fas fa-stethoscope"></i>Диагнозы</a>
+        <a data-section="complaints" href="/admin/complaints"><i class="fas fa-flag"></i>Жалобы</a>
+        <a data-section="chats" href="/admin/chats"><i class="fas fa-comments"></i>Чаты</a>
+        <div class="nav-group">Контент и ML</div>
+        <a data-section="diseases" href="/admin/diseases"><i class="fas fa-book-medical"></i>Справочник</a>
+        <a data-section="partners" href="/admin/partners"><i class="fas fa-seedling"></i>Каталог</a>
+        <a data-section="satellite" href="/admin/satellite"><i class="fas fa-satellite"></i>Спутник</a>
+        <a data-section="ml" href="/admin/ml"><i class="fas fa-brain"></i>ML</a>
+        <div class="nav-group">Деньги и рост</div>
+        <a data-section="finance" href="/admin/finance"><i class="fas fa-wallet"></i>Финансы</a>
+        <a data-section="referrals" href="/admin/referrals"><i class="fas fa-share-alt"></i>Рефералы</a>
+        <a data-section="notifications" href="/admin/notifications"><i class="fas fa-bullhorn"></i>Рассылки</a>
+        <div class="nav-group">Аккаунт</div>
+        <a href="/dashboard"><i class="fas fa-arrow-left"></i>На сайт</a>
+        <a href="/satellite/"><i class="fas fa-map"></i>Карта полей</a>
+        <a class="danger" href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i>Выйти</a>
+    </aside>
+    <main class="admin-main">
+        <div class="admin-top">
+            <div>
+                <h1 id="pageTitle">Панель администратора</h1>
+                <p id="pageSubtitle">Сводка по платформе</p>
+            </div>
+            <div class="who">
+                <i class="fas fa-user-shield"></i>
+                <span id="adminName">Администратор</span>
+            </div>
+            <div class="gl-wrap" aria-hidden="true"><canvas id="gl"></canvas></div>
+        </div>
+        <div id="view"></div>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+        <h3 id="modalTitle"></h3>
+        <div id="modalBody"></div>
+        <div class="modal-actions" id="modalFooter"></div>
+    </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>window.API_BASE = '/api/v1'; var API_BASE = '/api/v1';</script>
+<script>
+/* sidebar toggle on phones: handled here (capture phase) so it works whatever class the page script uses */
+(function () {
+  var btn = document.getElementById('menuBtn'), sb = document.getElementById('adminSidebar');
+  function set(open) { sb.classList.toggle('open', open); document.body.classList.toggle('menu-open', open); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#menuBtn')) { e.stopImmediatePropagation(); e.preventDefault(); set(!sb.classList.contains('open')); }
+    else if (sb.classList.contains('open') && (e.target.closest('.admin-sidebar a') || !e.target.closest('.admin-sidebar'))) set(false);
+  }, true);
+})();
+</script>
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+<script>
+/* GL3D: tiny dependency-free WebGL helper (lit meshes, soft points, lines) */
+const GL3D = (function () {
+  const m4 = {
+    I() { return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]); },
+    mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k*4+j] * b[i*4+k]; o[i*4+j] = s; } return o; },
+    persp(f, a, n, r) { const t = 1 / Math.tan(f / 2); return new Float32Array([t/a,0,0,0, 0,t,0,0, 0,0,(r+n)/(n-r),-1, 0,0,2*r*n/(n-r),0]); },
+    T(x, y, z) { const m = m4.I(); m[12] = x; m[13] = y; m[14] = z; return m; },
+    rx(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+    ry(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
+    rz(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+    S(x, y, z) { return new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]); }
+  };
+  const VS_M = 'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 uMVP;uniform mat4 uMV;varying vec3 vN;varying vec3 vC;varying float vZ;void main(){vN=(uMV*vec4(n,0.)).xyz;vC=c;vec4 v=uMV*vec4(p,1.);vZ=-v.z;gl_Position=uMVP*vec4(p,1.);}';
+  const FS_M = 'precision mediump float;varying vec3 vN;varying vec3 vC;varying float vZ;uniform vec3 uL;uniform vec3 uFog;uniform vec2 uFR;uniform float uA;void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;float l=max(dot(N,normalize(uL)),0.);float rim=pow(1.-abs(N.z),2.5);vec3 col=vC*(.3+.8*l)+vec3(.5,.85,.65)*rim*.4;float f=clamp((vZ-uFR.x)/(uFR.y-uFR.x),0.,1.);col=mix(col,uFog,f*.7);gl_FragColor=vec4(col,uA);}';
+  const VS_P = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform mat4 uMVP;uniform mat4 uMV;uniform float uK;varying vec4 vC;void main(){vec4 v=uMV*vec4(p,1.);gl_Position=uMVP*vec4(p,1.);gl_PointSize=s*uK/max(-v.z,.1);vC=c;}';
+  const FS_P = 'precision mediump float;varying vec4 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.05,d);gl_FragColor=vec4(vC.rgb,vC.a*a);}';
+  const VS_L = 'attribute vec3 p;attribute vec4 c;uniform mat4 uMVP;varying vec4 vC;void main(){gl_Position=uMVP*vec4(p,1.);vC=c;}';
+  const FS_L = 'precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}';
+
+  function create(cv, o) {
+    o = Object.assign({ fov: 40, dist: 6, light: [.5, .8, .7], fog: [.024, .075, .06], fogR: [4, 9] }, o || {});
+    const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) return null;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
+    const pr = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return p; };
+    const PM = pr(VS_M, FS_M), PP = pr(VS_P, FS_P), PL = pr(VS_L, FS_L);
+    const loc = (p, n) => gl.getUniformLocation(p, n), at = (p, n) => gl.getAttribLocation(p, n);
+    const mkbuf = (arr, dyn) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr instanceof Float32Array ? arr : new Float32Array(arr), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; };
+    const upd = (b, arr) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr instanceof Float32Array ? arr : new Float32Array(arr)); };
+    const api = {
+      gl, m4,
+      mesh(g) { return { k: 'm', n: g.pos.length / 3, p: mkbuf(g.pos), nb: mkbuf(g.nor), c: mkbuf(g.col, true), col: g.col, setColor(rgb) { for (let i = 0; i < this.col.length; i += 3) { this.col[i] = rgb[0]; this.col[i+1] = rgb[1]; this.col[i+2] = rgb[2]; } upd(this.c, this.col); } }; },
+      points(pos, col, size) { return { k: 'p', n: pos.length / 3, p: mkbuf(pos), c: mkbuf(col, true), s: mkbuf(size, true), col, size, push() { upd(this.c, this.col); upd(this.s, this.size); } }; },
+      lines(pos, col) { return { k: 'l', n: pos.length / 3, p: mkbuf(pos), c: mkbuf(col), col }; },
+      render(items, cam) {
+        const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(cv.clientWidth * d)), h = Math.max(1, Math.round(cv.clientHeight * d));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        const P = m4.persp(o.fov * Math.PI / 180, w / h, .1, 60);
+        const G = m4.mul(m4.T(cam.x || 0, cam.y || 0, -(cam.dist || o.dist)), m4.mul(m4.rx(cam.rx || 0), m4.ry(cam.ry || 0)));
+        gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
+        const pass = (kind) => items.forEach(it => {
+          if (it.o.k !== kind) return;
+          const MV = m4.mul(G, it.m || m4.I()), MVP = m4.mul(P, MV), ob = it.o;
+          if (kind === 'm') {
+            gl.useProgram(PM); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniformMatrix4fv(loc(PM, 'uMVP'), false, MVP); gl.uniformMatrix4fv(loc(PM, 'uMV'), false, MV);
+            gl.uniform3fv(loc(PM, 'uL'), o.light); gl.uniform3fv(loc(PM, 'uFog'), o.fog); gl.uniform2fv(loc(PM, 'uFR'), o.fogR); gl.uniform1f(loc(PM, 'uA'), it.a === undefined ? 1 : it.a);
+            [['p', ob.p, 3], ['n', ob.nb, 3], ['c', ob.c, 3]].forEach(([n, b, s]) => { const a = at(PM, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.TRIANGLES, 0, ob.n);
+            ['p', 'n', 'c'].forEach(n => gl.disableVertexAttribArray(at(PM, n)));
+          } else if (kind === 'l') {
+            gl.useProgram(PL); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniformMatrix4fv(loc(PL, 'uMVP'), false, MVP);
+            [['p', ob.p, 3], ['c', ob.c, 4]].forEach(([n, b, s]) => { const a = at(PL, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.LINES, 0, ob.n);
+            ['p', 'c'].forEach(n => gl.disableVertexAttribArray(at(PL, n)));
+          } else {
+            gl.useProgram(PP); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.uniformMatrix4fv(loc(PP, 'uMVP'), false, MVP); gl.uniformMatrix4fv(loc(PP, 'uMV'), false, MV); gl.uniform1f(loc(PP, 'uK'), (h * .016 / (2 * Math.tan(o.fov * Math.PI / 360))) * (it.k || 1));
+            [['p', ob.p, 3], ['c', ob.c, 4], ['s', ob.s, 1]].forEach(([n, b, s]) => { const a = at(PP, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.POINTS, 0, ob.n);
+            ['p', 'c', 's'].forEach(n => gl.disableVertexAttribArray(at(PP, n)));
+          }
+        });
+        pass('m'); pass('l'); pass('p');
+      },
+      run(cb) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, host = cv.parentElement, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+        let vis = true; const t0 = performance.now();
+        addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); ptr.x = Math.max(-.7, Math.min(.7, (e.clientX - r.left) / r.width - .5)); ptr.y = Math.max(-.7, Math.min(.7, (e.clientY - r.top) / r.height - .5)); }, { passive: true });
+        new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
+        const frame = (t) => { ptr.sx += (ptr.x - ptr.sx) * .06; ptr.sy += (ptr.y - ptr.sy) * .06; cb(t, ptr, reduce); };
+        if (reduce) { new ResizeObserver(() => frame(1.4)).observe(host); frame(1.4); return; }
+        (function loop(now) { if (vis && !document.hidden) frame((now - t0) / 1000); requestAnimationFrame(loop); })(performance.now());
+      }
+    };
+    return api;
+  }
+
+  /* ---- geometry builders: {pos, nor, col} flat arrays ---- */
+  const G = {
+    fib(n, r) { const a = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), t = i * 2.399963; a.push([Math.cos(t) * rr * r, y * r, Math.sin(t) * rr * r]); } return a; },
+    merge(parts) { const o = { pos: [], nor: [], col: [] }; parts.forEach(p => { for (let i = 0; i < p.pos.length; i++) { o.pos.push(p.pos[i]); o.nor.push(p.nor[i]); o.col.push(p.col[i]); } }); return o; },
+    sphere(r, sg, rg, col, cx, cy, cz, bump) {
+      const o = { pos: [], nor: [], col: [] }; cx = cx || 0; cy = cy || 0; cz = cz || 0;
+      const pt = (i, j) => { const th = i / sg * Math.PI * 2, ph = j / rg * Math.PI, nx = Math.sin(ph) * Math.cos(th), ny = Math.cos(ph), nz = Math.sin(ph) * Math.sin(th), k = r * (1 + (bump ? bump(nx, ny, nz) : 0)); return [nx * k + cx, ny * k + cy, nz * k + cz, nx, ny, nz]; };
+      for (let i = 0; i < sg; i++) for (let j = 0; j < rg; j++) { [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j), pt(i + 1, j + 1), pt(i, j + 1)].forEach(v => { o.pos.push(v[0], v[1], v[2]); o.nor.push(v[3], v[4], v[5]); o.col.push(col[0], col[1], col[2]); }); }
+      return o;
+    },
+    tube(a, b, r1, r2, seg, col) {
+      const o = { pos: [], nor: [], col: [] }, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1, f = d.map(x => x / L);
+      let u = Math.abs(f[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+      let s = [f[1] * u[2] - f[2] * u[1], f[2] * u[0] - f[0] * u[2], f[0] * u[1] - f[1] * u[0]]; const sl = Math.hypot(...s); s = s.map(x => x / sl);
+      const v = [f[1] * s[2] - f[2] * s[1], f[2] * s[0] - f[0] * s[2], f[0] * s[1] - f[1] * s[0]];
+      const rad = (t) => [s[0] * Math.cos(t) + v[0] * Math.sin(t), s[1] * Math.cos(t) + v[1] * Math.sin(t), s[2] * Math.cos(t) + v[2] * Math.sin(t)];
+      const P = (t, e) => { const q = rad(t), r = e ? r2 : r1, base = e ? b : a; return [base[0] + q[0] * r, base[1] + q[1] * r, base[2] + q[2] * r, q[0], q[1], q[2]]; };
+      for (let i = 0; i < seg; i++) { const t0 = i / seg * Math.PI * 2, t1 = (i + 1) / seg * Math.PI * 2; [P(t0, 0), P(t1, 0), P(t1, 1), P(t0, 0), P(t1, 1), P(t0, 1)].forEach(q => { o.pos.push(q[0], q[1], q[2]); o.nor.push(q[3], q[4], q[5]); o.col.push(col[0], col[1], col[2]); }); }
+      return o;
+    },
+    star(R, r, depth, col, n) {
+      n = n || 5; const o = { pos: [], nor: [], col: [] }, pts = [];
+      for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, k = i % 2 ? r : R; pts.push([Math.cos(a) * k, Math.sin(a) * k]); }
+      const add = (p, nn) => { o.pos.push(p[0], p[1], p[2]); o.nor.push(nn[0], nn[1], nn[2]); o.col.push(col[0], col[1], col[2]); }, h = depth / 2;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        add([0, 0, h], [0, 0, 1]); add([a[0], a[1], h], [0, 0, 1]); add([b[0], b[1], h], [0, 0, 1]);
+        add([0, 0, -h], [0, 0, -1]); add([b[0], b[1], -h], [0, 0, -1]); add([a[0], a[1], -h], [0, 0, -1]);
+        const ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey), nn = [ey / l, -ex / l, 0];
+        add([a[0], a[1], h], nn); add([a[0], a[1], -h], nn); add([b[0], b[1], -h], nn);
+        add([a[0], a[1], h], nn); add([b[0], b[1], -h], nn); add([b[0], b[1], h], nn);
+      }
+      return o;
+    },
+    ln(pairs, rgba) { const pos = [], col = []; pairs.forEach(p => { pos.push(...p[0], ...p[1]); col.push(...rgba, ...rgba); }); return { pos, col }; }
+  };
+  return { create, m4, G };
+})();
+
+const SAGE = [.62, .77, .67], MINT = [.81, .91, .84];
+function sceneNetwork(cv) {
+  const g = GL3D.create(cv, { fov: 40, dist: 4.3, fogR: [3, 6.5] }); if (!g) return false;
+  let s = 21; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, N = 52, nodes = [];
+  for (let i = 0; i < N; i++) { const y = rnd() * 2 - 1, t = rnd() * 6.283, q = Math.sqrt(1 - y * y), r = 1.45 * Math.cbrt(.25 + rnd() * .75); nodes.push({ p: [Math.cos(t) * q * r, y * r * .85, Math.sin(t) * q * r], type: i % 13 === 0 ? 1 : (i % 5 === 0 ? 2 : 0) }); }
+  const col = [[SAGE[0], SAGE[1], SAGE[2], .85], [1, 1, 1, 1], [MINT[0], MINT[1], MINT[2], .95]], sz = [4.5, 8, 6];
+  const np = [], nc = [], ns = [];
+  nodes.forEach(n => { np.push(...n.p); nc.push(...col[n.type]); ns.push(sz[n.type]); });
+  const halo = [], hc = [], hs = []; nodes.forEach(n => { if (n.type) { halo.push(...n.p); hc.push(col[n.type][0], col[n.type][1], col[n.type][2], .16); hs.push(sz[n.type] * 3.2); } });
+  const edges = [], seen = {};
+  nodes.forEach((a, i) => { nodes.map((b, j) => ({ j, d: Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]) })).filter(o => o.j !== i).sort((x, y) => x.d - y.d).slice(0, 3).forEach(o => { const k = Math.min(i, o.j) + '-' + Math.max(i, o.j); if (!seen[k]) { seen[k] = 1; edges.push([i, o.j]); } }); });
+  const ln = GL3D.G.ln(edges.map(([i, j]) => [nodes[i].p, nodes[j].p]), [SAGE[0], SAGE[1], SAGE[2], .34]);
+  const nodesO = g.points(np, nc, ns), haloO = g.points(halo, hc, hs), lines = g.lines(ln.pos, ln.col);
+  const K = 18, pk = [], pp = new Float32Array(K * 3), pc = new Float32Array(K * 4), ps = new Float32Array(K).fill(5);
+  for (let i = 0; i < K; i++) pk.push({ e: Math.floor(rnd() * edges.length), t: rnd(), v: .25 + rnd() * .35 });
+  const packets = g.points(pp, pc, ps);
+  g.run((t, p, reduce) => {
+    pk.forEach((k, i) => { if (!reduce) k.t += k.v * .016; if (k.t > 1) { k.t = 0; k.e = Math.floor(rnd() * edges.length); } const a = nodes[edges[k.e][0]].p, b = nodes[edges[k.e][1]].p; for (let j = 0; j < 3; j++) pp[i * 3 + j] = a[j] + (b[j] - a[j]) * k.t; pc[i * 4] = 1; pc[i * 4 + 1] = 1; pc[i * 4 + 2] = 1; pc[i * 4 + 3] = Math.sin(k.t * Math.PI) * .95; });
+    g.gl.bindBuffer(g.gl.ARRAY_BUFFER, packets.p); g.gl.bufferSubData(g.gl.ARRAY_BUFFER, 0, pp); packets.push();
+    g.render([{ o: lines }, { o: haloO }, { o: nodesO }, { o: packets }], { rx: .3 + p.sy * .5, ry: t * .14 + p.sx * 1.1, dist: 4.3 });
+  });
+  return true;
+}
+
+(function () {
+  var cv = document.getElementById('gl');
+  if (!sceneNetwork(cv)) cv.parentElement.style.display = 'none';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2384 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">-->
+<!--    <title>Detective for Plants — Заявки эксперта</title>-->
+
+<!--    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">-->
+
+
+<!--    &lt;!&ndash; Bootstrap 5 CSS &ndash;&gt;-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    &lt;!&ndash; Font Awesome &ndash;&gt;-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
+<!--    &lt;!&ndash; Google Fonts &ndash;&gt;-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">-->
+<!--    &lt;!&ndash; AOS Animation &ndash;&gt;-->
+<!--    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">-->
+<!--    &lt;!&ndash; Socket.IO &ndash;&gt;-->
+<!--    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>-->
+
+<!--    <style>-->
+<!--        * {-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);-->
+<!--            min-height: 100vh;-->
+<!--            font-family: 'Inter', sans-serif;-->
+<!--            position: relative;-->
+<!--            overflow-x: hidden;-->
+<!--        }-->
+
+<!--        /* Анимированные частицы */-->
+<!--        .particle {-->
+<!--            position: fixed;-->
+<!--            width: 6px;-->
+<!--            height: 6px;-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            border-radius: 50%;-->
+<!--            opacity: 0;-->
+<!--            animation: floatParticle 25s infinite ease-in-out;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        @keyframes floatParticle {-->
+<!--            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }-->
+<!--            10% { opacity: 0.5; }-->
+<!--            90% { opacity: 0.5; }-->
+<!--            100% { transform: translateY(-20vh) translateX(80px) rotate(360deg); opacity: 0; }-->
+<!--        }-->
+
+<!--        /* Премиум навбар */-->
+<!--        .navbar-premium {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);-->
+<!--            padding: 18px 0;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: fixed;-->
+<!--            top: 0;-->
+<!--            width: 100%;-->
+<!--            z-index: 1000;-->
+<!--        }-->
+
+<!--        .navbar-premium.scrolled {-->
+<!--            padding: 12px 0;-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);-->
+<!--        }-->
+
+<!--        .main-content {-->
+<!--            padding-top: 90px;-->
+<!--        }-->
+
+<!--        .navbar-brand-premium {-->
+<!--            font-size: 1.8rem;-->
+<!--            font-weight: 800;-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            -webkit-background-clip: text;-->
+<!--            -webkit-text-fill-color: transparent;-->
+<!--            background-clip: text;-->
+<!--            letter-spacing: -0.5px;-->
+<!--        }-->
+
+<!--        .nav-link-premium {-->
+<!--            font-weight: 500;-->
+<!--            color: #1a1a2e !important;-->
+<!--            transition: all 0.3s;-->
+<!--            position: relative;-->
+<!--            margin: 0 6px;-->
+<!--        }-->
+
+<!--        .nav-link-premium::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            bottom: -6px;-->
+<!--            left: 50%;-->
+<!--            width: 0;-->
+<!--            height: 2px;-->
+<!--            background: linear-gradient(90deg, #2e7d32, #43a047);-->
+<!--            transition: all 0.3s;-->
+<!--            transform: translateX(-50%);-->
+<!--            border-radius: 2px;-->
+<!--        }-->
+
+<!--        .nav-link-premium:hover::after,-->
+<!--        .nav-link-premium.active::after {-->
+<!--            width: 70%;-->
+<!--        }-->
+
+<!--        /* Hero секция */-->
+<!--        .hero-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);-->
+<!--            color: white;-->
+<!--            border-radius: 32px;-->
+<!--            padding: 35px 40px;-->
+<!--            margin-bottom: 30px;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        .hero-premium::before {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            top: -50%;-->
+<!--            right: -20%;-->
+<!--            width: 150%;-->
+<!--            height: 150%;-->
+<!--            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);-->
+<!--            transform: rotate(45deg);-->
+<!--            pointer-events: none;-->
+<!--        }-->
+
+<!--        .hero-premium h1 {-->
+<!--            font-size: 28px;-->
+<!--            font-weight: 800;-->
+<!--            margin-bottom: 8px;-->
+<!--        }-->
+
+<!--        /* Базовые статусы с иконками */-->
+<!--        .status-badge-premium {-->
+<!--            display: inline-flex;-->
+<!--            align-items: center;-->
+<!--            gap: 6px;-->
+<!--            padding: 6px 14px;-->
+<!--            border-radius: 40px;-->
+<!--            font-size: 12px;-->
+<!--            font-weight: 600;-->
+<!--            background: rgba(255, 255, 255, 0.95);-->
+<!--            backdrop-filter: blur(4px);-->
+<!--            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);-->
+<!--        }-->
+
+<!--        /* Статус "В работе" */-->
+<!--        .status-in-progress-premium {-->
+<!--            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);-->
+<!--            color: #00695c;-->
+<!--        }-->
+<!--        .status-in-progress-premium::before {-->
+<!--            content: "🔬";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Ожидает оплаты" */-->
+<!--        .status-waiting-premium {-->
+<!--            background: linear-gradient(135deg, #fff8e1, #ffecb3);-->
+<!--            color: #f57c00;-->
+<!--        }-->
+<!--        .status-waiting-premium::before {-->
+<!--            content: "💰";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Эксперт выбран" */-->
+<!--        .status-expert-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+<!--        .status-expert-premium::before {-->
+<!--            content: "✅";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Диагноз поставлен" */-->
+<!--        .status-diagnosed-premium {-->
+<!--            background: linear-gradient(135deg, #f3e5f5, #e1bee7);-->
+<!--            color: #6a1b9a;-->
+<!--        }-->
+<!--        .status-diagnosed-premium::before {-->
+<!--            content: "📋";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Завершена" */-->
+<!--        .status-completed-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #a5d6a7);-->
+<!--            color: #1b5e20;-->
+<!--        }-->
+<!--        .status-completed-premium::before {-->
+<!--            content: "🎉";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Оплачено" */-->
+<!--        .status-paid-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+<!--        .status-paid-premium::before {-->
+<!--            content: "💳";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Принят" */-->
+<!--        .status-success-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+<!--        .status-success-premium::before {-->
+<!--            content: "✅";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Отклонён" */-->
+<!--        .status-declined-premium {-->
+<!--            background: linear-gradient(135deg, #ffebee, #ffcdd2);-->
+<!--            color: #c62828;-->
+<!--        }-->
+<!--        .status-declined-premium::before {-->
+<!--            content: "❌";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Ожидает выбора" */-->
+<!--        .status-pending-premium {-->
+<!--            background: linear-gradient(135deg, #fff3e0, #ffe0b2);-->
+<!--            color: #ef6c00;-->
+<!--        }-->
+<!--        .status-pending-premium::before {-->
+<!--            content: "⏳";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Новая" */-->
+<!--        .status-new-premium {-->
+<!--            background: linear-gradient(135deg, #e3f2fd, #bbdef5);-->
+<!--            color: #1565c0;-->
+<!--        }-->
+<!--        .status-new-premium::before {-->
+<!--            content: "🆕";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Статус "Доступно" */-->
+<!--        .status-available-premium {-->
+<!--            background: linear-gradient(135deg, #e3f2fd, #bbdef5);-->
+<!--            color: #1565c0;-->
+<!--        }-->
+<!--        .status-available-premium::before {-->
+<!--            content: "🌿";-->
+<!--            font-size: 12px;-->
+<!--            margin-right: 4px;-->
+<!--        }-->
+
+<!--        /* Премиум карточки статистики */-->
+<!--        .stat-card-premium {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            border-radius: 28px;-->
+<!--            padding: 25px 20px;-->
+<!--            text-align: center;-->
+<!--            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);-->
+<!--            height: 100%;-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            cursor: pointer;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--        }-->
+
+<!--        .stat-card-premium::before {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: -100%;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);-->
+<!--            transition: left 0.5s;-->
+<!--        }-->
+
+<!--        .stat-card-premium:hover::before {-->
+<!--            left: 100%;-->
+<!--        }-->
+
+<!--        .stat-card-premium:hover {-->
+<!--            transform: translateY(-6px);-->
+<!--            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);-->
+<!--            background: white;-->
+<!--        }-->
+
+<!--        .status-expert-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+
+<!--        .status-success-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+
+<!--        .status-declined-premium {-->
+<!--            background: linear-gradient(135deg, #ffebee, #ffcdd2);-->
+<!--            color: #c62828;-->
+<!--        }-->
+
+<!--        .stat-icon-premium {-->
+<!--            width: 70px;-->
+<!--            height: 70px;-->
+<!--            border-radius: 50%;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            margin: 0 auto 15px;-->
+<!--            font-size: 28px;-->
+<!--        }-->
+
+<!--        .stat-icon-pending { background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #ef6c00; }-->
+<!--        .stat-icon-available { background: linear-gradient(135deg, #e3f2fd, #bbdef5); color: #1565c0; }-->
+<!--        .stat-icon-my { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #2e7d32; }-->
+
+<!--        .stat-number-premium {-->
+<!--            font-size: 32px;-->
+<!--            font-weight: 800;-->
+<!--            color: #1a1a2e;-->
+<!--            letter-spacing: -1px;-->
+<!--        }-->
+
+<!--        /* Вкладки */-->
+<!--        .tabs-premium {-->
+<!--            display: flex;-->
+<!--            gap: 12px;-->
+<!--            margin-bottom: 32px;-->
+<!--            flex-wrap: wrap;-->
+<!--        }-->
+
+<!--        .tab-premium {-->
+<!--            background: rgba(255, 255, 255, 0.6);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            border-radius: 60px;-->
+<!--            padding: 12px 28px;-->
+<!--            color: #5a6e7a;-->
+<!--            font-weight: 600;-->
+<!--            transition: all 0.3s;-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        .tab-premium i {-->
+<!--            margin-right: 8px;-->
+<!--        }-->
+
+<!--        .tab-premium:hover {-->
+<!--            background: white;-->
+<!--            color: #2e7d32;-->
+<!--            transform: translateY(-2px);-->
+<!--        }-->
+
+<!--        .tab-premium.active {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            border-color: transparent;-->
+<!--            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);-->
+<!--        }-->
+
+<!--        /* Премиум карточка заявки */-->
+<!--        .request-card-premium {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            border-radius: 28px;-->
+<!--            padding: 24px;-->
+<!--            margin-bottom: 20px;-->
+<!--            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            animation: slideIn 0.5s ease-out;-->
+<!--        }-->
+
+<!--        @keyframes slideIn {-->
+<!--            from { opacity: 0; transform: translateX(-20px); }-->
+<!--            to { opacity: 1; transform: translateX(0); }-->
+<!--        }-->
+
+<!--        .request-card-premium:hover {-->
+<!--            transform: translateY(-4px);-->
+<!--            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);-->
+<!--            background: white;-->
+<!--        }-->
+
+<!--        .request-image-premium {-->
+<!--            width: 90px;-->
+<!--            height: 90px;-->
+<!--            border-radius: 24px;-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            font-size: 36px;-->
+<!--            color: #2e7d32;-->
+<!--            flex-shrink: 0;-->
+<!--        }-->
+
+<!--        /* Статус бейджи */-->
+<!--        .status-badge-premium {-->
+<!--            padding: 6px 16px;-->
+<!--            border-radius: 40px;-->
+<!--            font-size: 12px;-->
+<!--            font-weight: 600;-->
+<!--            display: inline-block;-->
+<!--        }-->
+
+<!--        .status-available-premium { background: linear-gradient(135deg, #e3f2fd, #bbdef5); color: #1565c0; }-->
+<!--        .status-pending-premium { background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #ef6c00; }-->
+<!--        .status-completed-premium { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #2e7d32; }-->
+
+<!--        /* Премиум кнопки */-->
+<!--        .btn-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            border: none;-->
+<!--            border-radius: 60px;-->
+<!--            padding: 10px 24px;-->
+<!--            font-weight: 600;-->
+<!--            color: white;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--        }-->
+
+<!--        .btn-premium::before {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: -100%;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);-->
+<!--            transition: left 0.5s;-->
+<!--        }-->
+
+<!--        .btn-premium:hover::before {-->
+<!--            left: 100%;-->
+<!--        }-->
+
+<!--        .btn-premium:hover {-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);-->
+<!--        }-->
+
+<!--        .btn-outline-premium {-->
+<!--            border: 2px solid #4CAF50;-->
+<!--            border-radius: 60px;-->
+<!--            padding: 8px 20px;-->
+<!--            font-weight: 600;-->
+<!--            color: #2e7d32;-->
+<!--            background: white;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        .btn-outline-premium:hover {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            transform: translateY(-2px);-->
+<!--        }-->
+
+<!--        /* Пагинация */-->
+<!--        .pagination-premium {-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            gap: 10px;-->
+<!--            flex-wrap: wrap;-->
+<!--        }-->
+
+<!--        .page-link-premium {-->
+<!--            min-width: 44px;-->
+<!--            height: 44px;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            border-radius: 16px;-->
+<!--            background: rgba(255, 255, 255, 0.8);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            color: #2e7d32;-->
+<!--            font-weight: 600;-->
+<!--            transition: all 0.3s;-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            text-decoration: none;-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        .page-link-premium:hover {-->
+<!--            background: white;-->
+<!--            transform: translateY(-2px);-->
+<!--        }-->
+
+<!--        .page-item-premium.active .page-link-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--        }-->
+
+<!--        /* Рейтинг эксперта */-->
+<!--        .expert-rating-premium {-->
+<!--            display: inline-flex;-->
+<!--            align-items: center;-->
+<!--            gap: 5px;-->
+<!--            background: rgba(46, 125, 50, 0.15);-->
+<!--            padding: 6px 14px;-->
+<!--            border-radius: 40px;-->
+<!--            font-weight: 600;-->
+<!--            color: #2e7d32;-->
+<!--        }-->
+
+<!--        /* Бейдж непрочитанных сообщений */-->
+<!--        .chat-icon {-->
+<!--            position: relative;-->
+<!--            display: inline-flex;-->
+<!--            align-items: center;-->
+<!--            gap: 4px;-->
+<!--            font-size: 14px;-->
+<!--            color: #2e7d32;-->
+<!--            background: rgba(46,125,50,0.1);-->
+<!--            padding: 6px 12px;-->
+<!--            border-radius: 20px;-->
+<!--            cursor: pointer;-->
+<!--            transition: all 0.2s;-->
+<!--            text-decoration: none;-->
+<!--        }-->
+
+<!--        .chat-icon:hover {-->
+<!--            background: rgba(46,125,50,0.2);-->
+<!--            transform: scale(1.02);-->
+<!--        }-->
+
+<!--        .badge-notification {-->
+<!--            position: absolute;-->
+<!--            top: -8px;-->
+<!--            right: -8px;-->
+<!--            background: #dc3545;-->
+<!--            color: white;-->
+<!--            border-radius: 50%;-->
+<!--            min-width: 18px;-->
+<!--            height: 18px;-->
+<!--            font-size: 10px;-->
+<!--            font-weight: bold;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            padding: 0 3px;-->
+<!--            box-shadow: 0 1px 3px rgba(0,0,0,0.2);-->
+<!--            animation: pulse 1s infinite;-->
+<!--        }-->
+
+<!--        @keyframes pulse {-->
+<!--            0%, 100% { transform: scale(1); }-->
+<!--            50% { transform: scale(1.1); }-->
+<!--        }-->
+
+<!--        /* Декоративные элементы */-->
+<!--        .decor-leaf {-->
+<!--            position: fixed;-->
+<!--            opacity: 0.05;-->
+<!--            font-size: 180px;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--            animation: leafFloat 8s ease-in-out infinite;-->
+<!--        }-->
+
+<!--        @keyframes leafFloat {-->
+<!--            0%, 100% { transform: translateY(0) rotate(0deg); }-->
+<!--            50% { transform: translateY(-15px) rotate(5deg); }-->
+<!--        }-->
+
+<!--        .decor-leaf-1 { bottom: 20px; left: 20px; transform: rotate(-15deg); animation-delay: 0s; }-->
+<!--        .decor-leaf-2 { top: 100px; right: 30px; transform: rotate(25deg); animation-delay: 2s; }-->
+
+<!--        /* Модальное окно */-->
+<!--        .modal-premium .modal-content {-->
+<!--            border-radius: 32px;-->
+<!--            border: none;-->
+<!--            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);-->
+<!--            animation: modalZoom 0.3s ease-out;-->
+<!--        }-->
+
+<!--        @keyframes modalZoom {-->
+<!--            from { opacity: 0; transform: scale(0.95); }-->
+<!--            to { opacity: 1; transform: scale(1); }-->
+<!--        }-->
+
+<!--        .plant-badge-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--            padding: 4px 12px;-->
+<!--            border-radius: 20px;-->
+<!--            font-size: 12px;-->
+<!--            font-weight: 500;-->
+<!--        }-->
+
+<!--        @media (max-width: 768px) {-->
+<!--            .main-content { padding-top: 80px; }-->
+<!--            .hero-premium { padding: 25px; }-->
+<!--            .hero-premium h1 { font-size: 22px; }-->
+<!--            .request-card-premium { flex-direction: column; }-->
+<!--            .request-image-premium { width: 100%; height: 120px; margin-bottom: 15px; }-->
+<!--            .decor-leaf { display: none; }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--    &lt;!&ndash; Генерация частиц &ndash;&gt;-->
+<!--    <script>-->
+<!--        for(let i = 0; i < 50; i++) {-->
+<!--            const particle = document.createElement('div');-->
+<!--            particle.className = 'particle';-->
+<!--            particle.style.left = Math.random() * 100 + '%';-->
+<!--            particle.style.animationDelay = Math.random() * 20 + 's';-->
+<!--            particle.style.animationDuration = 15 + Math.random() * 12 + 's';-->
+<!--            document.body.appendChild(particle);-->
+<!--        }-->
+<!--    </script>-->
+
+<!--    &lt;!&ndash; Декоративные элементы &ndash;&gt;-->
+<!--    <i class="fas fa-leaf decor-leaf decor-leaf-1"></i>-->
+<!--    <i class="fas fa-seedling decor-leaf decor-leaf-2"></i>-->
+
+<!--    &lt;!&ndash; Премиум навбар &ndash;&gt;-->
+<!--    <nav class="navbar-premium">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand-premium" href="/expert/dashboard">-->
+<!--                <i class="fas fa-leaf me-2"></i>-->
+<!--                Detective for Plants-->
+<!--                <span class="badge ms-2" style="background: linear-gradient(135deg, #2e7d32, #43a047); font-size: 11px;">ЭКСПЕРТ</span>-->
+<!--            </a>-->
+<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--            </button>-->
+<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--                <ul class="navbar-nav ms-auto align-items-center gap-1 gap-lg-2">-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link-premium" href="/expert/dashboard">-->
+<!--                            <i class="fas fa-tachometer-alt me-1"></i>Дашборд-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link-premium active" href="/expert/requests">-->
+<!--                            <i class="fas fa-clipboard-list me-1"></i>Заявки-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link-premium" href="/expert/finance">-->
+<!--                            <i class="fas fa-chart-line me-1"></i>Финансы-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item dropdown">-->
+<!--                        <a class="nav-link-premium dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">-->
+<!--                            <div class="expert-rating-premium me-2">-->
+<!--                                <i class="fas fa-star text-warning"></i>-->
+<!--                                <span id="expertRating">0.0</span>-->
+<!--                            </div>-->
+<!--                            <i class="fas fa-user-md me-1"></i>-->
+<!--                            <span id="expertName">Загрузка...</span>-->
+<!--                        </a>-->
+<!--                        <ul class="dropdown-menu dropdown-menu-end">-->
+<!--                            <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Мой профиль</a></li>-->
+<!--                            <li><a class="dropdown-item" href="/expert/stats"><i class="fas fa-chart-line me-2"></i>Моя статистика</a></li>-->
+<!--                            <li><hr class="dropdown-divider"></li>-->
+<!--                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>-->
+<!--                        </ul>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+<!--    <div class="main-content">-->
+<!--        <div class="container mt-4">-->
+
+<!--            &lt;!&ndash; Hero секция &ndash;&gt;-->
+<!--            <div class="hero-premium" data-aos="fade-up" data-aos-duration="800">-->
+<!--                <div class="row align-items-center">-->
+<!--                    <div class="col-md-8">-->
+<!--                        <h1><i class="fas fa-clipboard-list me-3"></i>Управление заявками</h1>-->
+<!--                        <p class="mb-0 opacity-90">Просматривайте и отвечайте на заявки от пользователей</p>-->
+<!--                    </div>-->
+<!--                    <div class="col-md-4 text-md-end mt-3 mt-md-0">-->
+<!--                        <button class="btn btn-light text-success fw-bold" onclick="loadCurrentTab()">-->
+<!--                            <i class="fas fa-sync-alt me-2"></i>Обновить-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Статистика &ndash;&gt;-->
+<!--            <div class="row mb-4" data-aos="fade-up" data-aos-delay="100">-->
+<!--                <div class="col-md-4 mb-3">-->
+<!--                    <div class="stat-card-premium">-->
+<!--                        <div class="stat-icon-premium stat-icon-pending">-->
+<!--                            <i class="fas fa-hourglass-half"></i>-->
+<!--                        </div>-->
+<!--                        <div class="stat-number-premium" id="pendingCount">0</div>-->
+<!--                        <div class="text-muted mt-2">Отклики ожидающие ответа</div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-md-4 mb-3">-->
+<!--                    <div class="stat-card-premium">-->
+<!--                        <div class="stat-icon-premium stat-icon-available">-->
+<!--                            <i class="fas fa-globe"></i>-->
+<!--                        </div>-->
+<!--                        <div class="stat-number-premium" id="availableCount">0</div>-->
+<!--                        <div class="text-muted mt-2">Доступно заявок</div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-md-4 mb-3">-->
+<!--                    <div class="stat-card-premium">-->
+<!--                        <div class="stat-icon-premium stat-icon-my">-->
+<!--                            <i class="fas fa-check-circle"></i>-->
+<!--                        </div>-->
+<!--                        <div class="stat-number-premium" id="myResponsesCount">0</div>-->
+<!--                        <div class="text-muted mt-2">Мои отклики</div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Вкладки &ndash;&gt;-->
+<!--            <div class="tabs-premium" data-aos="fade-up" data-aos-delay="150">-->
+<!--                <div class="tab-premium active" onclick="switchTab('available')">-->
+<!--                    <i class="fas fa-globe me-1"></i>Доступные заявки-->
+<!--                    <span class="badge bg-white text-success ms-1 rounded-pill" id="availableTabBadge">0</span>-->
+<!--                </div>-->
+<!--                <div class="tab-premium" onclick="switchTab('my')">-->
+<!--                    <i class="fas fa-user-md me-1"></i>Мои отклики-->
+<!--                    <span class="badge bg-white text-success ms-1 rounded-pill" id="myTabBadge">0</span>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Список заявок &ndash;&gt;-->
+<!--            <div id="requestsList" data-aos="fade-up" data-aos-delay="200">-->
+<!--                <div class="text-center py-5">-->
+<!--                    <div class="spinner-border text-success"></div>-->
+<!--                    <p class="mt-3 text-muted">Загрузка...</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div id="pagination" class="pagination-premium mt-4"></div>-->
+
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Модальное окно отклика &ndash;&gt;-->
+<!--    <div class="modal fade modal-premium" id="responseModal" tabindex="-1">-->
+<!--        <div class="modal-dialog modal-dialog-centered">-->
+<!--            <div class="modal-content">-->
+<!--                <div class="modal-header">-->
+<!--                    <h5 class="modal-title"><i class="fas fa-paper-plane text-success me-2"></i>Отклик на заявку #<span id="responseRequestId">0</span></h5>-->
+<!--                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>-->
+<!--                </div>-->
+<!--                <div class="modal-body">-->
+<!--                    <div class="mb-3">-->
+<!--                        <label class="form-label fw-semibold">Сопроводительное письмо <span class="text-danger">*</span></label>-->
+<!--                        <textarea class="form-control form-control-premium" id="coverLetter" rows="4" placeholder="Опишите, почему вы можете помочь с этой проблемой..."></textarea>-->
+<!--                    </div>-->
+<!--                    <div class="mb-3">-->
+<!--                        <label class="form-label fw-semibold">Стоимость диагностики (₽) <span class="text-danger">*</span></label>-->
+<!--                        <input type="number" class="form-control form-control-premium" id="responsePrice" placeholder="1000">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="modal-footer">-->
+<!--                    <button type="button" class="btn btn-outline-premium" data-bs-dismiss="modal">Отмена</button>-->
+<!--                    <button type="button" class="btn btn-premium" onclick="submitResponse()">-->
+<!--                        <i class="fas fa-send me-2"></i>Отправить отклик-->
+<!--                    </button>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>-->
+<!--    <script>-->
+<!--        AOS.init({ once: true, offset: 100, duration: 800 });-->
+
+<!--        window.addEventListener('scroll', function() {-->
+<!--            const navbar = document.querySelector('.navbar-premium');-->
+<!--            if (window.scrollY > 50) navbar.classList.add('scrolled');-->
+<!--            else navbar.classList.remove('scrolled');-->
+<!--        });-->
+
+<!--        const API_BASE = '/api/v1';-->
+<!--        let refreshTimer = null;-->
+<!--        let currentTab = 'available';-->
+<!--        let currentPage = 1;-->
+<!--        let totalPages = 1;-->
+<!--        let perPage = 10;-->
+<!--        let socket = null;-->
+<!--        let unreadCache = {};-->
+
+<!--        function getToken() { return localStorage.getItem('access_token'); }-->
+<!--        function getRefreshToken() { return localStorage.getItem('refresh_token'); }-->
+
+<!--        function logout() {-->
+<!--            if (refreshTimer) clearInterval(refreshTimer);-->
+<!--            if (socket) socket.disconnect();-->
+<!--            localStorage.clear();-->
+<!--            window.location.href = '/';-->
+<!--        }-->
+
+<!--        async function refreshToken() {-->
+<!--            const refreshToken = getRefreshToken();-->
+<!--            if (!refreshToken) return false;-->
+<!--            try {-->
+<!--                const response = await fetch(`${API_BASE}/auth/refresh`, {-->
+<!--                    method: 'POST',-->
+<!--                    headers: { 'Authorization': `Bearer ${refreshToken}` }-->
+<!--                });-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    localStorage.setItem('access_token', data.access_token);-->
+<!--                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);-->
+<!--                    return true;-->
+<!--                } else { logout(); return false; }-->
+<!--            } catch (error) { return false; }-->
+<!--        }-->
+
+<!--        async function fetchWithAuth(url, options = {}) {-->
+<!--            let token = getToken();-->
+<!--            let response = await fetch(url, {-->
+<!--                ...options,-->
+<!--                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }-->
+<!--            });-->
+<!--            if (response.status === 401) {-->
+<!--                const refreshed = await refreshToken();-->
+<!--                if (refreshed) {-->
+<!--                    const newToken = getToken();-->
+<!--                    response = await fetch(url, {-->
+<!--                        ...options,-->
+<!--                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }-->
+<!--                    });-->
+<!--                }-->
+<!--            }-->
+<!--            return response;-->
+<!--        }-->
+
+<!--        function startRefreshTimer() {-->
+<!--            if (refreshTimer) clearInterval(refreshTimer);-->
+<!--            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);-->
+<!--        }-->
+
+<!--        function initSocket() {-->
+<!--            const token = getToken();-->
+<!--            if (!token) return;-->
+
+<!--            socket = io({-->
+<!--                query: { token: token },-->
+<!--                transports: ['websocket', 'polling'],-->
+<!--                reconnection: true-->
+<!--            });-->
+
+<!--            socket.on('connect', () => {-->
+<!--                console.log('Socket connected for expert requests');-->
+<!--            });-->
+
+<!--            socket.on('new_notification', (data) => {-->
+<!--                if (data.type === 'chat_message' && data.request_id) {-->
+<!--                    fetchUnreadCountForRequest(data.request_id);-->
+<!--                }-->
+<!--            });-->
+
+<!--            socket.on('chat:unread_count', (data) => {-->
+<!--                if (data.request_id) {-->
+<!--                    unreadCache[data.request_id] = data.unread_count;-->
+<!--                    updateUnreadBadgeInUI(data.request_id, data.unread_count);-->
+<!--                }-->
+<!--            });-->
+
+<!--            socket.on('connect_error', (error) => {-->
+<!--                console.error('Socket connection error:', error);-->
+<!--            });-->
+<!--        }-->
+
+<!--        function fetchUnreadCountForRequest(requestId) {-->
+<!--            if (socket && socket.connected) {-->
+<!--                socket.emit('chat:get_unread', { request_id: requestId });-->
+<!--            }-->
+<!--        }-->
+
+<!--        function updateUnreadBadgeInUI(requestId, unreadCount) {-->
+<!--            const chatIcon = document.querySelector(`.chat-icon[data-request-id="${requestId}"]`);-->
+<!--            if (!chatIcon) return;-->
+
+<!--            const existingBadge = chatIcon.querySelector('.badge-notification');-->
+
+<!--            if (unreadCount > 0) {-->
+<!--                if (existingBadge) {-->
+<!--                    existingBadge.textContent = unreadCount > 99 ? '99+' : unreadCount;-->
+<!--                    existingBadge.style.display = 'flex';-->
+<!--                } else {-->
+<!--                    const badge = document.createElement('span');-->
+<!--                    badge.className = 'badge-notification';-->
+<!--                    badge.textContent = unreadCount > 99 ? '99+' : unreadCount;-->
+<!--                    chatIcon.appendChild(badge);-->
+<!--                }-->
+<!--                const icon = chatIcon.querySelector('i');-->
+<!--                if (icon) icon.className = 'fas fa-comment-dots';-->
+<!--            } else {-->
+<!--                if (existingBadge) existingBadge.style.display = 'none';-->
+<!--                const icon = chatIcon.querySelector('i');-->
+<!--                if (icon) icon.className = 'far fa-comment';-->
+<!--            }-->
+<!--        }-->
+
+<!--        function loadAllUnreadCounts(requests) {-->
+<!--            if (!socket || !socket.connected) return;-->
+<!--            requests.forEach(req => {-->
+<!--                socket.emit('chat:get_unread', { request_id: req.id });-->
+<!--            });-->
+<!--        }-->
+
+<!--        function renderAvailableRequestCard(req) {-->
+<!--            const unreadCount = unreadCache[req.id] || 0;-->
+<!--            const chatIconClass = unreadCount > 0 ? 'fas fa-comment-dots' : 'far fa-comment';-->
+<!--            const badgeHtml = unreadCount > 0 ? `<span class="badge-notification">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';-->
+
+<!--            return `-->
+<!--                <div class="request-card-premium" data-request-id="${req.id}">-->
+<!--                    <div class="d-flex gap-3">-->
+<!--                        <div class="request-image-premium"><i class="fas fa-seedling"></i></div>-->
+<!--                        <div class="flex-grow-1">-->
+<!--                            <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">-->
+<!--                                <div>-->
+<!--                                    <div class="fw-bold fs-6">${escapeHtml(req.title || 'Заявка на диагностику')}</div>-->
+<!--                                    <div class="small text-muted mt-1">-->
+<!--                                        <i class="fas fa-user me-1"></i>${escapeHtml(req.client_name || 'Клиент')} •-->
+<!--                                        <i class="far fa-calendar-alt me-1"></i>${formatDate(req.created_at)} •-->
+<!--                                        <span class="plant-badge-premium"><i class="fas fa-seedling me-1"></i>${escapeHtml(req.plant_type || 'Растение')}</span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="d-flex gap-2 align-items-center">-->
+<!--                                    <span class="status-badge-premium status-available-premium"><i class="fas fa-hand-peace me-1"></i>Доступно</span>-->
+<!--                                    <div class="chat-icon" data-request-id="${req.id}" onclick="event.stopPropagation(); window.location.href='/chat/${req.id}'">-->
+<!--                                        <i class="${chatIconClass}"></i>-->
+<!--                                        ${badgeHtml}-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <p class="small text-muted mb-3">${escapeHtml((req.description || 'Описание отсутствует').substring(0, 120))}</p>-->
+<!--                            <div class="d-flex gap-2 flex-wrap">-->
+<!--                                <button class="btn btn-outline-premium btn-sm" onclick="viewRequestDetails(${req.id})">-->
+<!--                                    <i class="fas fa-eye me-1"></i>Просмотр-->
+<!--                                </button>-->
+<!--                                <button class="btn btn-premium btn-sm" onclick="openResponseModalForRequest(${req.id})">-->
+<!--                                    <i class="fas fa-paper-plane me-1"></i>Откликнуться-->
+<!--                                </button>-->
+<!--                                <span class="small text-muted align-self-center">-->
+<!--                                    <i class="fas fa-paperclip me-1"></i>${req.photos_count || 0} фото-->
+<!--                                </span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            `;-->
+<!--        }-->
+
+<!--&lt;!&ndash;        function renderMyResponseCard(req) {&ndash;&gt;-->
+<!--&lt;!&ndash;            const statusText = req.has_diagnosis ? 'Диагноз поставлен' : (req.response_status === 'pending' ? 'Ожидает выбора' : 'Отклонён');&ndash;&gt;-->
+<!--&lt;!&ndash;            const statusClass = req.has_diagnosis ? 'status-completed-premium' : (req.response_status === 'pending' ? 'status-pending-premium' : 'status-pending-premium');&ndash;&gt;-->
+<!--&lt;!&ndash;            const unreadCount = unreadCache[req.id] || 0;&ndash;&gt;-->
+<!--&lt;!&ndash;            const chatIconClass = unreadCount > 0 ? 'fas fa-comment-dots' : 'far fa-comment';&ndash;&gt;-->
+<!--&lt;!&ndash;            const badgeHtml = unreadCount > 0 ? `<span class="badge-notification">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';&ndash;&gt;-->
+
+<!--&lt;!&ndash;            return `&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="request-card-premium" data-request-id="${req.id}">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="d-flex gap-3">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="request-image-premium"><i class="fas fa-user-md"></i></div>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="flex-grow-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <div class="fw-bold fs-6">${escapeHtml(req.title || 'Заявка на диагностику')}</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <div class="small text-muted mt-1">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <i class="fas fa-user me-1"></i>${escapeHtml(req.client_name || 'Клиент')} •&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <i class="far fa-calendar-alt me-1"></i>${formatDate(req.created_at)} •&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <span class="plant-badge-premium"><i class="fas fa-tag me-1"></i>${req.price || 0} ₽</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <div class="d-flex gap-2 align-items-center">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <span class="status-badge-premium ${statusClass}">${statusText}</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <div class="chat-icon" data-request-id="${req.id}" onclick="event.stopPropagation(); window.location.href='/chat/${req.id}'">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <i class="${chatIconClass}"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        ${badgeHtml}&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <p class="small text-muted mb-3">${escapeHtml((req.description || 'Описание отсутствует').substring(0, 120))}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="d-flex gap-2 flex-wrap">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <button class="btn btn-outline-premium btn-sm" onclick="viewRequestDetails(${req.id})">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <i class="fas fa-eye me-1"></i>Просмотр&ndash;&gt;-->
+<!--&lt;!&ndash;                                </button>&ndash;&gt;-->
+<!--&lt;!&ndash;                                ${!req.has_diagnosis && req.response_status === 'pending' ? `&ndash;&gt;-->
+<!--&lt;!&ndash;                                <button class="btn btn-premium btn-sm" onclick="openDiagnosisModal(${req.id})">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <i class="fas fa-stethoscope me-1"></i>Поставить диагноз&ndash;&gt;-->
+<!--&lt;!&ndash;                                </button>&ndash;&gt;-->
+<!--&lt;!&ndash;                                ` : ''}&ndash;&gt;-->
+<!--&lt;!&ndash;                                ${req.has_diagnosis ? `&ndash;&gt;-->
+<!--&lt;!&ndash;                                <button class="btn btn-outline-premium btn-sm" onclick="viewDiagnosis(${req.id})">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <i class="fas fa-file-medical me-1"></i>Посмотреть диагноз&ndash;&gt;-->
+<!--&lt;!&ndash;                                </button>&ndash;&gt;-->
+<!--&lt;!&ndash;                                ` : ''}&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            `;&ndash;&gt;-->
+<!--&lt;!&ndash;        }ТУТТТТТ&ndash;&gt;-->
+
+<!--        function renderMyResponseCard(req) {-->
+<!--            // Определяем статус и класс на основе статуса заявки и отклика-->
+<!--            let statusText = '';-->
+<!--            let statusClass = '';-->
+
+<!--            // Приоритет: статус заявки важнее всего-->
+<!--            if (req.status === 'in_progress') {-->
+<!--                statusText = 'В работе';-->
+<!--                statusClass = 'status-in-progress-premium';-->
+<!--            } else if (req.status === 'waiting_payment') {-->
+<!--                statusText = 'Ожидает оплаты';-->
+<!--                statusClass = 'status-waiting-premium';-->
+<!--            } else if (req.status === 'expert_selected') {-->
+<!--                statusText = 'Эксперт выбран';-->
+<!--                statusClass = 'status-expert-premium';-->
+<!--            } else if (req.status === 'diagnosed') {-->
+<!--                statusText = 'Диагноз поставлен';-->
+<!--                statusClass = 'status-diagnosed-premium';-->
+<!--            } else if (req.status === 'completed') {-->
+<!--                statusText = 'Завершена';-->
+<!--                statusClass = 'status-completed-premium';-->
+<!--            } else if (req.status === 'paid') {-->
+<!--                statusText = 'Оплачено';-->
+<!--                statusClass = 'status-paid-premium';-->
+<!--            }-->
+<!--            // Затем проверяем наличие диагноза-->
+<!--            else if (req.has_diagnosis) {-->
+<!--                statusText = 'Диагноз поставлен';-->
+<!--                statusClass = 'status-diagnosed-premium';-->
+<!--            }-->
+<!--            // Затем статус отклика-->
+<!--            else if (req.response_status === 'accepted') {-->
+<!--                statusText = 'Принят';-->
+<!--                statusClass = 'status-success-premium';-->
+<!--            } else if (req.response_status === 'declined') {-->
+<!--                statusText = 'Отклонён';-->
+<!--                statusClass = 'status-declined-premium';-->
+<!--            } else if (req.response_status === 'pending') {-->
+<!--                statusText = 'Ожидает выбора';-->
+<!--                statusClass = 'status-pending-premium';-->
+<!--            } else {-->
+<!--                statusText = 'Новая';-->
+<!--                statusClass = 'status-new-premium';-->
+<!--            }-->
+
+<!--            const unreadCount = unreadCache[req.id] || 0;-->
+<!--            const chatIconClass = unreadCount > 0 ? 'fas fa-comment-dots' : 'far fa-comment';-->
+<!--            const badgeHtml = unreadCount > 0 ? `<span class="badge-notification">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';-->
+
+<!--            return `-->
+<!--                <div class="request-card-premium" data-request-id="${req.id}">-->
+<!--                    <div class="d-flex gap-3">-->
+<!--                        <div class="request-image-premium"><i class="fas fa-user-md"></i></div>-->
+<!--                        <div class="flex-grow-1">-->
+<!--                            <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">-->
+<!--                                <div>-->
+<!--                                    <div class="fw-bold fs-6">${escapeHtml(req.title || 'Заявка на диагностику')}</div>-->
+<!--                                    <div class="small text-muted mt-1">-->
+<!--                                        <i class="fas fa-user me-1"></i>${escapeHtml(req.client_name || 'Клиент')} •-->
+<!--                                        <i class="far fa-calendar-alt me-1"></i>${formatDate(req.created_at)} •-->
+<!--                                        <span class="plant-badge-premium"><i class="fas fa-tag me-1"></i>${req.price || 0} ₽</span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="d-flex gap-2 align-items-center">-->
+<!--                                    <span class="status-badge-premium ${statusClass}">${statusText}</span>-->
+<!--                                    <div class="chat-icon" data-request-id="${req.id}" onclick="event.stopPropagation(); window.location.href='/chat/${req.id}'">-->
+<!--                                        <i class="${chatIconClass}"></i>-->
+<!--                                        ${badgeHtml}-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <p class="small text-muted mb-3">${escapeHtml((req.description || 'Описание отсутствует').substring(0, 120))}</p>-->
+<!--                            <div class="d-flex gap-2 flex-wrap">-->
+<!--                                <button class="btn btn-outline-premium btn-sm" onclick="viewRequestDetails(${req.id})">-->
+<!--                                    <i class="fas fa-eye me-1"></i>Просмотр-->
+<!--                                </button>-->
+<!--                                ${(!req.has_diagnosis && req.response_status === 'accepted' && req.status !== 'waiting_payment' && req.status !== 'in_progress') ? `-->
+<!--                                <button class="btn btn-premium btn-sm" onclick="openDiagnosisModal(${req.id})">-->
+<!--                                    <i class="fas fa-stethoscope me-1"></i>Поставить диагноз-->
+<!--                                </button>-->
+<!--                                ` : ''}-->
+<!--                                ${req.has_diagnosis ? `-->
+<!--                                <button class="btn btn-outline-premium btn-sm" onclick="viewDiagnosis(${req.id})">-->
+<!--                                    <i class="fas fa-file-medical me-1"></i>Посмотреть диагноз-->
+<!--                                </button>-->
+<!--                                ` : ''}-->
+<!--                                ${req.status === 'in_progress' && !req.has_diagnosis ? `-->
+<!--                                <button class="btn btn-premium btn-sm" onclick="openDiagnosisModal(${req.id})">-->
+<!--                                    <i class="fas fa-stethoscope me-1"></i>Поставить диагноз-->
+<!--                                </button>-->
+<!--                                ` : ''}-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            `;-->
+<!--        }-->
+
+<!--        async function loadAvailableRequests(page = 1) {-->
+<!--            const container = document.getElementById('requestsList');-->
+<!--            container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-3 text-muted">Загрузка заявок...</p></div>';-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/available?per_page=${perPage}&page=${page}`);-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    const requests = data.items || [];-->
+<!--                    currentPage = data.page || page;-->
+<!--                    totalPages = data.total_pages || 1;-->
+<!--                    const total = data.total || requests.length;-->
+<!--                    document.getElementById('availableCount').textContent = total;-->
+<!--                    document.getElementById('availableTabBadge').textContent = total;-->
+<!--                    if (requests.length === 0) {-->
+<!--                        container.innerHTML = '<div class="empty-state-premium text-center py-5"><i class="fas fa-inbox fa-3x text-muted mb-3"></i><h4 class="text-muted">Нет доступных заявок</h4><p class="text-muted">На данный момент нет заявок, требующих внимания экспертов</p></div>';-->
+<!--                        document.getElementById('pagination').innerHTML = '';-->
+<!--                        return;-->
+<!--                    }-->
+<!--                    container.innerHTML = requests.map(req => renderAvailableRequestCard(req)).join('');-->
+<!--                    renderPagination();-->
+<!--                    loadAllUnreadCounts(requests);-->
+<!--                } else {-->
+<!--                    container.innerHTML = '<div class="alert alert-danger">Ошибка загрузки заявок</div>';-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                console.error('Error:', error);-->
+<!--                container.innerHTML = '<div class="alert alert-danger">Ошибка подключения к серверу</div>';-->
+<!--            }-->
+<!--        }-->
+
+<!--        async function loadMyResponses(page = 1) {-->
+<!--            const container = document.getElementById('requestsList');-->
+<!--            container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-3 text-muted">Загрузка откликов...</p></div>';-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/my/orders?per_page=${perPage}&page=${page}`);-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    const requests = data.items || [];-->
+<!--                    currentPage = data.page || page;-->
+<!--                    totalPages = data.total_pages || 1;-->
+<!--                    const total = data.total || requests.length;-->
+<!--                    document.getElementById('myResponsesCount').textContent = total;-->
+<!--                    document.getElementById('myTabBadge').textContent = total;-->
+<!--                    if (requests.length === 0) {-->
+<!--                        container.innerHTML = '<div class="empty-state-premium text-center py-5"><i class="fas fa-inbox fa-3x text-muted mb-3"></i><h4 class="text-muted">Нет откликов</h4><p class="text-muted">Вы ещё не откликались на заявки</p></div>';-->
+<!--                        document.getElementById('pagination').innerHTML = '';-->
+<!--                        return;-->
+<!--                    }-->
+<!--                    container.innerHTML = requests.map(req => renderMyResponseCard(req)).join('');-->
+<!--                    renderPagination();-->
+<!--                    loadAllUnreadCounts(requests);-->
+<!--                } else {-->
+<!--                    container.innerHTML = '<div class="alert alert-danger">Ошибка загрузки откликов</div>';-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                console.error('Error:', error);-->
+<!--                container.innerHTML = '<div class="alert alert-danger">Ошибка подключения к серверу</div>';-->
+<!--            }-->
+<!--        }-->
+
+<!--        async function viewRequestDetails(requestId) {-->
+<!--            window.location.href = `/expert/requests/${requestId}`;-->
+<!--        }-->
+
+<!--        function viewDiagnosis(requestId) {-->
+<!--            window.location.href = `/expert/requests/${requestId}`;-->
+<!--        }-->
+
+<!--        function openDiagnosisModal(requestId) {-->
+<!--            window.location.href = `/expert/requests/${requestId}/diagnosis`;-->
+<!--        }-->
+
+<!--        let currentResponseRequestId = null;-->
+
+<!--        function openResponseModalForRequest(requestId) {-->
+<!--            currentResponseRequestId = requestId;-->
+<!--            document.getElementById('responseRequestId').textContent = requestId;-->
+<!--            document.getElementById('coverLetter').value = '';-->
+<!--            document.getElementById('responsePrice').value = '';-->
+<!--            new bootstrap.Modal(document.getElementById('responseModal')).show();-->
+<!--        }-->
+
+<!--        async function submitResponse() {-->
+<!--            const coverLetter = document.getElementById('coverLetter').value;-->
+<!--            const price = document.getElementById('responsePrice').value;-->
+<!--            if (!coverLetter.trim()) { alert('Пожалуйста, заполните сопроводительное письмо'); return; }-->
+<!--            if (!price || parseFloat(price) <= 0) { alert('Пожалуйста, укажите корректную цену'); return; }-->
+<!--            const submitBtn = document.querySelector('#responseModal .btn-premium');-->
+<!--            const originalText = submitBtn.innerHTML;-->
+<!--            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Отправка...';-->
+<!--            submitBtn.disabled = true;-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/${currentResponseRequestId}/accept`, {-->
+<!--                    method: 'POST',-->
+<!--                    body: JSON.stringify({ cover_letter: coverLetter, price: parseFloat(price) })-->
+<!--                });-->
+<!--                if (response.ok) {-->
+<!--                    alert('✅ Отклик успешно отправлен!');-->
+<!--                    bootstrap.Modal.getInstance(document.getElementById('responseModal')).hide();-->
+<!--                    loadCurrentTab();-->
+<!--                } else {-->
+<!--                    const error = await response.json();-->
+<!--                    alert('❌ Ошибка: ' + (error.message || 'Не удалось отправить отклик'));-->
+<!--                }-->
+<!--            } catch (error) { alert('❌ Ошибка подключения к серверу'); }-->
+<!--            finally { submitBtn.innerHTML = originalText; submitBtn.disabled = false; }-->
+<!--        }-->
+
+<!--        function renderPagination() {-->
+<!--            if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }-->
+<!--            let html = '<div class="pagination-premium">';-->
+<!--            html += `<div class="page-item-premium ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changePage(${currentPage - 1}); return false;"><i class="fas fa-chevron-left"></i></a></div>`;-->
+<!--            let startPage = Math.max(1, currentPage - 2);-->
+<!--            let endPage = Math.min(totalPages, currentPage + 2);-->
+<!--            if (startPage > 1) {-->
+<!--                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(1); return false;">1</a></div>`;-->
+<!--                if (startPage > 2) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;-->
+<!--            }-->
+<!--            for (let i = startPage; i <= endPage; i++) {-->
+<!--                html += `<div class="page-item-premium ${i === currentPage ? 'active' : ''}"><a class="page-link-premium" href="#" onclick="changePage(${i}); return false;">${i}</a></div>`;-->
+<!--            }-->
+<!--            if (endPage < totalPages) {-->
+<!--                if (endPage < totalPages - 1) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;-->
+<!--                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(${totalPages}); return false;">${totalPages}</a></div>`;-->
+<!--            }-->
+<!--            html += `<div class="page-item-premium ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changePage(${currentPage + 1}); return false;"><i class="fas fa-chevron-right"></i></a></div>`;-->
+<!--            html += '</div>';-->
+<!--            document.getElementById('pagination').innerHTML = html;-->
+<!--        }-->
+
+<!--        function loadCurrentTab() {-->
+<!--            if (currentTab === 'available') loadAvailableRequests(currentPage);-->
+<!--            else loadMyResponses(currentPage);-->
+<!--        }-->
+
+<!--        function switchTab(tab) {-->
+<!--            currentTab = tab;-->
+<!--            currentPage = 1;-->
+<!--            document.querySelectorAll('.tab-premium').forEach(t => t.classList.remove('active'));-->
+<!--            event.target.classList.add('active');-->
+<!--            loadCurrentTab();-->
+<!--        }-->
+
+<!--        function changePage(page) {-->
+<!--            if (page < 1 || page > totalPages) return;-->
+<!--            currentPage = page;-->
+<!--            loadCurrentTab();-->
+<!--            window.scrollTo({ top: 0, behavior: 'smooth' });-->
+<!--        }-->
+
+<!--        async function loadExpertData() {-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);-->
+<!--                if (response.ok) {-->
+<!--                    const expert = await response.json();-->
+<!--                    document.getElementById('expertName').textContent = expert.username || 'Эксперт';-->
+<!--                    return expert;-->
+<!--                }-->
+<!--            } catch (error) {}-->
+<!--            return null;-->
+<!--        }-->
+
+<!--        async function loadExpertRating() {-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/stats`);-->
+<!--                if (response.ok) {-->
+<!--                    const stats = await response.json();-->
+<!--                    const rating = stats.avg_rating || 0;-->
+<!--                    document.getElementById('expertRating').textContent = rating.toFixed(1);-->
+<!--                    return stats;-->
+<!--                }-->
+<!--            } catch (error) {}-->
+<!--            return null;-->
+<!--        }-->
+
+<!--&lt;!&ndash;        async function loadMyResponsesCount() {&ndash;&gt;-->
+<!--&lt;!&ndash;            try {&ndash;&gt;-->
+<!--&lt;!&ndash;                const response = await fetchWithAuth(`${API_BASE}/experts/requests/my/orders?per_page=1&page=1`);&ndash;&gt;-->
+<!--&lt;!&ndash;                if (response.ok) {&ndash;&gt;-->
+<!--&lt;!&ndash;                    const data = await response.json();&ndash;&gt;-->
+<!--&lt;!&ndash;                    const total = data.total || 0;&ndash;&gt;-->
+<!--&lt;!&ndash;                    document.getElementById('myResponsesCount').textContent = total;&ndash;&gt;-->
+<!--&lt;!&ndash;                    document.getElementById('myTabBadge').textContent = total;&ndash;&gt;-->
+<!--&lt;!&ndash;                }&ndash;&gt;-->
+<!--&lt;!&ndash;            } catch (error) {&ndash;&gt;-->
+<!--&lt;!&ndash;                console.error('Error loading responses count:', error);&ndash;&gt;-->
+<!--&lt;!&ndash;            }&ndash;&gt;-->
+<!--&lt;!&ndash;        }&ndash;&gt;-->
+<!--        async function loadMyResponsesCount() {-->
+<!--            try {-->
+<!--                // Загружаем все отклики эксперта, чтобы посчитать pending-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/my/orders?per_page=100&page=1`);-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    const allResponses = data.items || [];-->
+
+<!--                    // Считаем количество откликов со статусом 'pending'-->
+<!--                    const pendingCount = allResponses.filter(r => r.response_status === 'pending').length;-->
+<!--                    const totalCount = allResponses.length;-->
+
+<!--                    document.getElementById('pendingCount').textContent = pendingCount;  // 👈 Левый счётчик (отклики ожидающие ответа)-->
+<!--                    document.getElementById('myResponsesCount').textContent = totalCount;  // 👈 Правый счётчик (мои отклики)-->
+<!--                    document.getElementById('myTabBadge').textContent = totalCount;-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                console.error('Error loading responses count:', error);-->
+<!--            }-->
+<!--        }-->
+
+<!--        function escapeHtml(text) {-->
+<!--            if (!text) return '';-->
+<!--            const div = document.createElement('div');-->
+<!--            div.textContent = text;-->
+<!--            return div.innerHTML;-->
+<!--        }-->
+
+<!--        function formatDate(dateString) {-->
+<!--            if (!dateString) return 'неизвестно';-->
+<!--            const date = new Date(dateString);-->
+<!--            const now = new Date();-->
+<!--            const diffDays = Math.floor((now - date) / 86400000);-->
+<!--            if (diffDays === 0) return 'сегодня';-->
+<!--            if (diffDays === 1) return 'вчера';-->
+<!--            if (diffDays < 7) return `${diffDays} дн назад`;-->
+<!--            return date.toLocaleDateString('ru-RU');-->
+<!--        }-->
+
+<!--        if (!getToken()) { window.location.href = '/'; }-->
+<!--        else {-->
+<!--            startRefreshTimer();-->
+<!--            loadExpertData().then(() => {-->
+<!--                loadExpertRating();-->
+<!--                loadAvailableRequests();-->
+<!--                loadMyResponsesCount();-->
+<!--                initSocket();-->
+
+<!--            });-->
+<!--        }-->
+<!--    </script>-->
+<!--<script src="/templates/common.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заявки - Detective for Plants</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+<style>
+/* Detective for Plants — expert area. Forest ink + bone paper, one cool accent (sage). */
+:root{--ink:#06130f;--ink2:#0c231c;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* ---- nav ---- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.8);backdrop-filter:blur(18px) saturate(1.4);padding:11px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font:500 1.5rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand i{color:var(--sage);font-size:1rem}
+.tag{font:400 .68rem 'Onest',sans-serif;letter-spacing:.14em;padding:3px 10px;border-radius:99px;border:1px solid rgba(207,232,214,.4);color:var(--mint)}
+.menu{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.menu a.l{opacity:.74;font-size:.9rem;font-weight:400;transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap;display:inline-flex;align-items:center}
+.menu a.l:hover{opacity:1}
+.menu a.l>i:first-child{margin-right:7px;color:var(--sage);opacity:.85}
+.menu a.l.act{opacity:1;border-color:var(--sage)}
+.menu .rt{display:inline-flex;gap:5px;align-items:center;margin-right:10px;padding:2px 10px;border-radius:99px;border:1px solid var(--hair);font-size:.8rem}
+.menu .rt i{color:var(--mint);margin:0!important}
+.menu .dropdown-toggle{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:var(--ink2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px;color:#dfeee4}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(207,232,214,.1);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.menu .dropdown-header{color:#fff;font-family:var(--serif);font-size:1.2rem}
+.menu .badge{font-size:.62rem}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+
+/* ---- header band ---- */
+.ph{background:radial-gradient(760px 520px at 80% 40%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:128px 0 150px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .pg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
+.ph h1{font-size:clamp(2.8rem,5.6vw,4.9rem);font-weight:400;letter-spacing:-.025em;margin-bottom:18px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p.sub{color:#b3c9bc;max-width:27em;margin:0 0 26px;font-size:1.08rem}
+.crumb{display:flex;gap:10px;align-items:center;font-size:.84rem;color:#8fa99b;margin-bottom:20px;flex-wrap:wrap}
+.crumb a:hover{color:var(--mint)}
+.crumb i{font-size:.6rem;opacity:.6}
+.crumb b{font-weight:400;color:#dfeee4}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:400px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.8rem;color:#8fa99b;white-space:nowrap;padding:4px 14px;border:1px solid var(--hair);border-radius:99px;background:rgba(6,19,15,.5)}
+.stage .cap b{color:var(--mint);font-weight:500}
+
+.main-content{margin-top:-84px;position:relative;z-index:3;padding-bottom:110px}
+.main-content>.container{max-width:1200px}
+
+/* ---- buttons ---- */
+.btn{border-radius:999px;font-weight:500;font-size:.93rem;padding:11px 26px;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn-sm{padding:7px 18px;font-size:.84rem}
+.btn-lg{padding:14px 34px}
+.btn-premium,.btn-success,.btn-primary{background:var(--ink)!important;border:1px solid var(--ink)!important;color:#fff!important}
+.btn-premium:hover,.btn-success:hover,.btn-primary:hover{background:var(--deep)!important;border-color:var(--deep)!important;transform:translateY(-2px);color:#fff!important}
+.btn-premium:disabled{opacity:.5;transform:none}
+.btn-outline-premium,.btn-outline-success,.btn-outline-primary,.btn-outline-secondary{background:none!important;border:1px solid rgba(20,35,29,.3)!important;color:var(--tx)!important}
+.btn-outline-premium:hover,.btn-outline-success:hover,.btn-outline-primary:hover,.btn-outline-secondary:hover{border-color:var(--tx)!important;background:none!important;color:var(--tx)!important}
+.btn-outline-danger{background:none!important;border:1px solid rgba(140,43,29,.4)!important;color:#8c2b1d!important}
+.btn-outline-danger:hover{background:#8c2b1d!important;color:#fff!important}
+.btn-danger{background:#8c2b1d!important;border-color:#8c2b1d!important}
+.btn-light{background:var(--bone)!important;color:var(--ink)!important;border:0!important}
+.btn-warning{background:#ece6d4!important;color:#5f4d1f!important;border:0!important}
+.btn-info{background:var(--mint)!important;color:var(--ink)!important;border:0!important}
+.btn-respond-premium,.btn-video-premium{background:var(--ink)!important;color:var(--mint)!important;border:1px solid var(--deep)!important}
+.btn-respond-premium:hover,.btn-video-premium:hover{background:var(--deep)!important;color:#fff!important}
+.btn-save{background:var(--ink);border:1px solid var(--ink);color:#fff;padding:11px 26px;border-radius:999px;cursor:pointer}
+.btn-cancel{background:none;border:1px solid rgba(20,35,29,.3);color:var(--tx);padding:11px 26px;border-radius:999px;cursor:pointer}
+.ph .btn-outline-premium{border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+.ph .btn-outline-premium:hover{border-color:#fff!important;color:#fff!important}
+.ph .btn-light{background:var(--bone)!important}
+
+/* ---- cards ---- */
+.card-premium,.stat-card-premium,.reviews-card{background:#fbf9f4;border:1px solid var(--line);border-radius:26px}
+.card-premium{padding:30px;margin-bottom:24px}
+.card-title-premium{font:500 1.7rem var(--serif);margin-bottom:20px;display:flex;align-items:center;gap:10px;line-height:1.1}
+.card-title-premium i{color:var(--deep);font-size:1rem}
+.card-header-premium{padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.card-header-premium h5{font:500 1.6rem var(--serif);margin:0}
+.card-header-premium h5 i{color:var(--deep)}
+.stat-card-premium{padding:26px;text-align:center;height:100%}
+.stat-icon-premium{width:44px;height:44px;border-radius:50%;background:var(--ink)!important;color:var(--mint);display:grid;place-items:center;margin:0 auto 14px;font-size:.95rem}
+.stat-number-premium{font:500 2.8rem/1 var(--serif)}
+.stat-label{color:var(--mu);font-size:.9rem}
+.stat-card-premium .d-flex .stat-icon-premium{margin:0}
+.stat-card-premium h6{font:500 1.4rem var(--serif)}
+.hero-section,.hero-premium{display:none}
+.empty-state-premium{text-align:center;padding:60px 20px;color:var(--mu)}
+.empty-state-premium i{color:var(--deep);opacity:.7}
+.text-muted{color:var(--mu)!important}
+.text-secondary{color:#3b4a43!important}
+.text-success{color:var(--deep)!important}
+.text-warning{color:#6d5522!important}
+.text-primary{color:var(--deep)!important}
+.text-danger{color:#8c2b1d!important}
+.border-bottom,.border-top{border-color:var(--line)!important}
+hr{border-color:var(--line);opacity:1}
+
+/* ---- tabs, filters, pagination ---- */
+.tabs-premium,.nav-tabs-premium{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;list-style:none;padding:0;scrollbar-width:none}
+.tab-premium,.nav-tabs-premium .nav-link{padding:16px 20px;cursor:pointer;color:var(--mu);position:relative;white-space:nowrap;border:0;background:none;font-weight:400;border-radius:0}
+.tab-premium i,.nav-tabs-premium .nav-link i{color:var(--deep);margin-right:6px}
+.tab-premium:hover,.nav-tabs-premium .nav-link:hover{color:var(--tx)}
+.tab-premium.active,.nav-tabs-premium .nav-link.active{color:var(--tx);font-weight:500;background:none}
+.tab-premium.active::after,.nav-tabs-premium .nav-link.active::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--deep)}
+.tab-premium .badge,.nav-tabs-premium .badge{background:rgba(20,35,29,.08)!important;color:var(--tx)!important;font-weight:500}
+.filter-bar-premium{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.pagination-premium{display:flex;justify-content:center;gap:8px;list-style:none;padding:0}
+.page-link-premium{display:grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border-radius:50%;border:1px solid rgba(20,35,29,.18);font:500 1.1rem var(--serif);color:var(--tx);transition:.25s;cursor:pointer;background:none}
+.page-link-premium:hover{border-color:var(--deep);color:var(--deep)}
+.page-item-premium.active .page-link-premium{background:var(--ink);border-color:var(--ink);color:var(--mint)}
+.page-item-premium.disabled{opacity:.35;pointer-events:none}
+
+/* ---- list rows: requests, transactions, withdrawals, reviews ---- */
+.request-card-premium,.transaction-card-premium,.withdrawal-card-premium,.review-card-premium{background:#fbf9f4;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-bottom:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;animation:rise .5s both}
+.request-card-premium:hover,.transaction-card-premium:hover,.withdrawal-card-premium:hover{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 30px 44px -30px rgba(20,35,29,.4)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.request-card-premium{cursor:pointer}
+.request-image-premium{width:84px;height:84px;border-radius:18px;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:1.5rem;flex:none;overflow:hidden}
+.request-image-premium img{width:100%;height:100%;object-fit:cover}
+.request-card-premium .fw-bold,.transaction-card-premium h6,.withdrawal-card-premium h6{font:500 1.45rem/1.1 var(--serif)}
+.transaction-card-premium h6 i,.withdrawal-card-premium h6 i{color:var(--deep);font-size:.9rem}
+.transaction-card-premium .h5,.withdrawal-card-premium .h5{font:500 1.7rem var(--serif)!important;color:var(--tx)!important;margin-bottom:4px}
+.plant-badge-premium{display:inline-block;padding:1px 12px;border-radius:99px;background:#e8efe6;color:var(--deep);font-size:.78rem}
+.chat-icon{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--deep);cursor:pointer;transition:.25s}
+.chat-icon:hover{border-color:var(--deep)}
+.badge-notification{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.65rem;display:grid;place-items:center;padding:0 5px}
+.review-card-premium{padding:22px 0;border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;margin:0}
+.review-card-premium:last-child{border-bottom:0}
+
+/* ---- status badges ---- */
+.status-badge-premium{display:inline-block;white-space:nowrap;font-size:.76rem;font-weight:500;padding:5px 14px;border-radius:99px;border:1px solid transparent}
+.status-new-premium,.status-available-premium{background:#dcebe1;color:#1d5a3f}
+.status-in-progress-premium,.status-progress-premium,.status-processing-premium,.status-expert-premium{background:#e4ebe6;color:#2f6b4f;border-color:rgba(47,107,79,.25)}
+.status-completed-premium,.status-success-premium,.status-paid-premium,.status-diagnosed-premium{background:var(--ink);color:var(--mint)}
+.status-pending-premium,.status-waiting-premium{background:none;border:1px dashed rgba(20,35,29,.4);color:#4d5a53}
+.status-declined-premium,.status-rejected-premium{background:#f4dcd8;color:#8c2b1d}
+.status-closed-premium{background:#e7e5dc;color:#6b6f68}
+
+/* ---- forms ---- */
+.form-label{font-weight:500;font-size:.88rem;margin-bottom:8px}
+.form-control,.form-select,.form-control-premium,.filter-select-premium{width:100%;border:1px solid var(--line);border-radius:14px;background-color:#fff;padding:12px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
+.filter-select-premium{width:auto;min-width:180px}
+.form-control:focus,.form-select:focus,.form-control-premium:focus,.filter-select-premium:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14);background:#fff}
+textarea.form-control,textarea.form-control-premium{line-height:1.6}
+.form-text{color:var(--mu)}
+.form-check-input:checked{background-color:var(--deep);border-color:var(--deep)}
+
+/* ---- alerts, toasts ---- */
+.alert{border:0;border-radius:14px}
+.alert-premium{padding:14px 20px;border-radius:14px;font-weight:400}
+.alert-success-premium,.alert-success{background:#dcebe1;color:#1d5a3f}
+.alert-info-premium,.alert-info{background:#ebe7dc;color:#44514a}
+.alert-warning-premium,.alert-warning{background:#f3ead2;color:#6d5522}
+.alert-danger-premium,.alert-danger{background:#f4dcd8;color:#8c2b1d}
+.toast,.toast-premium{border-radius:16px!important;border:1px solid var(--hair)!important;background:var(--ink)!important;color:#fff!important}
+.toast.bg-success{border-left:3px solid #5ee6a0!important}.toast.bg-danger{border-left:3px solid #f0a9a0!important}
+.spinner-border.text-success,.spinner-border.text-primary{color:var(--deep)!important}
+.badge.bg-success,.badge.bg-primary{background:var(--ink)!important;color:var(--mint)!important}
+.badge.bg-danger{background:#a8321f!important}
+.badge.bg-warning{background:#ece6d4!important;color:#5f4d1f!important}
+.badge.bg-white{background:rgba(20,35,29,.08)!important;color:var(--tx)!important}
+.bg-success.bg-opacity-10{background:rgba(47,107,79,.1)!important}
+
+/* ---- modals ---- */
+.modal-content{border:1px solid var(--hair);border-radius:24px;background:#fbf9f4;overflow:hidden}
+.modal-header{border-bottom:1px solid var(--line);padding:20px 28px}
+.modal-title{font:500 1.6rem var(--serif)}
+.modal-title i{color:var(--deep)}
+.modal-body{padding:28px}
+.modal-footer{border-top:1px solid var(--line);padding:16px 28px}
+.modal-backdrop.show{opacity:.7;background:var(--ink)}
+
+/* ---- request detail: photos, conditions, ML, diagnosis, progress ---- */
+.photo-grid,.photo-gallery-premium{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.photo-item-premium{position:relative;border-radius:16px;overflow:hidden;background:#ebe7dc;border:1px solid var(--line);cursor:pointer}
+.photo-item-premium img{display:block;width:100%;height:130px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo-item-premium:hover img{transform:scale(1.06)}
+.condition-tag-premium{display:inline-flex;gap:6px;align-items:center;padding:5px 14px;border-radius:99px;background:#efeadf;border:1px solid var(--line);font-size:.82rem;margin:0 6px 6px 0}
+.condition-tag-premium i{color:var(--deep)}
+.ml-card-premium{background:#f0ede4;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.ml-badge,.disease-badge{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.76rem;font-weight:500}
+.diagnosis-card-premium{background:#f0ede4;border:1px solid var(--line);border-left:3px solid var(--deep);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.progress-premium{height:8px;border-radius:8px;background:#e4e9e1;overflow:hidden}
+.progress-bar-premium{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--deep),var(--sage))}
+.progress-bar{background:var(--deep)}
+
+/* ---- statistics ---- */
+.rating-circle-premium{width:190px;height:190px;border-radius:50%;margin:0 auto 22px;display:grid;place-content:center;text-align:center;background:var(--ink);color:#fff;border:1px solid var(--hair);box-shadow:0 30px 40px -26px rgba(6,19,15,.7)}
+.rating-number-premium{font:500 3.8rem/1 var(--serif)}
+.rating-stars-premium{color:var(--mint);letter-spacing:3px;font-size:1rem}
+.rt-bal{background:#f0ede4!important;border:1px solid var(--line)}
+
+/* ---- embedded chat (request detail) ---- */
+.chat-container{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fbf9f4}
+.chat-messages{height:440px;overflow-y:auto;padding:22px;background:var(--bone);display:flex;flex-direction:column;gap:6px}
+.chat-messages>.text-center{margin:auto}
+.message{display:flex;animation:rise .35s both}
+.message-own{justify-content:flex-end}
+.message-bubble{position:relative;max-width:min(78%,520px);padding:10px 15px 7px;border-radius:18px;font-size:.94rem;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.message-other .message-bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px}
+.message-own .message-bubble{background:var(--ink);color:#f1f7f3;border-radius:18px 18px 4px 18px}
+.message-time{font-size:.7rem;margin-top:4px;opacity:.6;text-align:right}
+.read-icon{font-size:.68rem;margin-left:4px}
+.message-own .read-icon.text-primary{color:var(--sage)!important}
+.message-own .read-icon.text-muted{color:rgba(255,255,255,.55)!important}
+.message-edited,.message-deleted{font-size:.7rem;opacity:.6}
+.message-reactions{display:flex;gap:6px;flex-wrap:wrap}
+.message-reactions:empty{display:none}
+.reaction{font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:#f4f1ea;color:var(--tx);cursor:pointer;margin-top:6px}
+.message-own .reaction{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.reaction-active{border-color:var(--sage)!important;background:rgba(157,195,171,.28)!important}
+.message-actions{position:absolute;top:-15px;right:10px;display:none;gap:2px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 6px;box-shadow:0 12px 24px -12px rgba(6,19,15,.35)}
+.message-bubble:hover .message-actions{display:flex}
+.message-actions button{border:0;background:none;color:var(--mu);width:26px;height:26px;border-radius:50%;font-size:.72rem;cursor:pointer}
+.message-date-divider{display:flex;justify-content:center;margin:14px 0 6px}
+.message-date-divider span{font-size:.76rem;color:var(--mu);padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:#fbf9f4}
+.typing-indicator{padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.82rem;color:var(--mu)}
+.chat-input{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#fbf9f4;border-top:1px solid var(--line)}
+.input-wrapper{position:relative;flex:1}
+.input-wrapper input{width:100%;padding:12px 52px 12px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:300 1rem 'Onest',sans-serif}
+.input-wrapper input:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+.emoji-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mu);border-radius:50%;cursor:pointer}
+.chat-input>button{padding:11px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 .92rem 'Onest',sans-serif;cursor:pointer;transition:.3s}
+.chat-input>button:hover{background:var(--deep)}
+.reactions-picker,.emoji-panel{background:#fff!important;border:1px solid var(--line);box-shadow:0 30px 50px -20px rgba(6,19,15,.35)!important}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.edit-modal{position:fixed;inset:0;background:rgba(6,19,15,.7);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:3000}
+.edit-modal-content{width:min(520px,calc(100% - 32px));background:#fbf9f4;border-radius:24px;overflow:hidden;border:1px solid var(--hair)}
+.edit-modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.edit-modal-header h5{font-size:1.6rem}
+.edit-modal-close{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--mu);cursor:pointer}
+.edit-modal-body{padding:24px 26px}
+.edit-modal-body textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font:300 1rem 'Onest',sans-serif}
+.edit-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px;border-top:1px solid var(--line)}
+.chat-error-toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:4000;padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;border:1px solid var(--hair)}
+
+/* ---- notifications (dashboard) ---- */
+.notification-item{padding:12px 16px;border-bottom:1px solid var(--hair);color:#dfeee4;font-size:.9rem;position:relative}
+.notification-item.unread{background:rgba(207,232,214,.08)}
+.notification-close{background:none;border:0;color:#8fa99b;position:absolute;top:8px;right:10px;cursor:pointer}
+
+/* ---- responsive ---- */
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:22px 24px;gap:16px}
+  .menu.open{display:flex}
+  .menu .dropdown-menu{position:static!important;transform:none!important;margin-top:8px}
+}
+@media(max-width:900px){
+  .ph{padding:112px 0 120px}
+  .ph .pg{grid-template-columns:1fr;gap:8px}
+  .stage{height:300px}
+  .card-premium{padding:22px}
+  .request-card-premium,.transaction-card-premium,.withdrawal-card-premium{padding:18px}
+  .request-image-premium{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+
+.fan{position:absolute;inset:0;perspective:1400px;display:grid;place-items:center}
+.fan-in{position:relative;width:250px;height:310px;margin-top:20px;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-20deg);transition:transform .45s ease-out}
+.fd{position:absolute;inset:0;border-radius:20px;padding:24px 26px;border:1px solid rgba(207,232,214,.34);background:linear-gradient(160deg,#18392f,#0a1d17);box-shadow:0 40px 50px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);transform-origin:10% 96%;transition:transform .8s cubic-bezier(.2,.7,.2,1);color:#fff}
+.fd::before{content:'';position:absolute;top:-23px;left:24px;width:104px;height:24px;border-radius:12px 12px 0 0;background:#18392f;border:1px solid rgba(207,232,214,.34);border-bottom:0}
+.fd i{color:var(--sage);font-size:1rem}
+.fd b{display:block;font:500 3.8rem/1 var(--serif);margin:10px 0 2px}
+.fd span{font-size:.82rem;color:#a6bdb0}
+.fd u{display:block;height:1px;background:rgba(207,232,214,.16);margin-top:16px;width:78%}
+.fd:nth-child(1){transform:translateZ(0) rotate(-24deg)}
+.fd:nth-child(2){transform:translateZ(46px) rotate(-8deg)}
+.fd:nth-child(3){transform:translateZ(92px) rotate(8deg);border-color:var(--mint);background:linear-gradient(160deg,#1f4a3c,#0d261e)}
+.fd:nth-child(3)::before{background:#1f4a3c;border-color:var(--mint)}
+.fan:hover .fd:nth-child(1){transform:translateZ(0) rotate(-34deg)}
+.fan:hover .fd:nth-child(2){transform:translateZ(46px) rotate(-12deg)}
+.fan:hover .fd:nth-child(3){transform:translateZ(92px) rotate(12deg)}
+@media(max-width:900px){.fan-in{width:200px;height:250px}.fd b{font-size:3rem}.fd{padding:18px}}
+
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="brand" href="/expert/dashboard"><i class="fas fa-leaf"></i>Detective for Plants<span class="tag">ЭКСПЕРТ</span></a>
+<button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<ul class="menu" id="menu">
+<li><a class="l" href="/expert/dashboard"><i class="fas fa-tachometer-alt"></i>Дашборд</a></li>
+<li><a class="l act" href="/expert/requests"><i class="fas fa-clipboard-list"></i>Заявки</a></li>
+<li><a class="l" href="/expert/finance"><i class="fas fa-chart-line"></i>Финансы</a></li>
+<li class="dropdown"><a class="l dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"><span class="rt"><i class="fas fa-star"></i><span id="expertRating">0.0</span></span><i class="fas fa-user-md"></i><span id="expertName">Загрузка...</span></a>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Мой профиль</a></li>
+<li><a class="dropdown-item" href="/expert/stats"><i class="fas fa-chart-line me-2"></i>Моя статистика</a></li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>
+</ul></li>
+</ul></div></nav>
+<header class="ph"><div class="wrap pg">
+<div>
+<div class="crumb"><a href="/expert/dashboard">Главная</a><i class="fas fa-chevron-right"></i><b>Заявки</b></div>
+<h1>Управление <em>заявками</em></h1>
+<p class="sub">Просматривайте и отвечайте на заявки от пользователей</p>
+<div class="hbtns"><button class="btn btn-light" onclick="loadCurrentTab()"><i class="fas fa-sync-alt me-2"></i>Обновить</button></div>
+</div>
+<div class="stage" aria-hidden="true"><div class="fan"><div class="fan-in" id="fanIn">
+<div class="fd"><i class="fas fa-user-md"></i><b id="fdMy">0</b><span>Мои отклики</span><u></u><u></u><u></u></div>
+<div class="fd"><i class="fas fa-hourglass-half"></i><b id="fdPend">0</b><span>Ожидают ответа</span><u></u><u></u><u></u></div>
+<div class="fd"><i class="fas fa-globe"></i><b id="fdAvail">0</b><span>Доступно заявок</span><u></u><u></u><u></u></div>
+</div></div></div>
+</div></header>
+<div class="main-content">
+        <div class="container">
+
+            <!-- Hero секция -->
+
+
+            <!-- Статистика -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card-premium">
+                        <div class="stat-icon-premium stat-icon-pending">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-number-premium" id="pendingCount">0</div>
+                        <div class="text-muted mt-2">Отклики ожидающие ответа</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card-premium">
+                        <div class="stat-icon-premium stat-icon-available">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-number-premium" id="availableCount">0</div>
+                        <div class="text-muted mt-2">Доступно заявок</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card-premium">
+                        <div class="stat-icon-premium stat-icon-my">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-number-premium" id="myResponsesCount">0</div>
+                        <div class="text-muted mt-2">Мои отклики</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладки -->
+            <div class="tabs-premium">
+                <div class="tab-premium active" onclick="switchTab('available')">
+                    <i class="fas fa-globe me-1"></i>Доступные заявки
+                    <span class="badge bg-white text-success ms-1 rounded-pill" id="availableTabBadge">0</span>
+                </div>
+                <div class="tab-premium" onclick="switchTab('my')">
+                    <i class="fas fa-user-md me-1"></i>Мои отклики
+                    <span class="badge bg-white text-success ms-1 rounded-pill" id="myTabBadge">0</span>
+                </div>
+            </div>
+
+            <!-- Список заявок -->
+            <div id="requestsList">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-success"></div>
+                    <p class="mt-3 text-muted">Загрузка...</p>
+                </div>
+            </div>
+            <div id="pagination" class="pagination-premium mt-4"></div>
+
+        </div>
+    </div>
+
+    <!-- Модальное окно отклика -->
+    <div class="modal fade modal-premium" id="responseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-paper-plane text-success me-2"></i>Отклик на заявку #<span id="responseRequestId">0</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Сопроводительное письмо <span class="text-danger">*</span></label>
+                        <textarea class="form-control form-control-premium" id="coverLetter" rows="4" placeholder="Опишите, почему вы можете помочь с этой проблемой..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Стоимость диагностики (₽) <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control form-control-premium" id="responsePrice" placeholder="1000">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-premium" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-premium" onclick="submitResponse()">
+                        <i class="fas fa-send me-2"></i>Отправить отклик
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
+</script>
+<script>
+
+
+
+
+
+        const API_BASE = '/api/v1';
+        let refreshTimer = null;
+        let currentTab = 'available';
+        let currentPage = 1;
+        let totalPages = 1;
+        let perPage = 10;
+        let socket = null;
+        let unreadCache = {};
+
+        function getToken() { return localStorage.getItem('access_token'); }
+        function getRefreshToken() { return localStorage.getItem('refresh_token'); }
+
+        function logout() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            if (socket) socket.disconnect();
+            localStorage.clear();
+            window.location.href = '/';
+        }
+
+        async function refreshToken() {
+            const refreshToken = getRefreshToken();
+            if (!refreshToken) return false;
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${refreshToken}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access_token);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    return true;
+                } else { logout(); return false; }
+            } catch (error) { return false; }
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            let token = getToken();
+            let response = await fetch(url, {
+                ...options,
+                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }
+            });
+            if (response.status === 401) {
+                const refreshed = await refreshToken();
+                if (refreshed) {
+                    const newToken = getToken();
+                    response = await fetch(url, {
+                        ...options,
+                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }
+                    });
+                }
+            }
+            return response;
+        }
+
+        function startRefreshTimer() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);
+        }
+
+        function initSocket() {
+            const token = getToken();
+            if (!token) return;
+
+            socket = io({
+                query: { token: token },
+                transports: ['websocket', 'polling'],
+                reconnection: true
+            });
+
+            socket.on('connect', () => {
+                console.log('Socket connected for expert requests');
+            });
+
+            socket.on('new_notification', (data) => {
+                if (data.type === 'chat_message' && data.request_id) {
+                    fetchUnreadCountForRequest(data.request_id);
+                }
+            });
+
+            socket.on('chat:unread_count', (data) => {
+                if (data.request_id) {
+                    unreadCache[data.request_id] = data.unread_count;
+                    updateUnreadBadgeInUI(data.request_id, data.unread_count);
+                }
+            });
+
+            socket.on('connect_error', (error) => {
+                console.error('Socket connection error:', error);
+            });
+        }
+
+        function fetchUnreadCountForRequest(requestId) {
+            if (socket && socket.connected) {
+                socket.emit('chat:get_unread', { request_id: requestId });
+            }
+        }
+
+        function updateUnreadBadgeInUI(requestId, unreadCount) {
+            const chatIcon = document.querySelector(`.chat-icon[data-request-id="${requestId}"]`);
+            if (!chatIcon) return;
+
+            const existingBadge = chatIcon.querySelector('.badge-notification');
+
+            if (unreadCount > 0) {
+                if (existingBadge) {
+                    existingBadge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                    existingBadge.style.display = 'flex';
+                } else {
+                    const badge = document.createElement('span');
+                    badge.className = 'badge-notification';
+                    badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                    chatIcon.appendChild(badge);
+                }
+                const icon = chatIcon.querySelector('i');
+                if (icon) icon.className = 'fas fa-comment-dots';
+            } else {
+                if (existingBadge) existingBadge.style.display = 'none';
+                const icon = chatIcon.querySelector('i');
+                if (icon) icon.className = 'far fa-comment';
+            }
+        }
+
+        function loadAllUnreadCounts(requests) {
+            if (!socket || !socket.connected) return;
+            requests.forEach(req => {
+                socket.emit('chat:get_unread', { request_id: req.id });
+            });
+        }
+
+        function renderAvailableRequestCard(req) {
+            const unreadCount = unreadCache[req.id] || 0;
+            const chatIconClass = unreadCount > 0 ? 'fas fa-comment-dots' : 'far fa-comment';
+            const badgeHtml = unreadCount > 0 ? `<span class="badge-notification">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';
+
+            return `
+                <div class="request-card-premium" data-request-id="${req.id}">
+                    <div class="d-flex gap-3">
+                        <div class="request-image-premium"><i class="fas fa-seedling"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                <div>
+                                    <div class="fw-bold fs-6">${escapeHtml(req.title || 'Заявка на диагностику')}</div>
+                                    <div class="small text-muted mt-1">
+                                        <i class="fas fa-user me-1"></i>${escapeHtml(req.client_name || 'Клиент')} •
+                                        <i class="far fa-calendar-alt me-1"></i>${formatDate(req.created_at)} •
+                                        <span class="plant-badge-premium"><i class="fas fa-seedling me-1"></i>${escapeHtml(req.plant_type || 'Растение')}</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <span class="status-badge-premium status-available-premium"><i class="fas fa-hand-peace me-1"></i>Доступно</span>
+                                    <div class="chat-icon" data-request-id="${req.id}" onclick="event.stopPropagation(); window.location.href='/chat/${req.id}'">
+                                        <i class="${chatIconClass}"></i>
+                                        ${badgeHtml}
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="small text-muted mb-3">${escapeHtml((req.description || 'Описание отсутствует').substring(0, 120))}</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="btn btn-outline-premium btn-sm" onclick="viewRequestDetails(${req.id})">
+                                    <i class="fas fa-eye me-1"></i>Просмотр
+                                </button>
+                                <button class="btn btn-premium btn-sm" onclick="openResponseModalForRequest(${req.id})">
+                                    <i class="fas fa-paper-plane me-1"></i>Откликнуться
+                                </button>
+                                <span class="small text-muted align-self-center">
+                                    <i class="fas fa-paperclip me-1"></i>${req.photos_count || 0} фото
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+<!--        function renderMyResponseCard(req) {-->
+<!--            const statusText = req.has_diagnosis ? 'Диагноз поставлен' : (req.response_status === 'pending' ? 'Ожидает выбора' : 'Отклонён');-->
+<!--            const statusClass = req.has_diagnosis ? 'status-completed-premium' : (req.response_status === 'pending' ? 'status-pending-premium' : 'status-pending-premium');-->
+<!--            const unreadCount = unreadCache[req.id] || 0;-->
+<!--            const chatIconClass = unreadCount > 0 ? 'fas fa-comment-dots' : 'far fa-comment';-->
+<!--            const badgeHtml = unreadCount > 0 ? `<span class="badge-notification">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';-->
+
+<!--            return `-->
+<!--                <div class="request-card-premium" data-request-id="${req.id}">-->
+<!--                    <div class="d-flex gap-3">-->
+<!--                        <div class="request-image-premium"><i class="fas fa-user-md"></i></div>-->
+<!--                        <div class="flex-grow-1">-->
+<!--                            <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">-->
+<!--                                <div>-->
+<!--                                    <div class="fw-bold fs-6">${escapeHtml(req.title || 'Заявка на диагностику')}</div>-->
+<!--                                    <div class="small text-muted mt-1">-->
+<!--                                        <i class="fas fa-user me-1"></i>${escapeHtml(req.client_name || 'Клиент')} •-->
+<!--                                        <i class="far fa-calendar-alt me-1"></i>${formatDate(req.created_at)} •-->
+<!--                                        <span class="plant-badge-premium"><i class="fas fa-tag me-1"></i>${req.price || 0} ₽</span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="d-flex gap-2 align-items-center">-->
+<!--                                    <span class="status-badge-premium ${statusClass}">${statusText}</span>-->
+<!--                                    <div class="chat-icon" data-request-id="${req.id}" onclick="event.stopPropagation(); window.location.href='/chat/${req.id}'">-->
+<!--                                        <i class="${chatIconClass}"></i>-->
+<!--                                        ${badgeHtml}-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <p class="small text-muted mb-3">${escapeHtml((req.description || 'Описание отсутствует').substring(0, 120))}</p>-->
+<!--                            <div class="d-flex gap-2 flex-wrap">-->
+<!--                                <button class="btn btn-outline-premium btn-sm" onclick="viewRequestDetails(${req.id})">-->
+<!--                                    <i class="fas fa-eye me-1"></i>Просмотр-->
+<!--                                </button>-->
+<!--                                ${!req.has_diagnosis && req.response_status === 'pending' ? `-->
+<!--                                <button class="btn btn-premium btn-sm" onclick="openDiagnosisModal(${req.id})">-->
+<!--                                    <i class="fas fa-stethoscope me-1"></i>Поставить диагноз-->
+<!--                                </button>-->
+<!--                                ` : ''}-->
+<!--                                ${req.has_diagnosis ? `-->
+<!--                                <button class="btn btn-outline-premium btn-sm" onclick="viewDiagnosis(${req.id})">-->
+<!--                                    <i class="fas fa-file-medical me-1"></i>Посмотреть диагноз-->
+<!--                                </button>-->
+<!--                                ` : ''}-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            `;-->
+<!--        }ТУТТТТТ-->
+
+        function renderMyResponseCard(req) {
+            // Определяем статус и класс на основе статуса заявки и отклика
+            let statusText = '';
+            let statusClass = '';
+
+            // Приоритет: статус заявки важнее всего
+            if (req.status === 'in_progress') {
+                statusText = 'В работе';
+                statusClass = 'status-in-progress-premium';
+            } else if (req.status === 'waiting_payment') {
+                statusText = 'Ожидает оплаты';
+                statusClass = 'status-waiting-premium';
+            } else if (req.status === 'expert_selected') {
+                statusText = 'Эксперт выбран';
+                statusClass = 'status-expert-premium';
+            } else if (req.status === 'diagnosed') {
+                statusText = 'Диагноз поставлен';
+                statusClass = 'status-diagnosed-premium';
+            } else if (req.status === 'completed') {
+                statusText = 'Завершена';
+                statusClass = 'status-completed-premium';
+            } else if (req.status === 'paid') {
+                statusText = 'Оплачено';
+                statusClass = 'status-paid-premium';
+            }
+            // Затем проверяем наличие диагноза
+            else if (req.has_diagnosis) {
+                statusText = 'Диагноз поставлен';
+                statusClass = 'status-diagnosed-premium';
+            }
+            // Затем статус отклика
+            else if (req.response_status === 'accepted') {
+                statusText = 'Принят';
+                statusClass = 'status-success-premium';
+            } else if (req.response_status === 'declined') {
+                statusText = 'Отклонён';
+                statusClass = 'status-declined-premium';
+            } else if (req.response_status === 'pending') {
+                statusText = 'Ожидает выбора';
+                statusClass = 'status-pending-premium';
+            } else {
+                statusText = 'Новая';
+                statusClass = 'status-new-premium';
+            }
+
+            const unreadCount = unreadCache[req.id] || 0;
+            const chatIconClass = unreadCount > 0 ? 'fas fa-comment-dots' : 'far fa-comment';
+            const badgeHtml = unreadCount > 0 ? `<span class="badge-notification">${unreadCount > 99 ? '99+' : unreadCount}</span>` : '';
+
+            return `
+                <div class="request-card-premium" data-request-id="${req.id}">
+                    <div class="d-flex gap-3">
+                        <div class="request-image-premium"><i class="fas fa-user-md"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                <div>
+                                    <div class="fw-bold fs-6">${escapeHtml(req.title || 'Заявка на диагностику')}</div>
+                                    <div class="small text-muted mt-1">
+                                        <i class="fas fa-user me-1"></i>${escapeHtml(req.client_name || 'Клиент')} •
+                                        <i class="far fa-calendar-alt me-1"></i>${formatDate(req.created_at)} •
+                                        <span class="plant-badge-premium"><i class="fas fa-tag me-1"></i>${req.price || 0} ₽</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <span class="status-badge-premium ${statusClass}">${statusText}</span>
+                                    <div class="chat-icon" data-request-id="${req.id}" onclick="event.stopPropagation(); window.location.href='/chat/${req.id}'">
+                                        <i class="${chatIconClass}"></i>
+                                        ${badgeHtml}
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="small text-muted mb-3">${escapeHtml((req.description || 'Описание отсутствует').substring(0, 120))}</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="btn btn-outline-premium btn-sm" onclick="viewRequestDetails(${req.id})">
+                                    <i class="fas fa-eye me-1"></i>Просмотр
+                                </button>
+                                ${(!req.has_diagnosis && req.response_status === 'accepted' && req.status !== 'waiting_payment' && req.status !== 'in_progress') ? `
+                                <button class="btn btn-premium btn-sm" onclick="openDiagnosisModal(${req.id})">
+                                    <i class="fas fa-stethoscope me-1"></i>Поставить диагноз
+                                </button>
+                                ` : ''}
+                                ${req.has_diagnosis ? `
+                                <button class="btn btn-outline-premium btn-sm" onclick="viewDiagnosis(${req.id})">
+                                    <i class="fas fa-file-medical me-1"></i>Посмотреть диагноз
+                                </button>
+                                ` : ''}
+                                ${req.status === 'in_progress' && !req.has_diagnosis ? `
+                                <button class="btn btn-premium btn-sm" onclick="openDiagnosisModal(${req.id})">
+                                    <i class="fas fa-stethoscope me-1"></i>Поставить диагноз
+                                </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadAvailableRequests(page = 1) {
+            const container = document.getElementById('requestsList');
+            container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-3 text-muted">Загрузка заявок...</p></div>';
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/experts/requests/available?per_page=${perPage}&page=${page}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const requests = data.items || [];
+                    currentPage = data.page || page;
+                    totalPages = data.total_pages || 1;
+                    const total = data.total || requests.length;
+                    document.getElementById('availableCount').textContent = total;
+                    document.getElementById('availableTabBadge').textContent = total;
+                    if (requests.length === 0) {
+                        container.innerHTML = '<div class="empty-state-premium text-center py-5"><i class="fas fa-inbox fa-3x text-muted mb-3"></i><h4 class="text-muted">Нет доступных заявок</h4><p class="text-muted">На данный момент нет заявок, требующих внимания экспертов</p></div>';
+                        document.getElementById('pagination').innerHTML = '';
+                        return;
+                    }
+                    container.innerHTML = requests.map(req => renderAvailableRequestCard(req)).join('');
+                    renderPagination();
+                    loadAllUnreadCounts(requests);
+                } else {
+                    container.innerHTML = '<div class="alert alert-danger">Ошибка загрузки заявок</div>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<div class="alert alert-danger">Ошибка подключения к серверу</div>';
+            }
+        }
+
+        async function loadMyResponses(page = 1) {
+            const container = document.getElementById('requestsList');
+            container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-3 text-muted">Загрузка откликов...</p></div>';
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/experts/requests/my/orders?per_page=${perPage}&page=${page}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const requests = data.items || [];
+                    currentPage = data.page || page;
+                    totalPages = data.total_pages || 1;
+                    const total = data.total || requests.length;
+                    document.getElementById('myResponsesCount').textContent = total;
+                    document.getElementById('myTabBadge').textContent = total;
+                    if (requests.length === 0) {
+                        container.innerHTML = '<div class="empty-state-premium text-center py-5"><i class="fas fa-inbox fa-3x text-muted mb-3"></i><h4 class="text-muted">Нет откликов</h4><p class="text-muted">Вы ещё не откликались на заявки</p></div>';
+                        document.getElementById('pagination').innerHTML = '';
+                        return;
+                    }
+                    container.innerHTML = requests.map(req => renderMyResponseCard(req)).join('');
+                    renderPagination();
+                    loadAllUnreadCounts(requests);
+                } else {
+                    container.innerHTML = '<div class="alert alert-danger">Ошибка загрузки откликов</div>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<div class="alert alert-danger">Ошибка подключения к серверу</div>';
+            }
+        }
+
+        async function viewRequestDetails(requestId) {
+            window.location.href = `/expert/requests/${requestId}`;
+        }
+
+        function viewDiagnosis(requestId) {
+            window.location.href = `/expert/requests/${requestId}`;
+        }
+
+        function openDiagnosisModal(requestId) {
+            window.location.href = `/expert/requests/${requestId}/diagnosis`;
+        }
+
+        let currentResponseRequestId = null;
+
+        function openResponseModalForRequest(requestId) {
+            currentResponseRequestId = requestId;
+            document.getElementById('responseRequestId').textContent = requestId;
+            document.getElementById('coverLetter').value = '';
+            document.getElementById('responsePrice').value = '';
+            new bootstrap.Modal(document.getElementById('responseModal')).show();
+        }
+
+        async function submitResponse() {
+            const coverLetter = document.getElementById('coverLetter').value;
+            const price = document.getElementById('responsePrice').value;
+            if (!coverLetter.trim()) { alert('Пожалуйста, заполните сопроводительное письмо'); return; }
+            if (!price || parseFloat(price) <= 0) { alert('Пожалуйста, укажите корректную цену'); return; }
+            const submitBtn = document.querySelector('#responseModal .btn-premium');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Отправка...';
+            submitBtn.disabled = true;
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/experts/requests/${currentResponseRequestId}/accept`, {
+                    method: 'POST',
+                    body: JSON.stringify({ cover_letter: coverLetter, price: parseFloat(price) })
+                });
+                if (response.ok) {
+                    alert('Отклик успешно отправлен!');
+                    bootstrap.Modal.getInstance(document.getElementById('responseModal')).hide();
+                    loadCurrentTab();
+                } else {
+                    const error = await response.json();
+                    alert('Ошибка: ' + (error.message || 'Не удалось отправить отклик'));
+                }
+            } catch (error) { alert('Ошибка подключения к серверу'); }
+            finally { submitBtn.innerHTML = originalText; submitBtn.disabled = false; }
+        }
+
+        function renderPagination() {
+            if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+            let html = '<div class="pagination-premium">';
+            html += `<div class="page-item-premium ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changePage(${currentPage - 1}); return false;"><i class="fas fa-chevron-left"></i></a></div>`;
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            if (startPage > 1) {
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(1); return false;">1</a></div>`;
+                if (startPage > 2) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+            }
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<div class="page-item-premium ${i === currentPage ? 'active' : ''}"><a class="page-link-premium" href="#" onclick="changePage(${i}); return false;">${i}</a></div>`;
+            }
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(${totalPages}); return false;">${totalPages}</a></div>`;
+            }
+            html += `<div class="page-item-premium ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changePage(${currentPage + 1}); return false;"><i class="fas fa-chevron-right"></i></a></div>`;
+            html += '</div>';
+            document.getElementById('pagination').innerHTML = html;
+        }
+
+        function loadCurrentTab() {
+            if (currentTab === 'available') loadAvailableRequests(currentPage);
+            else loadMyResponses(currentPage);
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            currentPage = 1;
+            document.querySelectorAll('.tab-premium').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            loadCurrentTab();
+        }
+
+        function changePage(page) {
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            loadCurrentTab();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadExpertData() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);
+                if (response.ok) {
+                    const expert = await response.json();
+                    document.getElementById('expertName').textContent = expert.username || 'Эксперт';
+                    return expert;
+                }
+            } catch (error) {}
+            return null;
+        }
+
+        async function loadExpertRating() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/experts/requests/stats`);
+                if (response.ok) {
+                    const stats = await response.json();
+                    const rating = stats.avg_rating || 0;
+                    document.getElementById('expertRating').textContent = rating.toFixed(1);
+                    return stats;
+                }
+            } catch (error) {}
+            return null;
+        }
+
+<!--        async function loadMyResponsesCount() {-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/my/orders?per_page=1&page=1`);-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    const total = data.total || 0;-->
+<!--                    document.getElementById('myResponsesCount').textContent = total;-->
+<!--                    document.getElementById('myTabBadge').textContent = total;-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                console.error('Error loading responses count:', error);-->
+<!--            }-->
+<!--        }-->
+        async function loadMyResponsesCount() {
+            try {
+                // Загружаем все отклики эксперта, чтобы посчитать pending
+                const response = await fetchWithAuth(`${API_BASE}/experts/requests/my/orders?per_page=100&page=1`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const allResponses = data.items || [];
+
+                    // Считаем количество откликов со статусом 'pending'
+                    const pendingCount = allResponses.filter(r => r.response_status === 'pending').length;
+                    const totalCount = allResponses.length;
+
+                    document.getElementById('pendingCount').textContent = pendingCount;  // 👈 Левый счётчик (отклики ожидающие ответа)
+                    document.getElementById('myResponsesCount').textContent = totalCount;  // 👈 Правый счётчик (мои отклики)
+                    document.getElementById('myTabBadge').textContent = totalCount;
+                }
+            } catch (error) {
+                console.error('Error loading responses count:', error);
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'неизвестно';
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.floor((now - date) / 86400000);
+            if (diffDays === 0) return 'сегодня';
+            if (diffDays === 1) return 'вчера';
+            if (diffDays < 7) return `${diffDays} дн назад`;
+            return date.toLocaleDateString('ru-RU');
+        }
+
+        if (!getToken()) { window.location.href = '/'; }
+        else {
+            startRefreshTimer();
+            loadExpertData().then(() => {
+                loadExpertRating();
+                loadAvailableRequests();
+                loadMyResponsesCount();
+                initSocket();
+
+            });
+        }
+
+</script>
+<script>
+
+(function () {
+  const map = [['availableCount', 'fdAvail'], ['pendingCount', 'fdPend'], ['myResponsesCount', 'fdMy']];
+  const sync = () => map.forEach(([s, d]) => { const a = document.getElementById(s), b = document.getElementById(d); if (a && b && b.textContent !== a.textContent) b.textContent = a.textContent; });
+  setInterval(sync, 500); sync();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ph = document.querySelector('.ph'), r = document.getElementById('fanIn');
+    ph.addEventListener('pointermove', e => { const b = ph.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; r.style.transform = 'rotateX(' + (12 - y * 14) + 'deg) rotateY(' + (-20 + x * 22) + 'deg)'; });
+  }
+})();
+
+</script>
+<script src="/templates/common.js"></script>
+</body>
+</html>

@@ -1,10 +1,10 @@
+from datetime import datetime
 from typing import Any, Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, field_validator, model_validator, field_serializer
 
 from app.auth.enums.user_role_enum import UserRole
 from app.models.user import User
-
 
 
 class ProfileUpdateBody(BaseModel):
@@ -31,6 +31,10 @@ class UserFullResponse(BaseModel):
     username: str
     role: UserRole
     is_verified: bool
+    created_at: Optional[datetime] = None
+    @field_serializer("created_at")
+    def serialize_created_at(self, v: Optional[datetime]) -> Optional[str]:
+        return v.isoformat() if v else None
     profile: Optional[ProfileUpdateBody] = None
 
     model_config = ConfigDict(from_attributes=True)
@@ -45,6 +49,7 @@ class UserFullResponse(BaseModel):
                 "username": data.username,
                 "role": data.role,
                 "is_verified": data.is_verified,
+                "created_at": data.created_at,
                 "profile": {
                     "full_name": data.full_name,
                     "phone": data.phone,
@@ -53,4 +58,3 @@ class UserFullResponse(BaseModel):
                 },
             }
         return data
-

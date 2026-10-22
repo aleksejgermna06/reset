@@ -1,5 +1,6 @@
 from app import db
 
+
 class DirectoryDisease(db.Model):
     __tablename__ = "directory_diseases"
 

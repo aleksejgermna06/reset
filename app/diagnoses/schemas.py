@@ -16,7 +16,7 @@ diagnosis_response_model = diagnoses_ns.model(
         "created_at": fields.DateTime,
         "expert_name": fields.String,
         "expert_avatar": fields.String,
-    }
+    },
 )
 
 tracker_stage_model = diagnoses_ns.model(
@@ -30,7 +30,7 @@ tracker_stage_model = diagnoses_ns.model(
         "created_at": fields.DateTime,
         "analyzed_at": fields.DateTime,
         "analysis_result": fields.String,
-    }
+    },
 )
 
 request_with_diagnosis_model = diagnoses_ns.model(
@@ -43,7 +43,7 @@ request_with_diagnosis_model = diagnoses_ns.model(
         "created_at": fields.DateTime,
         "diagnosis": fields.Nested(diagnosis_response_model),
         "tracker_stages": fields.List(fields.Nested(tracker_stage_model)),
-    }
+    },
 )
 
 follow_up_input_model = diagnoses_ns.model(
@@ -51,7 +51,7 @@ follow_up_input_model = diagnoses_ns.model(
     {
         "photo_url": fields.String(required=True),
         "comment": fields.String,
-    }
+    },
 )
 
 recovery_tracker_model = diagnoses_ns.model(
@@ -65,7 +65,7 @@ recovery_tracker_model = diagnoses_ns.model(
         "follow_up_photos": fields.List(fields.String),
         "created_at": fields.DateTime,
         "updated_at": fields.DateTime,
-    }
+    },
 )
 
 diagnoses_list_model = diagnoses_ns.model(
@@ -76,13 +76,13 @@ diagnoses_list_model = diagnoses_ns.model(
         "page": fields.Integer,
         "per_page": fields.Integer,
         "total_pages": fields.Integer,
-    }
+    },
 )
 
 complete_tracker_model = diagnoses_ns.model(
     "CompleteTracker",
     {
-        'rating': fields.Integer(required=False,min=1,max=5),
-        'comment': fields.String(required=False),
-    }
+        "rating": fields.Integer(required=False, min=1, max=5),
+        "comment": fields.String(required=False),
+    },
 )

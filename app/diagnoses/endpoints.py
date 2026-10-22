@@ -3,16 +3,17 @@ from flask_jwt_extended import jwt_required
 from flask_restx import Resource
 from injector import inject
 
-from app.diagnoses.service import DiagnosisService
+from app.diagnoses.repository import get_current_user_id
 from app.diagnoses.schemas import (
+    complete_tracker_model,
+    diagnoses_list_model,
     diagnoses_ns,
     diagnosis_response_model,
-    request_with_diagnosis_model,
     follow_up_input_model,
     recovery_tracker_model,
-    diagnoses_list_model, complete_tracker_model
+    request_with_diagnosis_model,
 )
-from app.diagnoses.repository import get_current_user_id
+from app.diagnoses.service import DiagnosisService
 from app.expert.dto import DiagnosisInput
 from app.expert.schemas import diagnosis_input_model
 
@@ -40,14 +41,12 @@ class GetDiagnosis(Resource):
         """Отправка диагноза"""
         body = DiagnosisInput.from_request(request)
         diagnosis = self._service.send_diagnosis(
-            expert_id=get_current_user_id(),
-            request_id=request_id,
-            data=body
+            expert_id=get_current_user_id(), request_id=request_id, data=body
         )
 
         return {
             "message": "Diagnosis sent successfully",
-            "diagnosis_id": diagnosis.id
+            "diagnosis_id": diagnosis.id,
         }, 201
 
 
@@ -63,11 +62,11 @@ class RequestDetails(Resource):
     def get(self, request_id):
         """Полная информация о конкретной заявке (полная история)"""
         result = self._service.get_request_with_details(
-            request_id=request_id,
-            user_id=get_current_user_id()
+            request_id=request_id, user_id=get_current_user_id()
         )
 
         return result, 200
+
 
 @diagnoses_ns.route("/requests/<int:request_id>/follow-up")
 class CreateFollowUp(Resource):
@@ -86,7 +85,7 @@ class CreateFollowUp(Resource):
             request_id=request_id,
             user_id=get_current_user_id(),
             photos=data.get("photos", []),
-            comment=data.get("comment")
+            comment=data.get("comment"),
         )
 
         return result, 200
@@ -100,18 +99,16 @@ class MyDiagnoses(Resource):
         self._service = diagnosis_service
 
     @jwt_required()
-    @diagnoses_ns.param('page', 'Номер страницы', type=int, default=1)
-    @diagnoses_ns.param('per_page', 'Элементов на странице', type=int, default=20)
+    @diagnoses_ns.param("page", "Номер страницы", type=int, default=1)
+    @diagnoses_ns.param("per_page", "Элементов на странице", type=int, default=20)
     @diagnoses_ns.response(200, "Список диагнозов", diagnoses_list_model)
     def get(self):
         """Мои диагнозы (коротко и с пагинацией)"""
-        page = request.args.get('page', 1, type=int)
-        per_page = min(request.args.get('per_page', 20, type=int), 100)
+        page = request.args.get("page", 1, type=int)
+        per_page = min(request.args.get("per_page", 20, type=int), 100)
 
         result = self._service.get_user_diagnoses(
-            user_id=get_current_user_id(),
-            page=page,
-            per_page=per_page
+            user_id=get_current_user_id(), page=page, per_page=per_page
         )
 
         return result, 200
@@ -135,13 +132,10 @@ class CompleteTracker(Resource):
             tracker_id=tracker_id,
             user_id=get_current_user_id(),
             rating=data.get("rating"),
-            comment=data.get("comment")
+            comment=data.get("comment"),
         )
 
-        return {
-            "message": "Tracker completed successfully",
-            "tracker": result
-        }, 200
+        return {"message": "Tracker completed successfully", "tracker": result}, 200
 
 
 @diagnoses_ns.route("/trackers/<int:tracker_id>/comments")
@@ -161,9 +155,10 @@ class CommentTracker(Resource):
             tracker_id=tracker_id,
             user_id=get_current_user_id(),
             rating=data.get("rating"),
-            comment=data.get("comment")
+            comment=data.get("comment"),
         )
         return result, 200
+
 
 @diagnoses_ns.route("/requests/<int:request_id>/download-pdf")
 class DownloadDiagnosisPDF(Resource):

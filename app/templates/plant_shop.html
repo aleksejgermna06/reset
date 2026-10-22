@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0, viewport-fit=cover">
+    <title>PlantShop — магазин здоровых растений</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f7f0;
+            color: #1a3a2a;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0f2e1f 0%, #1b4d2e 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #9bdeac;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 350px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 40px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            box-shadow: 0 0 0 3px #9bdeac;
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 26px;
+            transition: transform 0.2s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #ff8c42;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Categories */
+        .categories {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+        }
+
+        .category-list {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: none;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 20px;
+            border-radius: 40px;
+            transition: all 0.3s;
+            color: #2d5a3b;
+            font-family: inherit;
+        }
+
+        .category-btn:hover {
+            border-color: #2d6a4f;
+            background: #f0f7f0;
+        }
+
+        .category-btn.active {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+
+        /* Products */
+        .products-section {
+            padding: 48px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 32px;
+            color: #2d6a4f;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            background-color: #e8f0e8;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ff8c42;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-badge.healthy {
+            background: #2d6a4f;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a3a2a;
+        }
+
+        .product-disease {
+            font-size: 13px;
+            color: #ff8c42;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .product-disease.healthy {
+            color: #2d6a4f;
+        }
+
+        .product-desc {
+            color: #6b7c6f;
+            font-size: 13px;
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d6a4f;
+            margin-bottom: 16px;
+        }
+
+        .product-price small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #8ba58f;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #2d6a4f, #1f543d);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #1f543d, #16452f);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 420px;
+            height: 100%;
+            background: white;
+            box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+            z-index: 1001;
+            overflow-y: auto;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cart-modal.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .cart-header {
+            padding: 20px 24px;
+            background: #1a3a2a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .cart-header h3 {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eef2ee;
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background-size: cover;
+            background-position: center;
+            background-color: #e8f0e8;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .cart-item-price {
+            color: #2d6a4f;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 2px solid #eef2ee;
+            text-align: center;
+            background: #fafdfa;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: #ff8c42;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: #e07a30;
+            transform: scale(1.01);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            color: #8ba58f;
+        }
+
+        .footer {
+            background: #0f2e1f;
+            color: #bdd4bf;
+            text-align: center;
+            padding: 32px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 640px) {
+            .cart-modal {
+                width: 100%;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 20px;
+            }
+            .category-btn {
+                padding: 6px 16px;
+                font-size: 13px;
+            }
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>PlantShop</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Поиск растений...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="categories">
+    <div class="container">
+        <div class="category-list" id="categoryList"></div>
+    </div>
+</div>
+
+<div class="products-section">
+    <div class="container">
+        <h2 class="section-title">
+            <i class="fas fa-leaf"></i>
+            <span>Здоровые растения для вашего дома</span>
+        </h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</div>
+
+<div class="footer">
+    <p><i class="fas fa-truck"></i> Бесплатная доставка от 3000₽ &nbsp;|&nbsp; <i class="fas fa-shield-alt"></i> Гарантия здоровья &nbsp;|&nbsp; <i class="fas fa-leaf"></i> Выращено с заботой</p>
+    <p style="margin-top: 12px; font-size: 13px;">© 2024 PlantShop — выбирайте только здоровые растения</p>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag"></i> Корзина</h3>
+        <i class="fas fa-times" style="cursor: pointer; font-size: 22px;" onclick="toggleCart()"></i>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+</div>
+
+<script>
+    // === ДАННЫЕ РАСТЕНИЙ из вашего списка ===
+    const allPlants = [
+        { id: 1, name: "Яблоня", disease: "Apple Scab", price: 1890, category: "плодовые", image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400", desc: "Сорт устойчивый к парше, сладкие плоды", partnerUrl: "https://greensad.ru/catalog/apple_scab", isHealthy: false },
+        { id: 2, name: "Яблоня", disease: "Apple Black Rot", price: 1690, category: "плодовые", image: "https://images.unsplash.com/photo-1598703390245-7c6e6c9fb918?w=400", desc: "Высокоурожайный сорт", partnerUrl: "https://greensad.ru/catalog/apple_black_rot", isHealthy: false },
+        { id: 3, name: "Яблоня кедровая", disease: "Apple Cedar Rust", price: 1990, category: "плодовые", image: "https://images.unsplash.com/photo-1598703390245-7c6e6c9fb918?w=400", desc: "Ароматные плоды", partnerUrl: "https://greensad.ru/catalog/apple_cedar_rust", isHealthy: false },
+        { id: 4, name: "Яблоня", disease: "Healthy", price: 2290, category: "плодовые", image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400", desc: "Полностью здоровое дерево", partnerUrl: "https://greensad.ru/catalog/apple_healthy", isHealthy: true },
+        { id: 5, name: "Голубика", disease: "Healthy", price: 890, category: "ягодные", image: "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=400", desc: "Крупная сладкая ягода", partnerUrl: "https://greensad.ru/catalog/blueberry_healthy", isHealthy: true },
+        { id: 6, name: "Вишня", disease: "Healthy", price: 1590, category: "плодовые", image: "https://images.unsplash.com/photo-1528820453694-74b1c6fcea2b?w=400", desc: "Сочная вишня для варенья", partnerUrl: "https://greensad.ru/catalog/cherry_healthy", isHealthy: true },
+        { id: 7, name: "Вишня", disease: "Powdery Mildew", price: 1390, category: "плодовые", image: "https://images.unsplash.com/photo-1528820453694-74b1c6fcea2b?w=400", desc: "Устойчивый сорт", partnerUrl: "https://greensad.ru/catalog/cherry_powdery_mildew", isHealthy: false },
+        { id: 8, name: "Кукуруза", disease: "Gray Leaf Spot", price: 390, category: "овощи", image: "https://images.unsplash.com/photo-1551754655-cd27e38d2072?w=400", desc: "Сладкая кукуруза", partnerUrl: "https://greensad.ru/catalog/corn_gray_leaf_spot", isHealthy: false },
+        { id: 9, name: "Кукуруза", disease: "Common Rust", price: 390, category: "овощи", image: "https://images.unsplash.com/photo-1551754655-cd27e38d2072?w=400", desc: "Высокоурожайная", partnerUrl: "https://greensad.ru/catalog/corn_common_rust", isHealthy: false },
+        { id: 10, name: "Кукуруза", disease: "Healthy", price: 450, category: "овощи", image: "https://images.unsplash.com/photo-1551754655-cd27e38d2072?w=400", desc: "Здоровая кукуруза", partnerUrl: "https://greensad.ru/catalog/corn_healthy", isHealthy: true },
+        { id: 11, name: "Виноград", disease: "Black Rot", price: 1290, category: "ягодные", image: "https://images.unsplash.com/photo-1596363505729-4190a9506136?w=400", desc: "Столовый сорт", partnerUrl: "https://greensad.ru/catalog/grape_black_rot", isHealthy: false },
+        { id: 12, name: "Виноград", disease: "Healthy", price: 1490, category: "ягодные", image: "https://images.unsplash.com/photo-1596363505729-4190a9506136?w=400", desc: "Здоровый виноград", partnerUrl: "https://greensad.ru/catalog/grape_healthy", isHealthy: true },
+        { id: 13, name: "Апельсин", disease: "Huanglongbing", price: 2490, category: "цитрусовые", image: "https://images.unsplash.com/photo-1581101760851-9b92b7b2b1e4?w=400", desc: "Солнечный апельсин", partnerUrl: "https://greensad.ru/catalog/orange_huanglongbing", isHealthy: false },
+        { id: 14, name: "Персик", disease: "Bacterial Spot", price: 1790, category: "плодовые", image: "https://images.unsplash.com/photo-1591016154256-8e1adf92c73c?w=400", desc: "Сочный персик", partnerUrl: "https://greensad.ru/catalog/peach_bacterial_spot", isHealthy: false },
+        { id: 15, name: "Персик", disease: "Healthy", price: 1990, category: "плодовые", image: "https://images.unsplash.com/photo-1591016154256-8e1adf92c73c?w=400", desc: "Здоровый персик", partnerUrl: "https://greensad.ru/catalog/peach_healthy", isHealthy: true },
+        { id: 16, name: "Перец", disease: "Bacterial Spot", price: 490, category: "овощи", image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400", desc: "Сладкий перец", partnerUrl: "https://greensad.ru/catalog/pepper_bacterial_spot", isHealthy: false },
+        { id: 17, name: "Перец", disease: "Healthy", price: 550, category: "овощи", image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400", desc: "Здоровый перец", partnerUrl: "https://greensad.ru/catalog/pepper_healthy", isHealthy: true },
+        { id: 18, name: "Картофель", disease: "Early Blight", price: 390, category: "овощи", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400", desc: "Урожайный сорт", partnerUrl: "https://greensad.ru/catalog/potato_early_blight", isHealthy: false },
+        { id: 19, name: "Картофель", disease: "Late Blight", price: 390, category: "овощи", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400", desc: "Устойчивый к фитофторе", partnerUrl: "https://greensad.ru/catalog/potato_late_blight", isHealthy: false },
+        { id: 20, name: "Картофель", disease: "Healthy", price: 450, category: "овощи", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400", desc: "Здоровый картофель", partnerUrl: "https://greensad.ru/catalog/potato_healthy", isHealthy: true },
+        { id: 21, name: "Малина", disease: "Healthy", price: 890, category: "ягодные", image: "https://images.unsplash.com/photo-1523307901665-709feb3aa170?w=400", desc: "Крупная малина", partnerUrl: "https://greensad.ru/catalog/raspberry_healthy", isHealthy: true },
+        { id: 22, name: "Тыква", disease: "Powdery Mildew", price: 590, category: "овощи", image: "https://images.unsplash.com/photo-1570586447763-456f4a4b3b1c?w=400", desc: "Сладкая тыква", partnerUrl: "https://greensad.ru/catalog/squash_powdery_mildew", isHealthy: false },
+        { id: 23, name: "Клубника", disease: "Healthy", price: 690, category: "ягодные", image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca3?w=400", desc: "Сладкая клубника", partnerUrl: "https://greensad.ru/catalog/strawberry_healthy", isHealthy: true },
+        { id: 24, name: "Клубника", disease: "Leaf Scorch", price: 590, category: "ягодные", image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca3?w=400", desc: "Урожайная", partnerUrl: "https://greensad.ru/catalog/strawberry_leaf_scorch", isHealthy: false },
+        { id: 25, name: "Томат", disease: "Bacterial Spot", price: 490, category: "овощи", image: "https://images.unsplash.com/photo-1595004056909-c158e6a33bf2?w=400", desc: "Черри томат", partnerUrl: "https://greensad.ru/catalog/tomato_bacterial_spot", isHealthy: false },
+        { id: 26, name: "Томат", disease: "Early Blight", price: 490, category: "овощи", image: "https://images.unsplash.com/photo-1595004056909-c158e6a33bf2?w=400", desc: "Ранний сорт", partnerUrl: "https://greensad.ru/catalog/tomato_early_blight", isHealthy: false },
+        { id: 27, name: "Томат", disease: "Late Blight", price: 490, category: "овощи", image: "https://images.unsplash.com/photo-1595004056909-c158e6a33bf2?w=400", desc: "Устойчивый", partnerUrl: "https://greensad.ru/catalog/tomato_late_blight", isHealthy: false },
+        { id: 28, name: "Томат", disease: "Healthy", price: 590, category: "овощи", image: "https://images.unsplash.com/photo-1595004056909-c158e6a33bf2?w=400", desc: "Здоровые томаты", partnerUrl: "https://greensad.ru/catalog/tomato_healthy", isHealthy: true },
+        { id: 29, name: "Томат", disease: "Mosaic Virus", price: 490, category: "овощи", image: "https://images.unsplash.com/photo-1595004056909-c158e6a33bf2?w=400", desc: "Среднеспелый", partnerUrl: "https://greensad.ru/catalog/tomato_mosaic_virus", isHealthy: false }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('plant_cart') || '[]');
+    let currentCategory = 'all';
+    let currentSearch = '';
+
+    // Уникальные категории
+    const categories = ['all', ...new Set(allPlants.map(p => p.category))];
+
+    function saveCart() {
+        localStorage.setItem('plant_cart', JSON.stringify(cart));
+        updateCartCount();
+    }
+
+    function updateCartCount() {
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartCount').innerText = count;
+    }
+
+    function addToCart(productId) {
+        const product = allPlants.find(p => p.id === productId);
+        const existing = cart.find(item => item.id === productId);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({ ...product, quantity: 1 });
+        }
+
+        saveCart();
+        showNotification(`✓ ${product.name} добавлен в корзину`);
+        renderCart();
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        saveCart();
+        renderCart();
+    }
+
+    function updateQuantity(productId, delta) {
+        const item = cart.find(item => item.id === productId);
+        if (item) {
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                saveCart();
+            }
+        }
+        renderCart();
+    }
+
+    function goToPartner(product) {
+        // Перенаправление на реальный сайт партнёра
+        window.open(product.partnerUrl, '_blank');
+    }
+
+    function renderCart() {
+        const cartContainer = document.getElementById('cartItems');
+        if (!cartContainer) return;
+
+        if (cart.length === 0) {
+            cartContainer.innerHTML = '<div class="empty-cart"><i class="fas fa-seedling" style="font-size: 48px; opacity: 0.4; margin-bottom: 16px; display: block;"></i>Ваша корзина пуста<br><small style="color: #aaa;">Добавьте растения для заказа</small></div>';
+            return;
+        }
+
+        let total = 0;
+        cartContainer.innerHTML = cart.map(item => {
+            total += item.price * item.quantity;
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-image" style="background-image: url(${item.image})"></div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name} ${item.disease !== 'Healthy' ? '(' + item.disease + ')' : ''}</div>
+                        <div class="cart-item-price">${item.price.toLocaleString()} ₽</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                            <span style="min-width: 28px; text-align: center;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button onclick="removeFromCart(${item.id})" style="margin-left: auto; background: none; border: none; color: #ff8c42; cursor: pointer; font-size: 13px;">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        cartContainer.innerHTML += `
+            <div class="cart-total">
+                <h3 style="margin-bottom: 8px;">Итого: ${total.toLocaleString()} ₽</h3>
+                <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+                <p style="font-size: 12px; margin-top: 12px; color: #8ba58f;"><i class="fas fa-truck"></i> Доставка по РФ от 3 дней</p>
+            </div>
+        `;
+    }
+
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Корзина пуста');
+            return;
+        }
+        const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+        alert(`✅ Заказ оформлен!\n\nСумма: ${total.toLocaleString()} ₽\nС вами свяжется менеджер для подтверждения.\n\n🌿 Спасибо за доверие!`);
+        cart = [];
+        saveCart();
+        renderCart();
+        toggleCart();
+    }
+
+    function toggleCart() {
+        const modal = document.getElementById('cartModal');
+        const overlay = document.getElementById('overlay');
+        modal.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    function showNotification(message) {
+        const notif = document.createElement('div');
+        notif.textContent = message;
+        notif.style.cssText = `
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1a3a2a;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            z-index: 1002;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: fadeInOut 2.2s ease forwards;
+        `;
+        document.body.appendChild(notif);
+        setTimeout(() => notif.remove(), 2200);
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        if (!grid) return;
+
+        let filtered = allPlants;
+
+        if (currentCategory !== 'all') {
+            filtered = filtered.filter(p => p.category === currentCategory);
+        }
+
+        if (currentSearch) {
+            filtered = filtered.filter(p =>
+                p.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                p.disease.toLowerCase().includes(currentSearch.toLowerCase())
+            );
+        }
+
+        grid.innerHTML = filtered.map(p => `
+            <div class="product-card">
+                <div class="product-image" style="background-image: url(${p.image})">
+                    ${p.isHealthy ? '<span class="product-badge healthy">🌿 Здоровое</span>' : '<span class="product-badge">🔬 Лечебное</span>'}
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-disease ${p.isHealthy ? 'healthy' : ''}">${p.disease}</div>
+                    <div class="product-desc">${p.desc}</div>
+                    <div class="product-price">${p.price.toLocaleString()} <small>₽</small></div>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${p.id})">
+                        <i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>В корзину
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderCategories() {
+        const container = document.getElementById('categoryList');
+        if (!container) return;
+
+        const categoryNames = {
+            'all': 'Все',
+            'плодовые': '🍎 Плодовые',
+            'ягодные': '🍓 Ягодные',
+            'овощи': '🍅 Овощи',
+            'цитрусовые': '🍊 Цитрусовые'
+        };
+
+        container.innerHTML = categories.map(cat => `
+            <button class="category-btn ${cat === currentCategory ? 'active' : ''}" data-category="${cat}">
+                ${categoryNames[cat] || cat}
+            </button>
+        `).join('');
+
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCategory = btn.dataset.category;
+                renderCategories();
+                renderProducts();
+            });
+        });
+    }
+
+    // Инициализация
+    renderCategories();
+    renderProducts();
+    updateCartCount();
+    renderCart();
+
+    // Поиск
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderProducts();
+    });
+</script>
+</body>
+</html>

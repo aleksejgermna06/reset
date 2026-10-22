@@ -21,7 +21,6 @@ def _timedelta_seconds(env_name: str, default_seconds: int) -> timedelta:
 
 
 class Config:
-
     SECRET_KEY = os.getenv("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
@@ -44,3 +43,17 @@ class Config:
     S3_USE_SSL = os.getenv("S3_USE_SSL", "false").lower() == "true"
     S3_PRESIGNED_EXPIRES = int(os.getenv("S3_PRESIGNED_EXPIRES", "900"))
     ENABLE_NSFW_CHECK = os.getenv("ENABLE_NSFW_CHECK", "false").lower() == "true"
+    TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    TELEGRAM_BOT_NAME = os.environ.get("TELEGRAM_BOT_NAME", "DetectiveForPlantsBot")
+    BASE_URL = os.environ.get("BASE_URL", "http://localhost:5000")
+
+    ENABLE_OFFLINE_SYNC = _bool_env("ENABLE_OFFLINE_SYNC", default=True)
+    ENABLE_RECOMMENDATIONS = _bool_env("ENABLE_RECOMMENDATIONS", default=True)
+    REDIS_REC_DB = int(os.getenv("REDIS_REC_DB", "6"))
+    FEAST_REPO_PATH = os.getenv("FEAST_REPO_PATH", "feast_repo")
+
+    BABEL_DEFAULT_LOCALE = "ru"
+    BABEL_TRANSLATION_DIRECTORIES = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+        "translations",
+    )

@@ -20,7 +20,11 @@ class UserRepository:
         return self._session.query(User).filter_by(username=username).first()
 
     def find_by_login(self, login: str) -> Optional[User]:
-        return self._session.query(User).filter((User.email == login) | (User.username == login)).first()
+        return (
+            self._session.query(User)
+            .filter((User.email == login) | (User.username == login))
+            .first()
+        )
 
     def add(self, user: User) -> None:
         self._session.add(user)
@@ -33,4 +37,3 @@ class UserRepository:
 
     def rollback(self) -> None:
         self._session.rollback()
-

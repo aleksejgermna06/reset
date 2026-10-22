@@ -1,7 +1,14 @@
 import re
 from typing import Any, Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 from app.auth.enums.user_role_enum import UserRole
 from app.models.user import User
@@ -12,13 +19,16 @@ class RegisterBody(BaseModel):
     username: str = Field(..., min_length=1)
     password: str = Field(..., min_length=8)
     role: str = "client"
+    ref: Optional[str] = None
 
     @field_validator("password")
     @classmethod
     def validate_password_strength(cls, v: str) -> str:
         pattern = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
         if not re.match(pattern, v):
-            raise ValueError("Password must be at least 8 characters, include upper/lower case and a digit.")
+            raise ValueError(
+                "Password must be at least 8 characters, include upper/lower case and a digit."
+            )
         return v
 
     @classmethod
@@ -81,4 +91,3 @@ class UserFullResponse(BaseModel):
                 },
             }
         return data
-

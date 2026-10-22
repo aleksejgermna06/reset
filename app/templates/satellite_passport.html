@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Паспорт поля — Детектив растений</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#13231b;--mute:#5b6e64;--line:rgba(19,35,27,.12);--brand:#1c8a5a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1612;--card:#14221c;--ink:#e5efe9;--mute:#90a69a;--line:rgba(229,239,233,.13);--brand:#3fc88b;--on:#06150e}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+h1{margin:0;font-size:24px;font-weight:800}h2{margin:0 0 10px;font-size:15px}small,.mute{color:var(--mute);font-size:12px}
+a,button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 12px;text-decoration:none;display:inline-block}
+a:hover,button:hover{background:var(--line)}:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pri{background:var(--brand);color:var(--on);border-color:transparent;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.top>div:first-child{flex:1;min-width:220px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);white-space:nowrap}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.ring{width:120px;height:120px}.ring circle{fill:none;stroke-width:10}.ring .bg{stroke:var(--line)}.ring text{font:800 24px Manrope,sans-serif;fill:var(--ink);text-anchor:middle}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats div{border:1px solid var(--line);border-radius:12px;padding:8px 10px}.stats b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+svg.chart{width:100%;height:auto;display:block}.chart text{fill:var(--mute);font:11px Manrope,sans-serif}
+.tl{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:34px 1fr;gap:10px}.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}
+.tl p{margin:2px 0 0}.tl img{width:100%;max-width:240px;border-radius:10px;margin-top:6px}
+.empty{color:var(--mute);margin:4px 0}
+#qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}#qr img,#qr canvas{display:block}
+.banner{background:color-mix(in srgb,#e0920a 16%,transparent);border:1px solid #e0920a;border-radius:12px;padding:8px 12px}
+.dx{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px}.dx summary{cursor:pointer;font-weight:600}
+.dx h3{margin:10px 0 2px;font-size:12px;color:var(--mute);font-weight:600}.dx p{margin:0;white-space:pre-wrap}
+.link{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.link input{width:120px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+#advice{border-color:var(--brand)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;justify-items:start}}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:18px;max-width:94vw}
+dialog::backdrop{background:rgba(5,15,10,.55);backdrop-filter:blur(3px)}
+.lbl-box{display:grid;place-items:center;margin-bottom:12px}.lbl-box svg{height:min(68vh,640px);width:auto;max-width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(10,30,20,.28)}
+#printArea{display:none}
+@media print{
+  @page{size:90mm 120mm;margin:0}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  .noprint{display:none!important}
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block}
+  body.printing #printArea svg{display:block;width:90mm;height:120mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="demo" class="banner noprint" hidden>Демо-данные: войдите в аккаунт, чтобы увидеть паспорт своего поля.</div>
+  <div class="top card">
+    <div><a class="noprint" id="back" href="#">← К карте</a><h1 id="name">Паспорт поля</h1><small id="sub">Загружаем…</small></div>
+    <div class="row noprint"><button id="share">Скопировать ссылку</button><button class="pri" id="print">Печать этикетки</button></div>
+  </div>
+  <div id="err" class="card" hidden></div>
+  <div id="body" hidden>
+    <section class="card hero" style="margin-bottom:14px"><div id="ring"></div>
+      <div><span id="rtag" class="tag"></span><p id="rtext" style="margin:6px 0 10px"></p><div class="stats" id="stats"></div></div></section>
+    <section class="card" id="advice" style="margin-bottom:14px" hidden></section>
+    <div class="grid">
+      <div style="display:grid;gap:14px;align-content:start">
+        <section class="card"><h2>NDVI по датам и случаи болезней</h2><div id="chart"></div><small>«!» — сообщили о проблеме, «Д» — диагноз эксперта, «К» — контрольный осмотр. Если после лечения линия идёт вверх, это видно здесь.</small></section>
+        <section class="card"><h2>История поля</h2><ul class="tl" id="tl"></ul></section>
+      </div>
+      <div style="display:grid;gap:14px;align-content:start">
+        <section class="card"><h2>Погода сейчас</h2><div id="wx"></div></section>
+        <section class="card" id="qrcard"><h2>QR-код паспорта</h2>          <div id="qr"></div><p><small id="qurl" style="word-break:break-all"></small></p></section>
+      </div>
+    </div>
+  </div>
+</main>
+<dialog id="lbl" aria-label="Этикетка">
+  <div class="lbl-box" id="lblBox"></div>
+  <div class="row" style="justify-content:center"><button class="pri" id="lblPrint">Печать 90×120 мм</button><button id="lblPng">Скачать PNG</button><button id="lblClose">Закрыть</button></div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEX={low:'#1f9d63',medium:'#e0920a',high:'#d63f2d',unknown:'#8696a0'},C=r=>HEX[r]||HEX.unknown;
+const RISK={low:'Низкий',medium:'Средний',high:'Высокий',unknown:'Нет оценки'};
+const RTXT={low:'Растительность в норме',medium:'Вегетация ослаблена, стоит осмотреть поле',high:'Сильное угнетение, нужен осмотр и консультация эксперта',unknown:'Оценки пока нет: вне сезона или ждём безоблачный снимок'};
+const ST={new:['Ждёт эксперта','#d63f2d'],work:['Эксперт в работе','#e0920a'],done:['Вылечено','#1f9d63']};
+const id=+(location.pathname.match(/passport\/(\d+)/)||[])[1];
+const mapUrl=location.pathname.replace(/passport\/\d+\/?$/,'');
+const fmt=d=>new Date(d).toLocaleDateString('ru',{day:'numeric',month:'short'});
+const num=(v,n=2)=>v==null?'—':(+v).toFixed(n);
+
+function demo(){
+  const day=864e5,h=[],v=[.52,.58,.63,.68,.7,.71,.69,.52,.44,.47,.55,.6];
+  v.forEach((n,i)=>h.push({date:new Date(Date.now()-(v.length-i)*5*day).toISOString(),ndvi:n,risk_level:n>=.6?'low':n>=.4?'medium':'high'}));
+  return{field:{id,name:'Картофель у реки'},risk:{ndvi:.6,ndre:.31,evi:.42,cloud_cover:8,risk_level:'low',scan_date:h[h.length-1].date},
+    weather:{temperature:14.2,humidity:78,precipitation:.4,wind_speed:11},history:h,
+    reports:[{id:1,culture:'Картофель',symptoms:['Пятна на листьях','Увядание'],text:'Бурые пятна после недели дождей.',status:'done',author:'Игорь',expert:'Мария К.',ts:Date.now()-26*day,photo:null,request_id:1,
+      diagnosis:{plant_name:'Картофель',expert:'Мария К.',created_at:new Date(Date.now()-24*day).toISOString(),diagnosis_text:'Фитофтороз: бурые пятна с белым налётом снизу листа.',treatment_text:'Обработать фунгицидом на основе мефеноксама, повторить через 7–10 дней.',treatment_plan:'1. Удалить поражённую ботву\n2. Опрыскать в сухую погоду\n3. Повторить через 7 дней',prevention:'Севооборот, не загущать посадки, не поливать по листу.',recommendation:'Проверять нижние листья после дождей.',tracker:{scheduled_date:new Date(Date.now()-10*day).toISOString(),status:'completed',follow_up_photos:1}}}]};
+}
+
+async function load(){
+  try{
+    const r=await fetch(`/api/v1/satellite/fields/${id}/passport`,{headers:{Authorization:'Bearer '+token()}});
+    if(r.status===404)return fail('Поле не найдено или принадлежит другому пользователю.');
+    if(!r.ok)throw 0;
+    render(await r.json());
+  }catch{isDemo=true;$('#demo').hidden=false;render(demo())}
+}
+function fail(m){$('#sub').textContent='';$('#err').hidden=false;$('#err').textContent=m}
+
+const ring=(v,c)=>`<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="NDVI ${num(v)}"><circle class="bg" cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" stroke="${c}" stroke-linecap="round" stroke-dasharray="${(Math.max(0,Math.min(1,v||0))*314).toFixed(1)} 314" transform="rotate(-90 60 60)"/><text x="60" y="68">${num(v)}</text></svg>`;
+
+function chart(h,reports){
+  h=h.filter(x=>x.ndvi!=null);
+  if(h.length<2)return'<p class="empty">Для графика нужно минимум два снимка. Спутник пролетает над полем раз в несколько дней, снимки с облаками пропускаются.</p>';
+  const W=640,H=230,L=34,R=12,T=18,B=26,ts=h.map(x=>+new Date(x.date));
+  const extra=[];
+  reports.forEach(r=>{const d=r.diagnosis;if(!d)return;extra.push({ts:+new Date(d.created_at),l:'Д',c:'#2f80ed',t:'Диагноз эксперта'});
+    if(d.tracker)extra.push({ts:+new Date(d.tracker.scheduled_date),l:'К',c:'#8a5cf6',t:'Контрольный осмотр'})});
+  const all=[...ts,...reports.map(r=>r.ts),...extra.map(e=>e.ts)],t0=Math.min(...all),t1=Math.max(...all);
+  const X=t=>L+(t-t0)/((t1-t0)||1)*(W-L-R),Y=v=>T+(1-Math.max(0,Math.min(1,v)))*(H-T-B);
+  const grid=[0,.4,.6,1].map(g=>`<line x1="${L}" x2="${W-R}" y1="${Y(g)}" y2="${Y(g)}" stroke="currentColor" opacity=".13" ${g==.4||g==.6?'stroke-dasharray="4 4"':''}/><text x="${L-6}" y="${Y(g)+4}" text-anchor="end">${g}</text>`).join('');
+  const pts=h.map((x,i)=>[X(ts[i]),Y(x.ndvi)]);
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  const area=`${line}L${pts[pts.length-1][0].toFixed(1)} ${Y(0)}L${pts[0][0].toFixed(1)} ${Y(0)}Z`;
+  const dots=h.map((x,i)=>`<circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="4" fill="${C(x.risk_level)}" stroke="var(--card)" stroke-width="2"><title>${fmt(x.date)}: NDVI ${num(x.ndvi)}</title></circle>`).join('');
+  const marks=reports.map(r=>`<g><line x1="${X(r.ts)}" x2="${X(r.ts)}" y1="${T}" y2="${Y(0)}" stroke="#d63f2d" stroke-dasharray="3 4" opacity=".7"/><circle cx="${X(r.ts)}" cy="${T}" r="8" fill="#d63f2d"/><text x="${X(r.ts)}" y="${T+4}" text-anchor="middle" style="fill:#fff;font-weight:800">!</text><title>${fmt(r.ts)}: ${esc(r.culture)}, ${esc(r.symptoms.join(', '))}</title></g>`).join('');
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="График NDVI"><g style="color:var(--ink)">${grid}</g><path d="${area}" fill="var(--brand)" opacity=".12"/><path d="${line}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>${marks}${extra.map(e=>`<g><circle cx="${X(e.ts)}" cy="${Y(0)-12}" r="8" fill="${e.c}"/><text x="${X(e.ts)}" y="${Y(0)-8}" text-anchor="middle" style="fill:#fff;font-weight:800">${e.l}</text><title>${fmt(e.ts)}: ${e.t}</title></g>`).join('')}${dots}<text x="${L}" y="${H-6}">${fmt(t0)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${fmt(t1)}</text></svg>`;
+}
+
+const dxBlocks=d=>[['Диагноз',d.diagnosis_text],['Лечение',d.treatment_text],['План',d.treatment_plan],['Рекомендации',d.recommendation],['Профилактика',d.prevention]]
+  .filter(x=>x[1]&&String(x[1]).trim()).map(x=>`<h3>${x[0]}</h3><p>${esc(x[1])}</p>`).join('')+trBlock(d);
+const TR={pending:'ожидает',completed:'выполнен',done:'выполнен',overdue:'просрочен',skipped:'пропущен'};
+const trBlock=d=>d.tracker?`<h3>Контрольный осмотр</h3><p>${fmt(d.tracker.scheduled_date)}, ${esc(TR[String(d.tracker.status).toLowerCase()]||d.tracker.status)}${d.tracker.follow_up_photos?`, фото после лечения: ${d.tracker.follow_up_photos}`:''}</p>`:'';
+const token=()=>localStorage.getItem('access_token');
+let isDemo=false;
+
+function events(h,reports){
+  const ev=reports.map(r=>({ts:r.ts,type:'report',r}));
+  let prev=null;
+  h.forEach(x=>{if(!prev||prev.risk_level!==x.risk_level)ev.push({ts:+new Date(x.date),type:'scan',x,from:prev&&prev.risk_level});prev=x});
+  return ev.sort((a,b)=>b.ts-a.ts);
+}
+
+function render(d){
+  const f=d.field,r=d.risk,lvl=r?r.risk_level:'unknown',c=C(lvl),h=d.history||[],rep=d.reports||[];
+  document.title=`Паспорт: ${f.name}`;$('#name').textContent=f.name;
+  $('#sub').textContent=r?`Последний снимок: ${fmt(r.scan_date)}, облачность ${num(r.cloud_cover,0)}%`:'Снимков пока нет, спутниковый скан ещё не выполнен';
+  $('#back').href=mapUrl;
+  $('#ring').innerHTML=ring(r&&r.ndvi,c);
+  $('#rtag').textContent='Риск: '+RISK[lvl];$('#rtag').style.setProperty('--c',c);$('#rtext').textContent=RTXT[lvl];
+  const last=h.filter(x=>x.ndvi!=null),dl=last.length>1?last[last.length-1].ndvi-last[last.length-2].ndvi:null;
+  $('#stats').innerHTML=[['NDVI',num(r&&r.ndvi),dl==null?'':(dl>=0?'▲ ':'▼ ')+num(Math.abs(dl))+' к прошлому'],['NDRE',num(r&&r.ndre),'азот и хлорофилл'],['EVI',num(r&&r.evi),'густота зелени'],['Случаев',rep.length,rep.filter(x=>x.status!=='done').length+' открытых']]
+    .map(([a,b,s])=>`<div><small>${a}</small><b>${b}</b><small>${s}</small></div>`).join('');
+  $('#chart').innerHTML=chart(h,rep);
+  const w=d.weather;
+  $('#wx').innerHTML=w?`<div class="stats" style="grid-template-columns:1fr 1fr"><div><small>Температура</small><b>${num(w.temperature,1)}°</b></div><div><small>Влажность</small><b>${num(w.humidity,0)}%</b></div><div><small>Осадки</small><b>${num(w.precipitation,1)} мм</b></div><div><small>Ветер</small><b>${num(w.wind_speed,0)}</b></div></div><small>Обновлено ${fmt(w.recorded_at)}. Свежую погоду можно запросить на карте.</small>`:'<p class="empty">Погода ещё не загружалась. Нажмите «Обновить данные» в карточке поля на карте.</p>';
+  const dx=rep.filter(x=>x.diagnosis).sort((a,b)=>new Date(b.diagnosis.created_at)-new Date(a.diagnosis.created_at))[0];
+  let delta='';
+  if(dx){const t=+new Date(dx.diagnosis.created_at),sc=h.filter(x=>x.ndvi!=null),before=sc.filter(x=>+new Date(x.date)<=t).pop(),now=sc[sc.length-1];
+    if(before&&now&&now!==before){const dd=now.ndvi-before.ndvi;delta=`<p style="margin:10px 0 0"><b>NDVI с момента диагноза:</b> ${num(before.ndvi)} → ${num(now.ndvi)} (${dd>=0?'▲':'▼'} ${num(Math.abs(dd))})</p>`}}
+  $('#advice').hidden=!dx;
+  if(dx)$('#advice').innerHTML=`<h2>Что делать сейчас</h2><small>${esc(dx.diagnosis.plant_name||dx.culture)}, эксперт ${esc(dx.diagnosis.expert)}, ${fmt(dx.diagnosis.created_at)}</small><div class="dx" style="border:0;padding:0">${dxBlocks(dx.diagnosis)}</div>${delta}`;
+  const ev=events(h,rep);
+  $('#tl').innerHTML=ev.length?ev.map(e=>{
+    if(e.type==='report'){const r=e.r,s=ST[r.status]||ST.new;
+      return`<li><span class="dot" style="--c:${s[1]}">${r.status==='done'?'✓':'!'}</span><div><b>${esc(r.culture)}</b> <span class="tag" style="--c:${s[1]}">${s[0]}</span><small> ${fmt(e.ts)}</small><p>${esc(r.symptoms.join(', '))}. ${esc(r.text)}</p><small>${esc(r.author)}${r.expert?', эксперт: '+esc(r.expert):''}</small>${r.photo?`<br><img src="${esc(r.photo)}" alt="Фото растения">`:''}${
+        r.diagnosis?`<details class="dx"><summary>Диагноз эксперта${r.diagnosis.expert?': '+esc(r.diagnosis.expert):''}</summary>${dxBlocks(r.diagnosis)}</details>`
+        :r.request_id?`<p><small>Заявка №${r.request_id}: диагноз пока не готов</small></p>`
+        :isDemo?'':`<div class="link"><button class="pri" data-call="${r.id}">Создать заявку</button><input type="number" min="1" placeholder="№ заявки" aria-label="Номер существующей заявки" data-in="${r.id}"><button data-link="${r.id}">Привязать существующую</button><small class="msg" data-msg="${r.id}"></small></div>`}</div></li>`}
+    const x=e.x;return`<li><span class="dot" style="--c:${C(x.risk_level)}">◎</span><div><b>Спутник: риск ${RISK[x.risk_level].toLowerCase()}</b><small> ${fmt(e.ts)}</small><p>NDVI ${num(x.ndvi)}${e.from?`, раньше было: ${RISK[e.from].toLowerCase()}`:', первый снимок'}</p></div></li>`}).join(''):'<li class="empty">Событий пока нет.</li>';
+  const url=location.origin+location.pathname;$('#qurl').textContent=url;
+  LAST={f,r,lvl,rep,url};
+  try{$('#qr').innerHTML='';new QRCode($('#qr'),{text:url,width:150,height:150})}catch{$('#qr').textContent='QR недоступен'}
+  $('#body').hidden=false;
+}
+$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share').textContent='Скопировано'}catch{prompt('Ссылка:',location.href)}};
+/* ---------- этикетка: один SVG для превью, печати и PNG ---------- */
+let LAST=null,LID=0;
+function qrData(text){
+  try{
+    const h=document.createElement('div');
+    const q=new QRCode(h,{text,width:256,height:256,correctLevel:QRCode.CorrectLevel.M});
+    const m=q._oQRCode;
+    if(m&&m.getModuleCount){const n=m.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return{n,d}}
+    const cv=h.querySelector('canvas');if(cv)return{img:cv.toDataURL()};
+  }catch{}
+  return null;
+}
+function labelSvg(){
+  const{f,r,lvl,rep,url}=LAST,col=C(lvl),u='l'+(++LID);
+  const name=f.name.length>24?f.name.slice(0,23)+'…':f.name,fs=name.length<=12?84:name.length<=18?66:50;
+  const risk='Риск: '+RISK[lvl],pw=100+risk.length*17,px=(900-pw)/2;
+  const q=qrData(url);
+  const qr=q&&q.d?`<g transform="translate(240 398) scale(${420/q.n})" fill="#0d2a1d" shape-rendering="crispEdges"><path d="${q.d}"/></g>`
+    :q&&q.img?`<image href="${q.img}" x="240" y="398" width="420" height="420"/>`:'<text x="450" y="618" text-anchor="middle" class="m">QR недоступен</text>';
+  const tile=(x,v,l)=>`<g transform="translate(${x} 1020)"><rect width="240" height="100" rx="26" fill="#fff" stroke="#d3e2d8" stroke-width="2"/><text x="120" y="55" text-anchor="middle" class="v">${v}</text><text x="120" y="86" text-anchor="middle" class="l">${l}</text></g>`;
+  const corner=(x,y,dx,dy)=>`<path d="M${x} ${y+dy*46}V${y}H${x+dx*46}" fill="none" stroke="#1c8a5a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const shown=url.replace(/^https?:\/\//,'');
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Этикетка: ${esc(f.name)}">
+<style>text{font-family:Manrope,'Segoe UI',Arial,sans-serif}.b{font-size:40px;font-weight:800;fill:#fff}.n{font-size:${fs}px;font-weight:800;fill:#fff}.rk{font-size:30px;font-weight:700;fill:#13231b}.t{font-size:42px;font-weight:800;fill:#13231b}.s{font-size:28px;font-weight:600;fill:#5b6e64}.v{font-size:40px;font-weight:800;fill:#13231b}.l{font-size:24px;font-weight:600;fill:#5b6e64}.u{font-size:${shown.length>46?17:21}px;font-weight:600;fill:#7d8f85}.m{font-size:30px;fill:#5b6e64}</style>
+<defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c4a30"/><stop offset="1" stop-color="#25a36e"/></linearGradient>
+<clipPath id="${u}c"><rect width="900" height="1200" rx="56"/></clipPath>
+<filter id="${u}s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0d2a1d" flood-opacity=".22"/></filter></defs>
+<g clip-path="url(#${u}c)"><rect width="900" height="1200" fill="#f3f8f4"/>
+<path d="M0 0H900V330Q450 405 0 330Z" fill="url(#${u}g)"/>
+<circle cx="800" cy="40" r="230" fill="#fff" opacity=".07"/><circle cx="70" cy="320" r="170" fill="#fff" opacity=".06"/><circle cx="640" cy="300" r="90" fill="#fff" opacity=".05"/>
+<g transform="translate(257 82) scale(.95)"><path d="M0-27C27-19 31 14 0 29C-31 14-27-19 0-27Z" fill="#fff"/><path d="M0 24V-8" stroke="#1c8a5a" stroke-width="3.5" stroke-linecap="round"/></g>
+<text x="293" y="95" class="b">Детектив растений</text>
+<text x="450" y="205" text-anchor="middle" class="n">${esc(name)}</text>
+<g transform="translate(${px} 232)"><rect width="${pw}" height="62" rx="31" fill="#fff"/><circle cx="36" cy="31" r="12" fill="${col}"/><text x="62" y="41" class="rk">${esc(risk)}</text></g>
+<rect x="180" y="338" width="540" height="540" rx="46" fill="#fff" filter="url(#${u}s)"/>
+${corner(204,362,1,1)}${corner(696,362,-1,1)}${corner(204,854,1,-1)}${corner(696,854,-1,-1)}
+${qr}
+<text x="450" y="948" text-anchor="middle" class="t">Отсканируйте камерой</text>
+<text x="450" y="992" text-anchor="middle" class="s">история поля, диагнозы и что делать</text>
+${tile(60,r&&r.ndvi!=null?num(r.ndvi):'—','NDVI')}${tile(330,r?fmt(r.scan_date):'—','снимок')}${tile(600,rep.length,'случаев')}
+<text x="450" y="1166" text-anchor="middle" class="u">${esc(shown)}</text></g>
+<rect x="1.5" y="1.5" width="897" height="1197" rx="55" fill="none" stroke="#cfe0d4" stroke-width="3"/></svg>`;
+}
+function openLabel(){if(!LAST)return;$('#lblBox').innerHTML=labelSvg();$('#lbl').showModal()}
+function printLabel(){
+  let pa=document.getElementById('printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.append(pa)}
+  pa.innerHTML=labelSvg();document.body.classList.add('printing');
+  const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';removeEventListener('afterprint',done)};
+  addEventListener('afterprint',done);print();
+}
+async function savePng(){
+  try{await document.fonts.load('800 40px Manrope')}catch{}
+  const url=URL.createObjectURL(new Blob([labelSvg()],{type:'image/svg+xml;charset=utf-8'})),img=new Image();
+  img.onload=()=>{const cv=document.createElement('canvas');cv.width=1350;cv.height=1800;cv.getContext('2d').drawImage(img,0,0,1350,1800);URL.revokeObjectURL(url);
+    cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`passport-field-${id}.png`;a.click()},'image/png')};
+  img.onerror=()=>alert('Не удалось создать PNG');img.src=url;
+}
+$('#print').onclick=openLabel;$('#lblPrint').onclick=printLabel;$('#lblPng').onclick=savePng;$('#lblClose').onclick=()=>$('#lbl').close();
+$('#lbl').onclick=e=>{if(e.target.id==='lbl')$('#lbl').close()};
+$('#tl').onclick=async e=>{
+  const call=e.target.dataset.call;
+  if(call){
+    try{
+      const r=await fetch(`/api/v1/satellite/reports/${call}/call-expert`,{method:'POST',headers:{Authorization:'Bearer '+token()}});
+      if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status);
+      load();
+    }catch(err){document.querySelector(`[data-msg="${call}"]`).textContent=err.message}
+    return;
+  }
+  const rid=e.target.dataset.link;if(!rid)return;
+  const val=document.querySelector(`[data-in="${rid}"]`).value,msg=document.querySelector(`[data-msg="${rid}"]`);
+  try{
+    const r=await fetch(`/api/v1/satellite/reports/${rid}/request`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({request_id:val})});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status);
+    load();
+  }catch(err){msg.textContent=err.message}
+};
+load();
+</script>
+</body>
+</html>

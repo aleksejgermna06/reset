@@ -1,0 +1,1574 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Detective for Plants — Мои заявки</title>-->
+
+<!--    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">-->
+
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">-->
+<!--    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        * {-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);-->
+<!--            min-height: 100vh;-->
+<!--            font-family: 'Inter', sans-serif;-->
+<!--            position: relative;-->
+<!--            overflow-x: hidden;-->
+<!--        }-->
+
+<!--        /* Анимированные частицы */-->
+<!--        .particle {-->
+<!--            position: fixed;-->
+<!--            width: 6px;-->
+<!--            height: 6px;-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            border-radius: 50%;-->
+<!--            opacity: 0;-->
+<!--            animation: floatParticle 25s infinite ease-in-out;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        @keyframes floatParticle {-->
+<!--            0% {-->
+<!--                transform: translateY(100vh) translateX(0) rotate(0deg);-->
+<!--                opacity: 0;-->
+<!--            }-->
+<!--            10% { opacity: 0.5; }-->
+<!--            90% { opacity: 0.5; }-->
+<!--            100% {-->
+<!--                transform: translateY(-20vh) translateX(80px) rotate(360deg);-->
+<!--                opacity: 0;-->
+<!--            }-->
+<!--        }-->
+
+<!--        /* Премиум навбар - исправлен */-->
+<!--        .navbar {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);-->
+<!--            padding: 16px 0;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: fixed;-->
+<!--            top: 0;-->
+<!--            width: 100%;-->
+<!--            z-index: 1000;-->
+<!--        }-->
+
+<!--        .navbar.scrolled {-->
+<!--            padding: 10px 0;-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);-->
+<!--        }-->
+
+<!--        /* Отступ для фиксированного хедера */-->
+<!--        .main-content {-->
+<!--            padding-top: 90px;-->
+<!--        }-->
+
+<!--        .navbar-brand {-->
+<!--            font-size: 1.8rem;-->
+<!--            font-weight: 800;-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            -webkit-background-clip: text;-->
+<!--            -webkit-text-fill-color: transparent;-->
+<!--            background-clip: text;-->
+<!--            letter-spacing: -0.5px;-->
+<!--        }-->
+
+<!--        .nav-link {-->
+<!--            font-weight: 500;-->
+<!--            color: #1a1a2e !important;-->
+<!--            transition: all 0.3s;-->
+<!--            position: relative;-->
+<!--            margin: 0 6px;-->
+<!--        }-->
+
+<!--        .nav-link::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            bottom: -6px;-->
+<!--            left: 50%;-->
+<!--            width: 0;-->
+<!--            height: 2px;-->
+<!--            background: linear-gradient(90deg, #2e7d32, #43a047);-->
+<!--            transition: all 0.3s;-->
+<!--            transform: translateX(-50%);-->
+<!--            border-radius: 2px;-->
+<!--        }-->
+
+<!--        .nav-link:hover::after,-->
+<!--        .nav-link.active::after {-->
+<!--            width: 70%;-->
+<!--        }-->
+
+<!--        /* Премиум кнопки */-->
+<!--        .btn-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            border: none;-->
+<!--            border-radius: 60px;-->
+<!--            padding: 12px 32px;-->
+<!--            font-weight: 600;-->
+<!--            color: white;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2);-->
+<!--        }-->
+
+<!--        .btn-premium::before {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: -100%;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);-->
+<!--            transition: left 0.5s;-->
+<!--        }-->
+
+<!--        .btn-premium:hover::before {-->
+<!--            left: 100%;-->
+<!--        }-->
+
+<!--        .btn-premium:hover {-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.35);-->
+<!--        }-->
+
+<!--        .btn-premium-outline {-->
+<!--            border: 2px solid #4CAF50;-->
+<!--            border-radius: 60px;-->
+<!--            padding: 10px 28px;-->
+<!--            font-weight: 600;-->
+<!--            color: #2e7d32;-->
+<!--            background: white;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        .btn-premium-outline:hover {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.2);-->
+<!--        }-->
+
+<!--        .btn-sm-premium {-->
+<!--            padding: 8px 20px;-->
+<!--            font-size: 13px;-->
+<!--            border-radius: 40px;-->
+<!--        }-->
+
+<!--        /* Статус-бейджи */-->
+<!--        .status-badge-premium {-->
+<!--            padding: 6px 16px;-->
+<!--            border-radius: 40px;-->
+<!--            font-size: 12px;-->
+<!--            font-weight: 600;-->
+<!--            display: inline-block;-->
+<!--            backdrop-filter: blur(5px);-->
+<!--        }-->
+
+<!--        .status-new-premium { background: linear-gradient(135deg, #e3f2fd, #bbdef5); color: #1565c0; }-->
+<!--        .status-proposals-premium { background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #ef6c00; }-->
+<!--        .status-expert-premium { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #2e7d32; }-->
+<!--        .status-progress-premium { background: linear-gradient(135deg, #f3e5f5, #e1bee7); color: #6a1b9a; }-->
+<!--        .status-diagnosed-premium { background: linear-gradient(135deg, #e0f2f1, #b2dfdb); color: #00695c; }-->
+<!--        .status-closed-premium { background: linear-gradient(135deg, #efebe9, #d7ccc8); color: #4e342e; }-->
+
+<!--        /* Заголовок страницы */-->
+<!--        .page-header {-->
+<!--            margin-bottom: 32px;-->
+<!--            background: rgba(255, 255, 255, 0.6);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            border-radius: 24px;-->
+<!--            padding: 20px 30px;-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            align-items: center;-->
+<!--            flex-wrap: wrap;-->
+<!--            gap: 20px;-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--        }-->
+
+<!--        .page-title {-->
+<!--            font-size: 28px;-->
+<!--            font-weight: 800;-->
+<!--            color: #1a1a2e;-->
+<!--            letter-spacing: -0.5px;-->
+<!--        }-->
+
+<!--        /* Премиум карточка заявки */-->
+<!--        .request-card-premium {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            border-radius: 32px;-->
+<!--            margin-bottom: 24px;-->
+<!--            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);-->
+<!--            overflow: hidden;-->
+<!--            display: flex;-->
+<!--            flex-direction: row;-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        .request-card-premium:hover {-->
+<!--            transform: translateY(-6px);-->
+<!--            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);-->
+<!--        }-->
+
+<!--        /* Левая часть - фото */-->
+<!--        .request-image-premium {-->
+<!--            width: 150px;-->
+<!--            flex-shrink: 0;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--        }-->
+
+<!--        .request-image-premium img {-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            object-fit: cover;-->
+<!--            transition: transform 0.5s ease;-->
+<!--        }-->
+
+<!--        .request-card-premium:hover .request-image-premium img {-->
+<!--            transform: scale(1.05);-->
+<!--        }-->
+
+<!--        .no-image-premium {-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            min-height: 160px;-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            color: #4CAF50;-->
+<!--        }-->
+
+<!--        /* Правая часть - контент */-->
+<!--        .request-content-premium {-->
+<!--            flex: 1;-->
+<!--            padding: 24px;-->
+<!--        }-->
+
+<!--        .request-header-premium {-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            align-items: flex-start;-->
+<!--            flex-wrap: wrap;-->
+<!--            gap: 12px;-->
+<!--            margin-bottom: 16px;-->
+<!--        }-->
+
+<!--        .request-title-premium {-->
+<!--            font-size: 18px;-->
+<!--            font-weight: 700;-->
+<!--            color: #1a1a2e;-->
+<!--            letter-spacing: -0.3px;-->
+<!--        }-->
+
+<!--        .request-meta-premium {-->
+<!--            font-size: 12px;-->
+<!--            color: #8b9aab;-->
+<!--            margin-top: 6px;-->
+<!--        }-->
+
+<!--        .request-description-premium {-->
+<!--            color: #5a6e7a;-->
+<!--            font-size: 14px;-->
+<!--            line-height: 1.5;-->
+<!--            margin-bottom: 20px;-->
+<!--            display: -webkit-box;-->
+<!--            -webkit-line-clamp: 2;-->
+<!--            -webkit-box-orient: vertical;-->
+<!--            overflow: hidden;-->
+<!--        }-->
+
+<!--        .request-footer-premium {-->
+<!--            display: flex;-->
+<!--            gap: 12px;-->
+<!--            flex-wrap: wrap;-->
+<!--        }-->
+
+<!--        /* Премиум вкладки */-->
+<!--        .nav-tabs-premium {-->
+<!--            border-bottom: none;-->
+<!--            gap: 10px;-->
+<!--            margin-bottom: 32px;-->
+<!--            flex-wrap: wrap;-->
+<!--        }-->
+
+<!--        .nav-tabs-premium .nav-link-premium {-->
+<!--            border: none;-->
+<!--            font-weight: 600;-->
+<!--            padding: 12px 28px;-->
+<!--            color: #5a6e7a;-->
+<!--            border-radius: 60px;-->
+<!--            transition: all 0.3s;-->
+<!--            background: rgba(255, 255, 255, 0.6);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--        }-->
+
+<!--        .nav-tabs-premium .nav-link-premium i {-->
+<!--            margin-right: 8px;-->
+<!--        }-->
+
+<!--        .nav-tabs-premium .nav-link-premium:hover {-->
+<!--            color: #2e7d32;-->
+<!--            background: white;-->
+<!--            transform: translateY(-2px);-->
+<!--        }-->
+
+<!--        .nav-tabs-premium .nav-link-premium.active {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);-->
+<!--        }-->
+
+<!--        /* Премиум пагинация */-->
+<!--        .pagination-premium {-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            gap: 8px;-->
+<!--            flex-wrap: wrap;-->
+<!--        }-->
+
+<!--        .page-link-premium {-->
+<!--            min-width: 44px;-->
+<!--            height: 44px;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: center;-->
+<!--            border-radius: 16px;-->
+<!--            background: rgba(255, 255, 255, 0.8);-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            color: #2e7d32;-->
+<!--            font-weight: 600;-->
+<!--            transition: all 0.3s;-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            text-decoration: none;-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        .page-link-premium:hover {-->
+<!--            background: white;-->
+<!--            transform: translateY(-2px);-->
+<!--            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        .page-item-premium.active .page-link-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--        }-->
+
+<!--        .page-item-premium.disabled .page-link-premium {-->
+<!--            opacity: 0.5;-->
+<!--            cursor: not-allowed;-->
+<!--            pointer-events: none;-->
+<!--        }-->
+
+<!--        /* Премиум лоадер */-->
+<!--        .loader-premium {-->
+<!--            display: inline-block;-->
+<!--            width: 50px;-->
+<!--            height: 50px;-->
+<!--            border: 3px solid rgba(46, 125, 50, 0.2);-->
+<!--            border-top: 3px solid #2e7d32;-->
+<!--            border-radius: 50%;-->
+<!--            animation: spin 1s linear infinite;-->
+<!--        }-->
+
+<!--        @keyframes spin {-->
+<!--            0% { transform: rotate(0deg); }-->
+<!--            100% { transform: rotate(360deg); }-->
+<!--        }-->
+
+<!--        /* Анимации */-->
+<!--        @keyframes fadeUp {-->
+<!--            from { opacity: 0; transform: translateY(30px); }-->
+<!--            to { opacity: 1; transform: translateY(0); }-->
+<!--        }-->
+
+<!--        .fade-up-premium {-->
+<!--            animation: fadeUp 0.6s ease forwards;-->
+<!--        }-->
+
+<!--        /* Стили для счетчиков */-->
+<!--        .tab-badge {-->
+<!--            background: rgba(46, 125, 50, 0.15);-->
+<!--            color: #2e7d32;-->
+<!--            border-radius: 30px;-->
+<!--            padding: 2px 10px;-->
+<!--            font-size: 12px;-->
+<!--            font-weight: 600;-->
+<!--            margin-left: 8px;-->
+<!--        }-->
+
+<!--        .nav-link-premium.active .tab-badge {-->
+<!--            background: rgba(255, 255, 255, 0.25);-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        /* Декоративные элементы */-->
+<!--        .decor-leaf {-->
+<!--            position: fixed;-->
+<!--            opacity: 0.05;-->
+<!--            font-size: 180px;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        .decor-leaf-1 { bottom: 20px; left: 20px; transform: rotate(-15deg); }-->
+<!--        .decor-leaf-2 { top: 100px; right: 30px; transform: rotate(25deg); }-->
+
+<!--        /* Алерты */-->
+<!--        .alert-premium {-->
+<!--            position: fixed;-->
+<!--            top: 100px;-->
+<!--            left: 50%;-->
+<!--            transform: translateX(-50%);-->
+<!--            z-index: 1100;-->
+<!--            padding: 14px 28px;-->
+<!--            border-radius: 60px;-->
+<!--            font-weight: 600;-->
+<!--            backdrop-filter: blur(10px);-->
+<!--            animation: slideDown 0.3s ease;-->
+<!--            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);-->
+<!--        }-->
+
+<!--        @keyframes slideDown {-->
+<!--            from { opacity: 0; transform: translateX(-50%) translateY(-30px); }-->
+<!--            to { opacity: 1; transform: translateX(-50%) translateY(0); }-->
+<!--        }-->
+
+<!--        .alert-success-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        .alert-danger-premium {-->
+<!--            background: linear-gradient(135deg, #d32f2f, #f44336);-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        @media (max-width: 768px) {-->
+<!--            .main-content {-->
+<!--                padding-top: 80px;-->
+<!--            }-->
+<!--            .request-card-premium {-->
+<!--                flex-direction: column;-->
+<!--            }-->
+<!--            .request-image-premium {-->
+<!--                width: 100%;-->
+<!--                height: 160px;-->
+<!--            }-->
+<!--            .request-content-premium {-->
+<!--                padding: 20px;-->
+<!--            }-->
+<!--            .nav-tabs-premium .nav-link-premium {-->
+<!--                padding: 8px 18px;-->
+<!--                font-size: 13px;-->
+<!--            }-->
+<!--            .page-title {-->
+<!--                font-size: 22px;-->
+<!--            }-->
+<!--            .btn-premium {-->
+<!--                padding: 10px 24px;-->
+<!--            }-->
+<!--            .decor-leaf { display: none; }-->
+<!--            .navbar-brand { font-size: 1.3rem; }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--    &lt;!&ndash; Генерация частиц &ndash;&gt;-->
+<!--    <script>-->
+<!--        for(let i = 0; i < 50; i++) {-->
+<!--            const particle = document.createElement('div');-->
+<!--            particle.className = 'particle';-->
+<!--            particle.style.left = Math.random() * 100 + '%';-->
+<!--            particle.style.animationDelay = Math.random() * 20 + 's';-->
+<!--            particle.style.animationDuration = 15 + Math.random() * 12 + 's';-->
+<!--            document.body.appendChild(particle);-->
+<!--        }-->
+<!--    </script>-->
+
+<!--    &lt;!&ndash; Декоративные элементы &ndash;&gt;-->
+<!--    <i class="fas fa-leaf decor-leaf decor-leaf-1"></i>-->
+<!--    <i class="fas fa-seedling decor-leaf decor-leaf-2"></i>-->
+
+<!--    &lt;!&ndash; Премиум навбар &ndash;&gt;-->
+<!--    <nav class="navbar navbar-expand-lg">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand" href="/dashboard">-->
+<!--                <i class="fas fa-leaf me-2"></i>-->
+<!--                Detective for Plants-->
+<!--            </a>-->
+<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--            </button>-->
+<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--                <ul class="navbar-nav ms-auto align-items-center gap-1 gap-lg-2">-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link active" href="/my-requests">-->
+<!--                            <i class="fas fa-clipboard-list me-1"></i>Мои заявки-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="/create-request">-->
+<!--                            <i class="fas fa-plus-circle me-1"></i>Создать заявку-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="/payments">-->
+<!--                            <i class="fas fa-credit-card me-1"></i>Платежи-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item dropdown">-->
+<!--                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">-->
+<!--                            <i class="fas fa-user-circle me-1"></i>-->
+<!--                            <span id="userName">Пользователь</span>-->
+<!--                        </a>-->
+<!--                        <ul class="dropdown-menu dropdown-menu-end">-->
+<!--                            <li><a class="dropdown-item" href="/profile">-->
+<!--                                <i class="fas fa-user me-2"></i>Профиль-->
+<!--                            </a></li>-->
+<!--                            <li><hr class="dropdown-divider"></li>-->
+<!--                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">-->
+<!--                                <i class="fas fa-sign-out-alt me-2"></i>Выйти-->
+<!--                            </a></li>-->
+<!--                        </ul>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+<!--    &lt;!&ndash; Основной контент с отступом для хедера &ndash;&gt;-->
+<!--    <div class="main-content">-->
+<!--        <div class="container">-->
+<!--            &lt;!&ndash; Заголовок страницы &ndash;&gt;-->
+<!--            <div class="page-header" data-aos="fade-up">-->
+<!--                <div class="d-flex align-items-center gap-3">-->
+<!--                    <i class="fas fa-clipboard-list fa-2x text-success"></i>-->
+<!--                    <h1 class="page-title mb-0">Мои заявки</h1>-->
+<!--                </div>-->
+<!--                <a href="/create-request" class="btn btn-premium">-->
+<!--                    <i class="fas fa-plus-circle me-2"></i>Создать заявку-->
+<!--                </a>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Премиум вкладки &ndash;&gt;-->
+<!--            <ul class="nav nav-tabs-premium" id="statusTabs" data-aos="fade-up" data-aos-delay="100">-->
+<!--                <li class="nav-item">-->
+<!--                    <button class="nav-link-premium active" data-status="all" onclick="switchStatus('all')">-->
+<!--                        <i class="fas fa-list me-1"></i>Все-->
+<!--                        <span class="tab-badge" id="countAll">0</span>-->
+<!--                    </button>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <button class="nav-link-premium" data-status="new" onclick="switchStatus('new')">-->
+<!--                        <i class="fas fa-plus-circle me-1"></i>Новые-->
+<!--                        <span class="tab-badge" id="countNew">0</span>-->
+<!--                    </button>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <button class="nav-link-premium" data-status="in_progress" onclick="switchStatus('in_progress')">-->
+<!--                        <i class="fas fa-spinner me-1"></i>В работе-->
+<!--                        <span class="tab-badge" id="countProgress">0</span>-->
+<!--                    </button>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <button class="nav-link-premium" data-status="diagnosed" onclick="switchStatus('diagnosed')">-->
+<!--                        <i class="fas fa-stethoscope me-1"></i>Диагноз-->
+<!--                        <span class="tab-badge" id="countDiagnosed">0</span>-->
+<!--                    </button>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <button class="nav-link-premium" data-status="closed" onclick="switchStatus('closed')">-->
+<!--                        <i class="fas fa-check-circle me-1"></i>Завершённые-->
+<!--                        <span class="tab-badge" id="countCompleted">0</span>-->
+<!--                    </button>-->
+<!--                </li>-->
+<!--            </ul>-->
+
+<!--            &lt;!&ndash; Лоадер &ndash;&gt;-->
+<!--            <div id="loading" class="text-center py-5" style="display: none;">-->
+<!--                <div class="loader-premium"></div>-->
+<!--                <p class="mt-3 text-muted">Загрузка заявок...</p>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Контейнер заявок &ndash;&gt;-->
+<!--            <div id="requestsContainer"></div>-->
+
+<!--            &lt;!&ndash; Пагинация &ndash;&gt;-->
+<!--            <div id="pagination" class="mt-4"></div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>-->
+<!--    <script>-->
+<!--        AOS.init({ once: true, offset: 100, duration: 800 });-->
+
+<!--        window.addEventListener('scroll', function() {-->
+<!--            const navbar = document.querySelector('.navbar');-->
+<!--            if (window.scrollY > 50) navbar.classList.add('scrolled');-->
+<!--            else navbar.classList.remove('scrolled');-->
+<!--        });-->
+
+<!--        const API_BASE = '/api/v1';-->
+<!--        let refreshTimer = null;-->
+<!--        let currentPage = 1;-->
+<!--        let totalPages = 1;-->
+<!--        let perPage = 8;-->
+<!--        let currentStatus = 'all';-->
+<!--        let allRequestsCache = [];-->
+
+<!--        let stats = { all: 0, new: 0, in_progress: 0, diagnosed: 0, closed: 0 };-->
+
+<!--        function getToken() { return localStorage.getItem('access_token'); }-->
+<!--        function getRefreshToken() { return localStorage.getItem('refresh_token'); }-->
+
+<!--        function logout() {-->
+<!--            if (refreshTimer) clearInterval(refreshTimer);-->
+<!--            localStorage.clear();-->
+<!--            window.location.href = '/';-->
+<!--        }-->
+
+<!--        async function refreshToken() {-->
+<!--            const refreshToken = getRefreshToken();-->
+<!--            if (!refreshToken) return false;-->
+<!--            try {-->
+<!--                const response = await fetch(`${API_BASE}/auth/refresh`, {-->
+<!--                    method: 'POST',-->
+<!--                    headers: { 'Authorization': `Bearer ${refreshToken}` }-->
+<!--                });-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    localStorage.setItem('access_token', data.access_token);-->
+<!--                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);-->
+<!--                    return true;-->
+<!--                } else { logout(); return false; }-->
+<!--            } catch (error) { return false; }-->
+<!--        }-->
+
+<!--        async function fetchWithAuth(url, options = {}) {-->
+<!--            let token = getToken();-->
+<!--            let response = await fetch(url, {-->
+<!--                ...options,-->
+<!--                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }-->
+<!--            });-->
+<!--            if (response.status === 401) {-->
+<!--                const refreshed = await refreshToken();-->
+<!--                if (refreshed) {-->
+<!--                    const newToken = getToken();-->
+<!--                    response = await fetch(url, {-->
+<!--                        ...options,-->
+<!--                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }-->
+<!--                    });-->
+<!--                }-->
+<!--            }-->
+<!--            return response;-->
+<!--        }-->
+
+<!--        function startRefreshTimer() {-->
+<!--            if (refreshTimer) clearInterval(refreshTimer);-->
+<!--            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);-->
+<!--        }-->
+
+<!--        function getStatusClass(status) {-->
+<!--            const map = {-->
+<!--                'new': 'status-new-premium',-->
+<!--                'proposals_received': 'status-proposals-premium',-->
+<!--                'expert_selected': 'status-expert-premium',-->
+<!--                'in_progress': 'status-progress-premium',-->
+<!--                'diagnosed': 'status-diagnosed-premium',-->
+<!--                'closed': 'status-closed-premium'-->
+<!--            };-->
+<!--            return map[status] || 'status-new-premium';-->
+<!--        }-->
+
+<!--        function getStatusText(status) {-->
+<!--            const map = {-->
+<!--                'new': 'Новая',-->
+<!--                'proposals_received': 'Есть отклики',-->
+<!--                'expert_selected': 'Эксперт выбран',-->
+<!--                'in_progress': 'В работе',-->
+<!--                'diagnosed': 'Диагноз поставлен',-->
+<!--                'closed': 'Закрыта'-->
+<!--            };-->
+<!--            return map[status] || status;-->
+<!--        }-->
+
+<!--        function escapeHtml(text) {-->
+<!--            if (!text) return '';-->
+<!--            const div = document.createElement('div');-->
+<!--            div.textContent = text;-->
+<!--            return div.innerHTML;-->
+<!--        }-->
+
+<!--        function formatDate(dateString) {-->
+<!--            if (!dateString) return 'неизвестно';-->
+<!--            const date = new Date(dateString);-->
+<!--            const now = new Date();-->
+<!--            const diffDays = Math.floor((now - date) / 86400000);-->
+<!--            if (diffDays === 0) return 'сегодня';-->
+<!--            if (diffDays === 1) return 'вчера';-->
+<!--            if (diffDays < 7) return `${diffDays} дн назад`;-->
+<!--            if (diffDays < 30) return `${Math.floor(diffDays / 7)} нед назад`;-->
+<!--            return date.toLocaleDateString('ru-RU');-->
+<!--        }-->
+
+<!--        async function getMainPhotoUrl(photos) {-->
+<!--            if (!photos || photos.length === 0) return null;-->
+<!--            const mainPhoto = photos.find(p => p.is_main === true);-->
+<!--            const photo = mainPhoto || photos[0];-->
+<!--            let photoUrl = photo.url || photo.public_url || photo.original_url || photo.s3_url;-->
+<!--            if (photoUrl && photoUrl.startsWith('s3://')) return null;-->
+<!--            return photoUrl;-->
+<!--        }-->
+
+<!--        function renderRequestCard(req) {-->
+<!--            const description = req.description || 'Описание отсутствует';-->
+<!--            const shortDescription = description.length > 120 ? description.substring(0, 120) + '...' : description;-->
+<!--            const createdDate = formatDate(req.created_at);-->
+<!--            const photos = req.photos || [];-->
+<!--            const mainPhotoUrl = photos.find(p => p.is_main)?.url || photos[0]?.url || null;-->
+
+<!--            let imageHtml = '';-->
+<!--            if (mainPhotoUrl && !mainPhotoUrl.startsWith('s3://')) {-->
+<!--                imageHtml = `<img src="${mainPhotoUrl}" alt="Фото растения" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23e8f5e9\'/%3E%3Ctext x=\'50\' y=\'55\' text-anchor=\'middle\' fill=\'%234CAF50\' font-size=\'14\'%3E🌿%3C/text%3E%3C/svg%3E'">`;-->
+<!--            } else {-->
+<!--                imageHtml = `-->
+<!--                    <div class="no-image-premium">-->
+<!--                        <i class="fas fa-leaf fa-3x mb-2"></i>-->
+<!--                        <small>Нет фото</small>-->
+<!--                    </div>-->
+<!--                `;-->
+<!--            }-->
+
+<!--            return `-->
+<!--                <div class="request-card-premium" data-aos="fade-up" data-aos-duration="600">-->
+<!--                    <div class="request-image-premium">-->
+<!--                        ${imageHtml}-->
+<!--                    </div>-->
+<!--                    <div class="request-content-premium">-->
+<!--                        <div class="request-header-premium">-->
+<!--                            <div>-->
+<!--                                <div class="request-title-premium">Заявка #${req.id}</div>-->
+<!--                                <div class="request-meta-premium">-->
+<!--                                    <i class="far fa-calendar-alt me-1"></i>${createdDate}-->
+<!--                                    ${req.photos_count ? `<i class="fas fa-camera ms-3 me-1"></i>${req.photos_count} фото` : ''}-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <span class="status-badge-premium ${getStatusClass(req.status)}">-->
+<!--                                ${getStatusText(req.status)}-->
+<!--                            </span>-->
+
+<!--                        </div>-->
+<!--                        <div class="request-description-premium">-->
+<!--                            ${escapeHtml(shortDescription)}-->
+<!--                        </div>-->
+<!--                        <div class="request-footer-premium">-->
+<!--                            <a href="/requests/${req.id}" class="btn btn-premium btn-sm-premium">-->
+<!--                                <i class="fas fa-eye me-1"></i>Подробнее-->
+<!--                            </a>-->
+<!--                            ${req.status === 'new' ? `-->
+<!--                                <button class="btn btn-premium-outline btn-sm-premium" onclick="deleteRequest(${req.id})">-->
+<!--                                    <i class="fas fa-trash me-1"></i>Удалить-->
+<!--                                </button>-->
+<!--                            ` : ''}-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            `;-->
+<!--        }-->
+
+<!--        function updateStatistics(requests) {-->
+<!--            stats.all = requests.length;-->
+<!--            stats.new = requests.filter(r => r.status === 'new').length;-->
+<!--            stats.in_progress = requests.filter(r => r.status === 'in_progress' || r.status === 'expert_selected').length;-->
+<!--            stats.diagnosed = requests.filter(r => r.status === 'diagnosed').length;-->
+<!--            stats.closed = requests.filter(r => r.status === 'closed').length;-->
+
+<!--            document.getElementById('countAll').textContent = stats.all;-->
+<!--            document.getElementById('countNew').textContent = stats.new;-->
+<!--            document.getElementById('countProgress').textContent = stats.in_progress;-->
+<!--            document.getElementById('countDiagnosed').textContent = stats.diagnosed;-->
+<!--            document.getElementById('countCompleted').textContent = stats.closed;-->
+<!--        }-->
+
+<!--        function getFilteredRequests() {-->
+<!--            if (currentStatus === 'all') return allRequestsCache;-->
+<!--            if (currentStatus === 'new') return allRequestsCache.filter(r => r.status === 'new');-->
+<!--            if (currentStatus === 'in_progress') return allRequestsCache.filter(r => r.status === 'in_progress' || r.status === 'expert_selected');-->
+<!--            if (currentStatus === 'diagnosed') return allRequestsCache.filter(r => r.status === 'diagnosed');-->
+<!--            if (currentStatus === 'closed') return allRequestsCache.filter(r => r.status === 'closed');-->
+<!--            return allRequestsCache;-->
+<!--        }-->
+
+<!--        function renderPagination() {-->
+<!--            if (totalPages <= 1) {-->
+<!--                document.getElementById('pagination').innerHTML = '';-->
+<!--                return;-->
+<!--            }-->
+
+<!--            let html = '<div class="pagination-premium">';-->
+
+<!--            html += `<div class="page-item-premium ${currentPage === 1 ? 'disabled' : ''}">-->
+<!--                <a class="page-link-premium" href="#" onclick="changePage(${currentPage - 1}); return false;">-->
+<!--                    <i class="fas fa-chevron-left"></i>-->
+<!--                </a>-->
+<!--            </div>`;-->
+
+<!--            let startPage = Math.max(1, currentPage - 2);-->
+<!--            let endPage = Math.min(totalPages, currentPage + 2);-->
+
+<!--            if (startPage > 1) {-->
+<!--                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(1); return false;">1</a></div>`;-->
+<!--                if (startPage > 2) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;-->
+<!--            }-->
+
+<!--            for (let i = startPage; i <= endPage; i++) {-->
+<!--                html += `<div class="page-item-premium ${i === currentPage ? 'active' : ''}">-->
+<!--                    <a class="page-link-premium" href="#" onclick="changePage(${i}); return false;">${i}</a>-->
+<!--                </div>`;-->
+<!--            }-->
+
+<!--            if (endPage < totalPages) {-->
+<!--                if (endPage < totalPages - 1) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;-->
+<!--                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(${totalPages}); return false;">${totalPages}</a></div>`;-->
+<!--            }-->
+
+<!--            html += `<div class="page-item-premium ${currentPage === totalPages ? 'disabled' : ''}">-->
+<!--                <a class="page-link-premium" href="#" onclick="changePage(${currentPage + 1}); return false;">-->
+<!--                    <i class="fas fa-chevron-right"></i>-->
+<!--                </a>-->
+<!--            </div>`;-->
+<!--            html += '</div>';-->
+<!--            document.getElementById('pagination').innerHTML = html;-->
+<!--        }-->
+
+<!--        function renderRequestsPage() {-->
+<!--            const container = document.getElementById('requestsContainer');-->
+<!--            const filteredRequests = getFilteredRequests();-->
+<!--            const total = filteredRequests.length;-->
+<!--            totalPages = Math.ceil(total / perPage);-->
+<!--            if (totalPages === 0) totalPages = 1;-->
+<!--            if (currentPage > totalPages) currentPage = 1;-->
+
+<!--            const start = (currentPage - 1) * perPage;-->
+<!--            const end = start + perPage;-->
+<!--            const pageRequests = filteredRequests.slice(start, end);-->
+
+<!--            if (pageRequests.length === 0) {-->
+<!--                const showCreateButton = (currentStatus === 'all' || currentStatus === 'new');-->
+<!--                container.innerHTML = `-->
+<!--                    <div class="text-center py-5" style="background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 32px;">-->
+<!--                        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>-->
+<!--                        <h4 class="text-muted">Нет заявок</h4>-->
+<!--                        <p class="text-muted">В этой категории пока нет заявок</p>-->
+<!--                        ${showCreateButton ? `-->
+<!--                            <a href="/create-request" class="btn btn-premium mt-3">-->
+<!--                                <i class="fas fa-plus-circle me-2"></i>Создать заявку-->
+<!--                            </a>-->
+<!--                        ` : ''}-->
+<!--                    </div>-->
+<!--                `;-->
+<!--                document.getElementById('pagination').innerHTML = '';-->
+<!--                return;-->
+<!--            }-->
+
+<!--            container.innerHTML = pageRequests.map(req => renderRequestCard(req)).join('');-->
+<!--            renderPagination();-->
+
+<!--            if (typeof AOS !== 'undefined') AOS.refresh();-->
+<!--        }-->
+
+<!--        async function loadAllRequests() {-->
+<!--            const loading = document.getElementById('loading');-->
+<!--            const container = document.getElementById('requestsContainer');-->
+<!--            loading.style.display = 'block';-->
+
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/user/requests?page=1&per_page=100`);-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    allRequestsCache = data.items || [];-->
+<!--                    updateStatistics(allRequestsCache);-->
+<!--                    currentPage = 1;-->
+<!--                    renderRequestsPage();-->
+<!--                } else {-->
+<!--                    container.innerHTML = `<div class="alert alert-danger-premium">Ошибка загрузки заявок</div>`;-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                console.error('Error loading requests:', error);-->
+<!--                container.innerHTML = `<div class="alert alert-danger-premium">Ошибка соединения с сервером</div>`;-->
+<!--            } finally {-->
+<!--                loading.style.display = 'none';-->
+<!--            }-->
+<!--        }-->
+
+<!--        function changePage(page) {-->
+<!--            if (page < 1 || page > totalPages) return;-->
+<!--            currentPage = page;-->
+<!--            renderRequestsPage();-->
+<!--            window.scrollTo({ top: 0, behavior: 'smooth' });-->
+<!--        }-->
+
+<!--        function switchStatus(status) {-->
+<!--            currentStatus = status;-->
+<!--            currentPage = 1;-->
+<!--            document.querySelectorAll('.nav-link-premium').forEach(link => link.classList.remove('active'));-->
+<!--            document.querySelector(`[data-status="${status}"]`).classList.add('active');-->
+<!--            renderRequestsPage();-->
+<!--        }-->
+
+<!--        async function deleteRequest(requestId) {-->
+<!--            if (!confirm('Вы уверены, что хотите удалить эту заявку?')) return;-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/user/requests/delete/${requestId}`, { method: 'DELETE' });-->
+<!--                if (response.ok) {-->
+<!--                    showAlert('✓ Заявка удалена', 'success');-->
+<!--                    loadAllRequests();-->
+<!--                } else {-->
+<!--                    showAlert('✗ Ошибка удаления', 'error');-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                showAlert('✗ Ошибка соединения', 'error');-->
+<!--            }-->
+<!--        }-->
+
+<!--        function showAlert(message, type = 'success') {-->
+<!--            const alertDiv = document.createElement('div');-->
+<!--            alertDiv.className = `alert-premium ${type === 'success' ? 'alert-success-premium' : 'alert-danger-premium'}`;-->
+<!--            alertDiv.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>${message}`;-->
+<!--            document.body.appendChild(alertDiv);-->
+<!--            setTimeout(() => alertDiv.remove(), 3000);-->
+<!--        }-->
+
+<!--        async function loadUserInfo() {-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);-->
+<!--                if (response.ok) {-->
+<!--                    const user = await response.json();-->
+<!--                    document.getElementById('userName').textContent = user.username;-->
+<!--                }-->
+<!--            } catch (error) {}-->
+<!--        }-->
+
+<!--        if (!getToken()) { window.location.href = '/'; }-->
+<!--        else { startRefreshTimer(); loadUserInfo(); loadAllRequests(); }-->
+<!--    </script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective for Plants — Мои заявки</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06130f;--ink2:#0b221b;--deep:#10312532;--leaf:#4aa675;--mint:#cfe8d6;--gold:#d8b878;--gold2:#a9884d;--bone:#f4f1ea;--paper:#ebe7dc;--tx:#14231d;--mu:#667269;--hair:rgba(216,184,120,.28);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.015em;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section{padding:120px 0;scroll-margin-top:60px}
+.sh{max-width:620px;margin-bottom:56px}
+.sh h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.sh p{color:var(--mu);margin:16px 0 0}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:22px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.72);backdrop-filter:blur(18px) saturate(1.4);padding:12px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:500 1.55rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.brand i{color:var(--gold);font-size:1.05rem}
+.menu{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+.menu a.l{opacity:.75;font-size:.9rem;font-weight:400;transition:.25s}.menu a.l:hover{opacity:1;color:var(--gold)}
+.menu a.l i{margin-right:7px;color:var(--gold);opacity:.8}
+.menu a.adm{color:#f0a9a0;opacity:1}
+.menu .dropdown-toggle,.menu button{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:#0b221b;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(216,184,120,.12);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+.btn-x{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:999px;font-weight:500;font-size:.95rem;border:1px solid transparent;transition:.35s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.btn-p{background:linear-gradient(135deg,#ecd3a0,var(--gold) 50%,var(--gold2));color:#1a1407;box-shadow:0 10px 30px -10px rgba(216,184,120,.55)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 18px 36px -10px rgba(216,184,120,.7);color:#1a1407}
+.btn-o{border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.btn-lg{padding:16px 36px}
+
+
+
+/* ---- page header ---- */
+.hero{background:radial-gradient(760px 560px at 78% 40%,rgba(52,140,98,.38) 0,transparent 70%),radial-gradient(500px 400px at 8% 100%,rgba(216,184,120,.08) 0,transparent 70%),var(--ink);color:#fff;padding-top:120px;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.menu a.l.act{color:var(--gold);opacity:1}
+.ph{padding:150px 0 90px}
+.ph .pg{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;position:relative}
+.ph h1{font-size:clamp(3rem,6vw,5.2rem);font-weight:400;margin-bottom:22px;letter-spacing:-.025em}
+.ph h1 em{font-style:italic;color:var(--gold)}
+.ph .lead{color:#b9cfc3;max-width:26em;margin:0 0 36px;font-size:1.08rem;font-weight:300}
+
+/* 3D dossier rail: status counters as a row of case folders in perspective */
+.stk{perspective:1300px;display:grid;place-items:center;min-height:300px}
+.stk-in{display:flex;gap:18px;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-26deg);transition:transform .35s ease-out}
+.fc{--z:0px;width:172px;height:228px;border-radius:20px;border:1px solid var(--hair);background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.015));backdrop-filter:blur(8px);padding:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;color:#fff;cursor:pointer;transform:translateZ(var(--z));box-shadow:0 40px 50px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);animation:drift 7s ease-in-out infinite;transition:border-color .3s,background .3s;font-family:inherit}
+.fc:nth-child(2){--z:42px;animation-delay:-2.3s}
+.fc:nth-child(3){--z:84px;animation-delay:-4.6s;border-color:rgba(216,184,120,.6);background:linear-gradient(155deg,rgba(216,184,120,.22),rgba(216,184,120,.03))}
+.fc:hover{border-color:var(--gold)}
+.fc i{color:var(--gold);font-size:1.1rem}
+.fc strong{display:block;font:400 3.6rem/1 var(--serif)}
+.fc span{font-size:.84rem;color:#a9c3b4}
+@keyframes drift{0%,100%{transform:translateZ(var(--z)) translateY(0)}50%{transform:translateZ(var(--z)) translateY(-9px)}}
+
+/* ---- list ---- */
+main{padding:0 0 120px}
+#list{scroll-margin-top:60px}
+.tabs-premium{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;position:sticky;top:60px;z-index:20;background:rgba(244,241,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,35,29,.14);scrollbar-width:none}
+.tabs-premium::-webkit-scrollbar{display:none}
+.nav-link-premium{background:none;border:0;padding:20px 18px;font:400 .95rem 'Onest',sans-serif;color:var(--mu);position:relative;white-space:nowrap;cursor:pointer;transition:color .25s}
+.nav-link-premium i{color:var(--gold2);margin-right:6px}
+.nav-link-premium:hover{color:var(--tx)}
+.nav-link-premium.active{color:var(--tx);font-weight:500}
+.nav-link-premium.active::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--gold2)}
+.tab-badge{margin-left:8px;font-size:.72rem;padding:2px 9px;border-radius:99px;background:rgba(20,35,29,.07)}
+.active .tab-badge{background:rgba(216,184,120,.38)}
+#loading{padding:56px 0}
+.loader-premium{width:44px;height:44px;border-radius:50%;border:2px solid rgba(169,136,77,.25);border-top-color:var(--gold2);animation:spin .9s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+#requestsContainer{display:grid;gap:18px;padding-top:36px}
+
+.request-card-premium{display:grid;grid-template-columns:250px 1fr;background:#fbf9f4;border:1px solid rgba(20,35,29,.12);border-radius:22px;overflow:hidden;transition:.4s cubic-bezier(.2,.7,.2,1);animation:rise .6s both}
+.request-card-premium:nth-child(2){animation-delay:.06s}.request-card-premium:nth-child(3){animation-delay:.12s}.request-card-premium:nth-child(4){animation-delay:.18s}.request-card-premium:nth-child(n+5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.request-card-premium:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 34px 50px -30px rgba(20,35,29,.4)}
+.request-image-premium{position:relative;background:var(--paper);min-height:200px;overflow:hidden}
+.request-image-premium img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.request-card-premium:hover .request-image-premium img{transform:scale(1.06)}
+.no-image-premium{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold2)}
+.no-image-premium small{font-size:.8rem;color:var(--mu)}
+.request-content-premium{padding:26px 32px;display:flex;flex-direction:column;gap:14px}
+.request-header-premium{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.request-title-premium{font:500 2rem/1.1 var(--serif)}
+.request-meta-premium{font-size:.85rem;color:var(--mu);margin-top:6px}
+.request-meta-premium i{color:var(--gold2)}
+.request-description-premium{color:#3b4a43;font-size:.97rem;flex:1}
+.request-footer-premium{display:flex;gap:10px;flex-wrap:wrap}
+
+.status-badge-premium{white-space:nowrap;font-size:.78rem;font-weight:500;padding:6px 14px;border-radius:99px;border:1px solid transparent}
+.status-new-premium{background:rgba(216,184,120,.2);color:#7d5f22;border-color:rgba(169,136,77,.4)}
+.status-proposals-premium{background:#e4edf2;color:#2f5d75}
+.status-expert-premium{background:#e8e6f2;color:#4a4580}
+.status-progress-premium{background:rgba(74,166,117,.16);color:#22694a}
+.status-diagnosed-premium{background:var(--ink);color:var(--mint);border-color:var(--gold2)}
+.status-closed-premium{background:#e7e5dc;color:#6b6f68}
+
+.btn.btn-premium,.btn.btn-premium-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font:500 .95rem 'Onest',sans-serif;transition:.35s cubic-bezier(.2,.7,.2,1)}
+.btn.btn-premium{border:1px solid transparent;background:linear-gradient(135deg,#ecd3a0,var(--gold) 50%,var(--gold2));color:#1a1407;box-shadow:0 10px 30px -12px rgba(216,184,120,.6)}
+.btn.btn-premium:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(216,184,120,.8);color:#1a1407}
+.btn.btn-premium-outline{background:none;border:1px solid rgba(20,35,29,.28);color:var(--tx)}
+.btn.btn-premium-outline:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn.btn-sm-premium{padding:9px 20px;font-size:.88rem}
+.btn.btn-lg-premium{padding:16px 36px}
+
+.empty-state{background:#fbf9f4;border:1px dashed rgba(169,136,77,.55);border-radius:22px;padding:72px 24px!important}
+.empty-state i{color:var(--gold)!important}
+.empty-state h4{font:500 2.1rem var(--serif);color:var(--tx)!important}
+.empty-state .text-muted{color:var(--mu)!important}
+.alert.alert-danger-premium{background:#f6e2de;color:#86291c;border:0;border-radius:14px}
+
+.pagination-premium{display:flex;justify-content:center;gap:8px;margin-top:40px}
+.page-link-premium{display:grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:50%;border:1px solid rgba(20,35,29,.18);font:500 1.15rem var(--serif);color:var(--tx);transition:.25s}
+.page-link-premium:hover{border-color:var(--gold2);color:var(--gold2)}
+.page-item-premium.active .page-link-premium{background:var(--ink);border-color:var(--ink);color:var(--gold)}
+.page-item-premium.disabled{opacity:.35;pointer-events:none}
+
+.alert-premium{position:fixed;top:88px;left:50%;transform:translateX(-50%);z-index:1100;padding:14px 28px;border-radius:999px;background:var(--ink);border:1px solid var(--hair);color:#fff;font-weight:400;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);animation:slideDown .3s ease}
+.alert-success-premium i{color:#5ee6a0}.alert-danger-premium i{color:#f0a9a0}
+@keyframes slideDown{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.96);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:24px}
+  .menu.open{display:flex}
+}
+@media(max-width:900px){
+  .ph{padding:120px 0 56px}
+  .ph .pg{grid-template-columns:1fr;gap:20px}
+  .stk{min-height:230px}
+  .fc{width:112px;height:160px;padding:14px;border-radius:16px}
+  .fc strong{font-size:2.5rem}.fc span{font-size:.74rem}
+  .stk-in{gap:10px}
+  .request-card-premium{grid-template-columns:1fr}
+  .request-image-premium{min-height:190px}
+  .request-content-premium{padding:22px}
+  .request-header-premium{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/dashboard"><i class="fas fa-leaf"></i>Detective for Plants</a>
+    <button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="menu" id="menu">
+      <li><a class="l" href="/satellite"><i class="fa-solid fa-globe"></i>Карта</a></li>
+      <li><a class="l" href="/experts"><i class="fa-solid fa-user-doctor"></i>Наши эксперты</a></li>
+      <li><a class="l act" href="/my-requests"><i class="fas fa-clipboard-list"></i>Мои заявки</a></li>
+      <li><a class="l" href="/create-request"><i class="fas fa-plus-circle"></i>Создать заявку</a></li>
+      <li><a class="l" href="/payments"><i class="fas fa-credit-card"></i>Платежи</a></li>
+      <li class="dropdown">
+        <a class="l dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"><i class="fas fa-user-circle"></i><span id="userName">Пользователь</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Профиль</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph hero">
+  <div class="wrap pg">
+    <div>
+      <h1>Мои <em>заявки</em></h1>
+      <p class="lead">Все обращения к экспертам и ход диагностики вашего растения — в одном месте</p>
+      <a href="/create-request" class="btn btn-premium btn-lg-premium"><i class="fas fa-plus-circle"></i>Создать заявку</a>
+    </div>
+    <div class="stk" id="stk">
+      <div class="stk-in">
+        <button type="button" class="fc" data-go="new"><i class="fas fa-inbox"></i><div><strong id="dsNew">0</strong><span>Новые</span></div></button>
+        <button type="button" class="fc" data-go="in_progress"><i class="fas fa-spinner"></i><div><strong id="dsProg">0</strong><span>В работе</span></div></button>
+        <button type="button" class="fc" data-go="diagnosed"><i class="fas fa-stethoscope"></i><div><strong id="dsDiag">0</strong><span>Диагноз</span></div></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="list">
+    <ul class="tabs-premium" id="statusTabs">
+      <li><button class="nav-link-premium active" data-status="all" onclick="switchStatus('all')"><i class="fas fa-list"></i>Все<span class="tab-badge" id="countAll">0</span></button></li>
+      <li><button class="nav-link-premium" data-status="new" onclick="switchStatus('new')"><i class="fas fa-plus-circle"></i>Новые<span class="tab-badge" id="countNew">0</span></button></li>
+      <li><button class="nav-link-premium" data-status="in_progress" onclick="switchStatus('in_progress')"><i class="fas fa-spinner"></i>В работе<span class="tab-badge" id="countProgress">0</span></button></li>
+      <li><button class="nav-link-premium" data-status="diagnosed" onclick="switchStatus('diagnosed')"><i class="fas fa-stethoscope"></i>Диагноз<span class="tab-badge" id="countDiagnosed">0</span></button></li>
+      <li><button class="nav-link-premium" data-status="closed" onclick="switchStatus('closed')"><i class="fas fa-check-circle"></i>Завершённые<span class="tab-badge" id="countCompleted">0</span></button></li>
+    </ul>
+
+    <div id="loading" class="text-center" style="display: none;">
+      <div class="loader-premium"></div>
+      <p class="mt-3 text-muted">Загрузка заявок...</p>
+    </div>
+
+    <div id="requestsContainer"></div>
+    <div id="pagination"></div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- навигация ---------- */
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
+
+/* ---------- логика страницы (без изменений) ---------- */
+const API_BASE = '/api/v1';
+        let refreshTimer = null;
+        let currentPage = 1;
+        let totalPages = 1;
+        let perPage = 8;
+        let currentStatus = 'all';
+        let allRequestsCache = [];
+
+        let stats = { all: 0, new: 0, in_progress: 0, diagnosed: 0, closed: 0 };
+
+        function getToken() { return localStorage.getItem('access_token'); }
+        function getRefreshToken() { return localStorage.getItem('refresh_token'); }
+
+        function logout() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            localStorage.clear();
+            window.location.href = '/';
+        }
+
+        async function refreshToken() {
+            const refreshToken = getRefreshToken();
+            if (!refreshToken) return false;
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${refreshToken}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access_token);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    return true;
+                } else { logout(); return false; }
+            } catch (error) { return false; }
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            let token = getToken();
+            let response = await fetch(url, {
+                ...options,
+                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }
+            });
+            if (response.status === 401) {
+                const refreshed = await refreshToken();
+                if (refreshed) {
+                    const newToken = getToken();
+                    response = await fetch(url, {
+                        ...options,
+                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }
+                    });
+                }
+            }
+            return response;
+        }
+
+        function startRefreshTimer() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);
+        }
+
+        function getStatusClass(status) {
+            const map = {
+                'new': 'status-new-premium',
+                'proposals_received': 'status-proposals-premium',
+                'expert_selected': 'status-expert-premium',
+                'in_progress': 'status-progress-premium',
+                'diagnosed': 'status-diagnosed-premium',
+                'closed': 'status-closed-premium'
+            };
+            return map[status] || 'status-new-premium';
+        }
+
+        function getStatusText(status) {
+            const map = {
+                'new': 'Новая',
+                'proposals_received': 'Есть отклики',
+                'expert_selected': 'Эксперт выбран',
+                'in_progress': 'В работе',
+                'diagnosed': 'Диагноз поставлен',
+                'closed': 'Закрыта'
+            };
+            return map[status] || status;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'неизвестно';
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.floor((now - date) / 86400000);
+            if (diffDays === 0) return 'сегодня';
+            if (diffDays === 1) return 'вчера';
+            if (diffDays < 7) return `${diffDays} дн назад`;
+            if (diffDays < 30) return `${Math.floor(diffDays / 7)} нед назад`;
+            return date.toLocaleDateString('ru-RU');
+        }
+
+        async function getMainPhotoUrl(photos) {
+            if (!photos || photos.length === 0) return null;
+            const mainPhoto = photos.find(p => p.is_main === true);
+            const photo = mainPhoto || photos[0];
+            let photoUrl = photo.url || photo.public_url || photo.original_url || photo.s3_url;
+            if (photoUrl && photoUrl.startsWith('s3://')) return null;
+            return photoUrl;
+        }
+
+        function renderRequestCard(req) {
+            const description = req.description || 'Описание отсутствует';
+            const shortDescription = description.length > 120 ? description.substring(0, 120) + '...' : description;
+            const createdDate = formatDate(req.created_at);
+            const photos = req.photos || [];
+            const mainPhotoUrl = photos.find(p => p.is_main)?.url || photos[0]?.url || null;
+
+            let imageHtml = '';
+            if (mainPhotoUrl && !mainPhotoUrl.startsWith('s3://')) {
+                imageHtml = `<img src="${mainPhotoUrl}" alt="Фото растения" onerror="this.onerror=null;this.style.display='none'">`;
+            } else {
+                imageHtml = `
+                    <div class="no-image-premium">
+                        <i class="fas fa-camera fa-2x mb-1"></i>
+                        <small>Нет фото</small>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="request-card-premium">
+                    <div class="request-image-premium">
+                        ${imageHtml}
+                    </div>
+                    <div class="request-content-premium">
+                        <div class="request-header-premium">
+                            <div>
+                                <div class="request-title-premium">Заявка #${req.id}</div>
+                                <div class="request-meta-premium">
+                                    <i class="far fa-calendar-alt me-1"></i>${createdDate}
+                                    ${req.photos_count ? `<i class="fas fa-camera ms-3 me-1"></i>${req.photos_count} фото` : ''}
+                                </div>
+                            </div>
+                            <span class="status-badge-premium ${getStatusClass(req.status)}">
+                                ${getStatusText(req.status)}
+                            </span>
+
+                        </div>
+                        <div class="request-description-premium">
+                            ${escapeHtml(shortDescription)}
+                        </div>
+                        <div class="request-footer-premium">
+                            <a href="/requests/${req.id}" class="btn btn-premium btn-sm-premium">
+                                <i class="fas fa-eye me-1"></i>Подробнее
+                            </a>
+                            ${req.status === 'new' ? `
+                                <button class="btn btn-premium-outline btn-sm-premium" onclick="deleteRequest(${req.id})">
+                                    <i class="fas fa-trash me-1"></i>Удалить
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateStatistics(requests) {
+            stats.all = requests.length;
+            stats.new = requests.filter(r => r.status === 'new').length;
+            stats.in_progress = requests.filter(r => r.status === 'in_progress' || r.status === 'expert_selected').length;
+            stats.diagnosed = requests.filter(r => r.status === 'diagnosed').length;
+            stats.closed = requests.filter(r => r.status === 'closed').length;
+
+            document.getElementById('countAll').textContent = stats.all;
+            document.getElementById('countNew').textContent = stats.new;
+            document.getElementById('countProgress').textContent = stats.in_progress;
+            document.getElementById('countDiagnosed').textContent = stats.diagnosed;
+            document.getElementById('countCompleted').textContent = stats.closed;
+            document.getElementById('dsNew').textContent = stats.new;
+            document.getElementById('dsProg').textContent = stats.in_progress;
+            document.getElementById('dsDiag').textContent = stats.diagnosed;
+        }
+
+        function getFilteredRequests() {
+            if (currentStatus === 'all') return allRequestsCache;
+            if (currentStatus === 'new') return allRequestsCache.filter(r => r.status === 'new');
+            if (currentStatus === 'in_progress') return allRequestsCache.filter(r => r.status === 'in_progress' || r.status === 'expert_selected');
+            if (currentStatus === 'diagnosed') return allRequestsCache.filter(r => r.status === 'diagnosed');
+            if (currentStatus === 'closed') return allRequestsCache.filter(r => r.status === 'closed');
+            return allRequestsCache;
+        }
+
+        function renderPagination() {
+            if (totalPages <= 1) {
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            let html = '<div class="pagination-premium">';
+
+            html += `<div class="page-item-premium ${currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link-premium" href="#" onclick="changePage(${currentPage - 1}); return false;">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            </div>`;
+
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+
+            if (startPage > 1) {
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(1); return false;">1</a></div>`;
+                if (startPage > 2) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<div class="page-item-premium ${i === currentPage ? 'active' : ''}">
+                    <a class="page-link-premium" href="#" onclick="changePage(${i}); return false;">${i}</a>
+                </div>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changePage(${totalPages}); return false;">${totalPages}</a></div>`;
+            }
+
+            html += `<div class="page-item-premium ${currentPage === totalPages ? 'disabled' : ''}">
+                <a class="page-link-premium" href="#" onclick="changePage(${currentPage + 1}); return false;">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>`;
+            html += '</div>';
+            document.getElementById('pagination').innerHTML = html;
+        }
+
+        function renderRequestsPage() {
+            const container = document.getElementById('requestsContainer');
+            const filteredRequests = getFilteredRequests();
+            const total = filteredRequests.length;
+            totalPages = Math.ceil(total / perPage);
+            if (totalPages === 0) totalPages = 1;
+            if (currentPage > totalPages) currentPage = 1;
+
+            const start = (currentPage - 1) * perPage;
+            const end = start + perPage;
+            const pageRequests = filteredRequests.slice(start, end);
+
+            if (pageRequests.length === 0) {
+                const showCreateButton = (currentStatus === 'all' || currentStatus === 'new');
+                container.innerHTML = `
+                    <div class="text-center py-5 empty-state">
+                        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                        <h4 class="text-muted">Нет заявок</h4>
+                        <p class="text-muted">В этой категории пока нет заявок</p>
+                        ${showCreateButton ? `
+                            <a href="/create-request" class="btn btn-premium mt-3">
+                                <i class="fas fa-plus-circle me-2"></i>Создать заявку
+                            </a>
+                        ` : ''}
+                    </div>
+                `;
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = pageRequests.map(req => renderRequestCard(req)).join('');
+            renderPagination();
+
+
+        }
+
+        async function loadAllRequests() {
+            const loading = document.getElementById('loading');
+            const container = document.getElementById('requestsContainer');
+            loading.style.display = 'block';
+
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/user/requests?page=1&per_page=100`);
+                if (response.ok) {
+                    const data = await response.json();
+                    allRequestsCache = data.items || [];
+                    updateStatistics(allRequestsCache);
+                    currentPage = 1;
+                    renderRequestsPage();
+                } else {
+                    container.innerHTML = `<div class="alert alert-danger-premium">Ошибка загрузки заявок</div>`;
+                }
+            } catch (error) {
+                console.error('Error loading requests:', error);
+                container.innerHTML = `<div class="alert alert-danger-premium">Ошибка соединения с сервером</div>`;
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function changePage(page) {
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderRequestsPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchStatus(status) {
+            currentStatus = status;
+            currentPage = 1;
+            document.querySelectorAll('.nav-link-premium').forEach(link => link.classList.remove('active'));
+            document.querySelector(`[data-status="${status}"]`).classList.add('active');
+            renderRequestsPage();
+        }
+
+        async function deleteRequest(requestId) {
+            if (!confirm('Вы уверены, что хотите удалить эту заявку?')) return;
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/user/requests/delete/${requestId}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showAlert('✓ Заявка удалена', 'success');
+                    loadAllRequests();
+                } else {
+                    showAlert('✗ Ошибка удаления', 'error');
+                }
+            } catch (error) {
+                showAlert('✗ Ошибка соединения', 'error');
+            }
+        }
+
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert-premium ${type === 'success' ? 'alert-success-premium' : 'alert-danger-premium'}`;
+            alertDiv.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>${message}`;
+            document.body.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+
+        async function loadUserInfo() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);
+                if (response.ok) {
+                    const user = await response.json();
+                    document.getElementById('userName').textContent = user.username;
+                }
+            } catch (error) {}
+        }
+
+        if (!getToken()) { window.location.href = '/'; }
+        else { startRefreshTimer(); loadUserInfo(); loadAllRequests(); }
+
+
+/* ---------- 3D-картотека: счётчики статусов ---------- */
+(function () {
+  const ph = document.querySelector('.ph'), rail = document.querySelector('.stk-in');
+  if (rail && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ph.addEventListener('pointermove', e => {
+      const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      rail.style.transform = 'rotateX(' + (10 - y * 12) + 'deg) rotateY(' + (-26 + x * 18) + 'deg)';
+    });
+  }
+  document.querySelectorAll('.fc[data-go]').forEach(b => b.addEventListener('click', () => {
+    switchStatus(b.dataset.go);
+    document.getElementById('list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+})();
+</script>
+</body>
+</html>

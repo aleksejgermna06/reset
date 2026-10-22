@@ -1,0 +1,1228 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Detective for Plants — Создать заявку</title>-->
+
+<!--    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">-->
+
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">-->
+<!--    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">-->
+<!--    <link rel="manifest" href="/manifest.webmanifest">-->
+<!--    <link rel="stylesheet" href="/static/css/offline-sync.css">-->
+
+<!--    <style>-->
+<!--        * {-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);-->
+<!--            min-height: 100vh;-->
+<!--            font-family: 'Inter', sans-serif;-->
+<!--            position: relative;-->
+<!--            overflow-x: hidden;-->
+<!--        }-->
+
+<!--        .particle {-->
+<!--            position: fixed;-->
+<!--            width: 6px;-->
+<!--            height: 6px;-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            border-radius: 50%;-->
+<!--            opacity: 0;-->
+<!--            animation: floatParticle 25s infinite ease-in-out;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        @keyframes floatParticle {-->
+<!--            0% {-->
+<!--                transform: translateY(100vh) translateX(0) rotate(0deg);-->
+<!--                opacity: 0;-->
+<!--            }-->
+<!--            10% { opacity: 0.5; }-->
+<!--            90% { opacity: 0.5; }-->
+<!--            100% {-->
+<!--                transform: translateY(-20vh) translateX(80px) rotate(360deg);-->
+<!--                opacity: 0;-->
+<!--            }-->
+<!--        }-->
+
+<!--        /* Премиум навбар */-->
+<!--        .navbar {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);-->
+<!--            padding: 18px 0;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        .navbar.scrolled {-->
+<!--            padding: 12px 0;-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);-->
+<!--        }-->
+
+<!--        .navbar-brand {-->
+<!--            font-size: 1.8rem;-->
+<!--            font-weight: 800;-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            -webkit-background-clip: text;-->
+<!--            -webkit-text-fill-color: transparent;-->
+<!--            background-clip: text;-->
+<!--            letter-spacing: -0.5px;-->
+<!--        }-->
+
+<!--        .nav-link {-->
+<!--            font-weight: 500;-->
+<!--            color: #1a1a2e !important;-->
+<!--            transition: all 0.3s;-->
+<!--            position: relative;-->
+<!--            margin: 0 6px;-->
+<!--        }-->
+
+<!--        .nav-link::after {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            bottom: -6px;-->
+<!--            left: 50%;-->
+<!--            width: 0;-->
+<!--            height: 2px;-->
+<!--            background: linear-gradient(90deg, #2e7d32, #43a047);-->
+<!--            transition: all 0.3s;-->
+<!--            transform: translateX(-50%);-->
+<!--            border-radius: 2px;-->
+<!--        }-->
+
+<!--        .nav-link:hover::after,-->
+<!--        .nav-link.active::after {-->
+<!--            width: 70%;-->
+<!--        }-->
+
+<!--        /* Премиум карточка формы */-->
+<!--        .form-card {-->
+<!--            background: rgba(255, 255, 255, 0.98);-->
+<!--            backdrop-filter: blur(20px);-->
+<!--            border-radius: 40px;-->
+<!--            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);-->
+<!--            overflow: hidden;-->
+<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
+<!--            transition: all 0.4s ease;-->
+<!--        }-->
+
+<!--        .form-card:hover {-->
+<!--            transform: translateY(-5px);-->
+<!--            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);-->
+<!--        }-->
+
+<!--        /* Премиум хедер формы */-->
+<!--        .form-header {-->
+<!--            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 50%, #66bb6a 100%);-->
+<!--            padding: 45px 30px;-->
+<!--            text-align: center;-->
+<!--            color: white;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--        }-->
+
+<!--        .form-header::before {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            top: -50%;-->
+<!--            right: -20%;-->
+<!--            width: 150%;-->
+<!--            height: 150%;-->
+<!--            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);-->
+<!--            transform: rotate(45deg);-->
+<!--            pointer-events: none;-->
+<!--        }-->
+
+<!--        .form-header i {-->
+<!--            font-size: 60px;-->
+<!--            margin-bottom: 20px;-->
+<!--            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));-->
+<!--            animation: float 3s ease-in-out infinite;-->
+<!--        }-->
+
+<!--        @keyframes float {-->
+<!--            0%, 100% { transform: translateY(0); }-->
+<!--            50% { transform: translateY(-8px); }-->
+<!--        }-->
+
+<!--        .form-header h2 {-->
+<!--            font-size: 32px;-->
+<!--            font-weight: 800;-->
+<!--            margin-bottom: 10px;-->
+<!--            letter-spacing: -0.5px;-->
+<!--        }-->
+
+<!--        /* Премиум тело формы */-->
+<!--        .form-body {-->
+<!--            padding: 45px;-->
+<!--        }-->
+
+<!--        /* Премиум поля формы */-->
+<!--        .form-group {-->
+<!--            margin-bottom: 32px;-->
+<!--        }-->
+
+<!--        .form-label-premium {-->
+<!--            font-weight: 600;-->
+<!--            margin-bottom: 10px;-->
+<!--            color: #1a1a2e;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            gap: 8px;-->
+<!--        }-->
+
+<!--        .form-label-premium i {-->
+<!--            color: #4CAF50;-->
+<!--        }-->
+
+<!--        .form-control-premium,-->
+<!--        .form-select-premium {-->
+<!--            border-radius: 20px;-->
+<!--            padding: 14px 20px;-->
+<!--            border: 2px solid #e8e8e8;-->
+<!--            transition: all 0.3s ease;-->
+<!--            font-size: 15px;-->
+<!--            background: #fafafa;-->
+<!--        }-->
+
+<!--        .form-control-premium:focus,-->
+<!--        .form-select-premium:focus {-->
+<!--            border-color: #4CAF50;-->
+<!--            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);-->
+<!--            outline: none;-->
+<!--            background: white;-->
+<!--        }-->
+
+<!--        textarea.form-control-premium {-->
+<!--            resize: vertical;-->
+<!--            min-height: 140px;-->
+<!--        }-->
+
+<!--        /* Премиум кнопки */-->
+<!--        .btn-premium {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            border: none;-->
+<!--            border-radius: 60px;-->
+<!--            padding: 14px 32px;-->
+<!--            font-weight: 600;-->
+<!--            color: white;-->
+<!--            transition: all 0.3s ease;-->
+<!--            position: relative;-->
+<!--            overflow: hidden;-->
+<!--        }-->
+
+<!--        .btn-premium::before {-->
+<!--            content: '';-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: -100%;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);-->
+<!--            transition: left 0.5s;-->
+<!--        }-->
+
+<!--        .btn-premium:hover::before {-->
+<!--            left: 100%;-->
+<!--        }-->
+
+<!--        .btn-premium:hover {-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);-->
+<!--        }-->
+
+<!--        .btn-premium-outline {-->
+<!--            border: 2px solid #4CAF50;-->
+<!--            border-radius: 60px;-->
+<!--            padding: 14px 32px;-->
+<!--            font-weight: 600;-->
+<!--            color: #2e7d32;-->
+<!--            background: white;-->
+<!--            transition: all 0.3s ease;-->
+<!--        }-->
+
+<!--        .btn-premium-outline:hover {-->
+<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
+<!--            color: white;-->
+<!--            transform: translateY(-3px);-->
+<!--            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);-->
+<!--        }-->
+
+<!--        /* Премиум алерт */-->
+<!--        .alert-premium {-->
+<!--            border-radius: 24px;-->
+<!--            padding: 16px 24px;-->
+<!--            border: none;-->
+<!--            font-weight: 500;-->
+<!--            animation: slideDown 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);-->
+<!--        }-->
+
+<!--        @keyframes slideDown {-->
+<!--            from {-->
+<!--                opacity: 0;-->
+<!--                transform: translateY(-20px) scale(0.95);-->
+<!--            }-->
+<!--            to {-->
+<!--                opacity: 1;-->
+<!--                transform: translateY(0) scale(1);-->
+<!--            }-->
+<!--        }-->
+
+<!--        .alert-success-premium {-->
+<!--            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);-->
+<!--            color: #2e7d32;-->
+<!--            border-left: 4px solid #4CAF50;-->
+<!--        }-->
+
+<!--        .alert-danger-premium {-->
+<!--            background: linear-gradient(135deg, #ffebee, #ffcdd2);-->
+<!--            color: #c62828;-->
+<!--            border-left: 4px solid #f44336;-->
+<!--        }-->
+
+<!--        .alert-info-premium {-->
+<!--            background: linear-gradient(135deg, #e3f2fd, #bbdef5);-->
+<!--            color: #1976D2;-->
+<!--            border-left: 4px solid #2196f3;-->
+<!--        }-->
+
+<!--        /* Анимация появления */-->
+<!--        .fade-up-premium {-->
+<!--            animation: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;-->
+<!--        }-->
+
+<!--        @keyframes fadeUp {-->
+<!--            from {-->
+<!--                opacity: 0;-->
+<!--                transform: translateY(30px);-->
+<!--            }-->
+<!--            to {-->
+<!--                opacity: 1;-->
+<!--                transform: translateY(0);-->
+<!--            }-->
+<!--        }-->
+
+<!--        /* Декоративные элементы */-->
+<!--        .decor-leaf {-->
+<!--            position: fixed;-->
+<!--            opacity: 0.06;-->
+<!--            font-size: 140px;-->
+<!--            pointer-events: none;-->
+<!--            z-index: 0;-->
+<!--        }-->
+
+<!--        .decor-leaf-1 {-->
+<!--            bottom: 20px;-->
+<!--            left: 20px;-->
+<!--            transform: rotate(-15deg);-->
+<!--        }-->
+
+<!--        .decor-leaf-2 {-->
+<!--            top: 80px;-->
+<!--            right: 30px;-->
+<!--            transform: rotate(25deg);-->
+<!--        }-->
+
+<!--        @media (max-width: 768px) {-->
+<!--            .form-body {-->
+<!--                padding: 25px;-->
+<!--            }-->
+<!--            .form-header h2 {-->
+<!--                font-size: 24px;-->
+<!--            }-->
+<!--            .decor-leaf {-->
+<!--                display: none;-->
+<!--            }-->
+<!--            .navbar-brand {-->
+<!--                font-size: 1.4rem;-->
+<!--            }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--    &lt;!&ndash; Генерация частиц &ndash;&gt;-->
+<!--    <script>-->
+<!--        for(let i = 0; i < 35; i++) {-->
+<!--            const particle = document.createElement('div');-->
+<!--            particle.className = 'particle';-->
+<!--            particle.style.left = Math.random() * 100 + '%';-->
+<!--            particle.style.animationDelay = Math.random() * 20 + 's';-->
+<!--            particle.style.animationDuration = 15 + Math.random() * 12 + 's';-->
+<!--            document.body.appendChild(particle);-->
+<!--        }-->
+<!--    </script>-->
+
+<!--    &lt;!&ndash; Декоративные элементы &ndash;&gt;-->
+<!--    <i class="fas fa-leaf decor-leaf decor-leaf-1"></i>-->
+<!--    <i class="fas fa-seedling decor-leaf decor-leaf-2"></i>-->
+
+<!--    &lt;!&ndash; Премиум навбар &ndash;&gt;-->
+<!--    <nav class="navbar navbar-expand-lg fixed-top">-->
+<!--        <div class="container">-->
+<!--            <a class="navbar-brand" href="/dashboard">-->
+<!--                <i class="fas fa-leaf me-2"></i>-->
+<!--                Detective for Plants-->
+<!--            </a>-->
+<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--            </button>-->
+<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--                <ul class="navbar-nav ms-auto align-items-center gap-2">-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="/my-requests">-->
+<!--                            <i class="fas fa-clipboard-list me-1"></i>Мои заявки-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link active" href="/create-request">-->
+<!--                            <i class="fas fa-plus-circle me-1"></i>Создать заявку-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item">-->
+<!--                        <a class="nav-link" href="/payments">-->
+<!--                            <i class="fas fa-credit-card me-1"></i>Платежи-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li class="nav-item dropdown">-->
+<!--                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">-->
+<!--                            <i class="fas fa-user-circle me-1"></i>-->
+<!--                            <span id="userName">Пользователь</span>-->
+<!--                        </a>-->
+<!--                        <ul class="dropdown-menu dropdown-menu-end">-->
+<!--                            <li><a class="dropdown-item" href="/profile">-->
+<!--                                <i class="fas fa-user me-2"></i>Профиль-->
+<!--                            </a></li>-->
+<!--                            <li><hr class="dropdown-divider"></li>-->
+<!--                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">-->
+<!--                                <i class="fas fa-sign-out-alt me-2"></i>Выйти-->
+<!--                            </a></li>-->
+<!--                        </ul>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </nav>-->
+
+<!--    <div class="container mt-5 pt-4">-->
+<!--        <div class="row justify-content-center">-->
+<!--            <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">-->
+<!--                <div class="form-card">-->
+<!--                    &lt;!&ndash; Премиум хедер &ndash;&gt;-->
+<!--                    <div class="form-header">-->
+<!--                        <i class="fas fa-leaf"></i>-->
+<!--                        <h2>Новая заявка на диагностику</h2>-->
+<!--                        <p class="mb-0 opacity-90">Опишите проблему вашего растения</p>-->
+<!--                    </div>-->
+
+<!--                    &lt;!&ndash; Премиум тело формы &ndash;&gt;-->
+<!--                    <div class="form-body">-->
+<!--                        <form id="createRequestForm">-->
+<!--                            &lt;!&ndash; Описание &ndash;&gt;-->
+<!--                            <div class="form-group">-->
+<!--                                <label class="form-label-premium">-->
+<!--                                    <i class="fas fa-pen-alt"></i>-->
+<!--                                    <span>Описание проблемы</span>-->
+<!--                                </label>-->
+<!--                                <textarea class="form-control-premium w-100" id="description" rows="5"-->
+<!--                                    placeholder="Опишите, что происходит с растением: пожелтение листьев, пятна, увядание, наличие вредителей и т.д."></textarea>-->
+<!--                                <small class="text-muted mt-2 d-block">-->
+<!--                                    <i class="fas fa-info-circle me-1"></i>Чем подробнее описание, тем точнее будет диагноз-->
+<!--                                </small>-->
+<!--                            </div>-->
+
+<!--                            &lt;!&ndash; Условия содержания &ndash;&gt;-->
+<!--                            <div class="form-group">-->
+<!--                                <label class="form-label-premium">-->
+<!--                                    <i class="fas fa-seedling"></i>-->
+<!--                                    <span>Условия содержания</span>-->
+<!--                                </label>-->
+<!--                                <div class="row g-3">-->
+<!--                                    <div class="col-md-4">-->
+<!--                                        <label class="form-label small fw-semibold text-muted">-->
+<!--                                            <i class="fas fa-sun"></i> Освещение-->
+<!--                                        </label>-->
+<!--                                        <select id="light" class="form-select-premium w-100">-->
+<!--                                            <option value="">Не указано</option>-->
+<!--                                            <option value="Яркий прямой свет">☀️ Яркий прямой свет</option>-->
+<!--                                            <option value="Яркий рассеянный свет">🌤️ Яркий рассеянный свет</option>-->
+<!--                                            <option value="Полутень">🌥️ Полутень</option>-->
+<!--                                            <option value="Тень">☁️ Тень</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4">-->
+<!--                                        <label class="form-label small fw-semibold text-muted">-->
+<!--                                            <i class="fas fa-tint"></i> Полив-->
+<!--                                        </label>-->
+<!--                                        <select id="watering" class="form-select-premium w-100">-->
+<!--                                            <option value="">Не указано</option>-->
+<!--                                            <option value="Обильный, 2-3 раза в неделю">💧 Обильный, 2-3 раза в неделю</option>-->
+<!--                                            <option value="Умеренный, 1 раз в неделю">💧 Умеренный, 1 раз в неделю</option>-->
+<!--                                            <option value="Редкий, 1 раз в 2 недели">💧 Редкий, 1 раз в 2 недели</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4">-->
+<!--                                        <label class="form-label small fw-semibold text-muted">-->
+<!--                                            <i class="fas fa-mountain"></i> Грунт-->
+<!--                                        </label>-->
+<!--                                        <select id="soil" class="form-select-premium w-100">-->
+<!--                                            <option value="">Не указано</option>-->
+<!--                                            <option value="Универсальный">🌱 Универсальный</option>-->
+<!--                                            <option value="Для кактусов и суккулентов">🌵 Для кактусов и суккулентов</option>-->
+<!--                                            <option value="Для орхидей">🌸 Для орхидей</option>-->
+<!--                                            <option value="Для пальм и фикусов">🌴 Для пальм и фикусов</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            &lt;!&ndash; Инфо алерт &ndash;&gt;-->
+<!--                            <div class="alert alert-info-premium d-flex align-items-center gap-3 mb-4">-->
+<!--                                <i class="fas fa-camera fa-2x"></i>-->
+<!--                                <div>-->
+<!--                                    <strong class="d-block mb-1">Добавьте фото позже</strong>-->
+<!--                                    <small>После создания заявки вы сможете добавить фотографии растения для более точной диагностики</small>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <span id="offlineSyncBadge" class="offline-sync-badge offline-sync-badge&#45;&#45;online mb-3">-->
+<!--                                <i class="fas fa-cloud"></i><span id="offlineSyncText">Онлайн</span>-->
+<!--                            </span>-->
+
+<!--                            &lt;!&ndash; Кнопки &ndash;&gt;-->
+<!--                            <div class="d-flex gap-3 mt-4 flex-wrap">-->
+<!--                                <button type="button" class="btn btn-premium flex-grow-1" onclick="createRequest()">-->
+<!--                                    <i class="fas fa-paper-plane me-2"></i>Создать заявку-->
+<!--                                </button>-->
+<!--                                <a href="/my-requests" class="btn btn-premium-outline">-->
+<!--                                    <i class="fas fa-times me-2"></i>Отмена-->
+<!--                                </a>-->
+<!--                            </div>-->
+<!--                        </form>-->
+
+<!--                        <div id="message" class="alert-premium mt-4" style="display: none;"></div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>-->
+<!--    <script src="/static/js/offline-sync/crdt-lww-map.js"></script>-->
+<!--    <script src="/static/js/offline-sync/offline-store.js"></script>-->
+<!--    <script src="/static/js/offline-sync/sync-client.js"></script>-->
+<!--    <script src="/static/js/offline-sync/request-queue.js"></script>-->
+<!--    <script>-->
+<!--        AOS.init({ once: true, offset: 100, duration: 800 });-->
+
+<!--        window.addEventListener('scroll', function() {-->
+<!--            const navbar = document.querySelector('.navbar');-->
+<!--            if (window.scrollY > 50) navbar.classList.add('scrolled');-->
+<!--            else navbar.classList.remove('scrolled');-->
+<!--        });-->
+
+<!--        const API_BASE = '/api/v1';-->
+<!--        let refreshTimer = null;-->
+<!--        let requestDraftCrdt = null;-->
+
+<!--        function getDraftScopeKey() {-->
+<!--            let key = sessionStorage.getItem('request_draft_scope');-->
+<!--            if (!key) {-->
+<!--                key = 'draft-' + crypto.randomUUID();-->
+<!--                sessionStorage.setItem('request_draft_scope', key);-->
+<!--            }-->
+<!--            return key;-->
+<!--        }-->
+
+<!--        function updateSyncBadge(status) {-->
+<!--            const badge = document.getElementById('offlineSyncBadge');-->
+<!--            const text = document.getElementById('offlineSyncText');-->
+<!--            if (!badge || !text) return;-->
+<!--            badge.className = 'offline-sync-badge';-->
+<!--            if (status === 'offline_saved') {-->
+<!--                badge.classList.add('offline-sync-badge&#45;&#45;offline');-->
+<!--                text.textContent = 'Черновик сохранён';-->
+<!--            } else if (status === 'syncing') {-->
+<!--                badge.classList.add('offline-sync-badge&#45;&#45;syncing');-->
+<!--                text.textContent = 'Синхронизация...';-->
+<!--            } else {-->
+<!--                badge.classList.add(navigator.onLine ? 'offline-sync-badge&#45;&#45;online' : 'offline-sync-badge&#45;&#45;offline');-->
+<!--                text.textContent = navigator.onLine ? 'Онлайн' : 'Офлайн';-->
+<!--            }-->
+<!--        }-->
+
+<!--        async function initRequestDraftCrdt() {-->
+<!--            if (!window.PlantCrdtSync) return;-->
+<!--            requestDraftCrdt = new PlantCrdtSync.CrdtSyncClient({-->
+<!--                apiBase: API_BASE,-->
+<!--                fetchWithAuth,-->
+<!--                docType: 'request_draft',-->
+<!--                scopeKey: getDraftScopeKey(),-->
+<!--            });-->
+<!--            requestDraftCrdt.onStatusChange((s) => updateSyncBadge(s));-->
+<!--            await requestDraftCrdt.init();-->
+<!--            requestDraftCrdt.bindField('description', document.getElementById('description'));-->
+<!--            const careHandler = () => syncCareToCrdt();-->
+<!--            ['light', 'watering', 'soil'].forEach((id) => {-->
+<!--                document.getElementById(id)?.addEventListener('change', careHandler);-->
+<!--            });-->
+<!--            PlantCrdtSync.registerServiceWorker();-->
+<!--        }-->
+
+<!--        async function syncCareToCrdt() {-->
+<!--            if (!requestDraftCrdt) return;-->
+<!--            const care = {};-->
+<!--            const light = document.getElementById('light').value;-->
+<!--            const watering = document.getElementById('watering').value;-->
+<!--            const soil = document.getElementById('soil').value;-->
+<!--            if (light) care.light = light;-->
+<!--            if (watering) care.watering = watering;-->
+<!--            if (soil) care.soil = soil;-->
+<!--            await requestDraftCrdt.setField('care_conditions_json', JSON.stringify(care));-->
+<!--        }-->
+
+<!--        function getToken() { return localStorage.getItem('access_token'); }-->
+<!--        function getRefreshToken() { return localStorage.getItem('refresh_token'); }-->
+
+<!--        function logout() {-->
+<!--            if (refreshTimer) clearInterval(refreshTimer);-->
+<!--            localStorage.clear();-->
+<!--            window.location.href = '/';-->
+<!--        }-->
+
+<!--        async function refreshToken() {-->
+<!--            const refreshToken = getRefreshToken();-->
+<!--            if (!refreshToken) return false;-->
+<!--            try {-->
+<!--                const response = await fetch(`${API_BASE}/auth/refresh`, {-->
+<!--                    method: 'POST',-->
+<!--                    headers: { 'Authorization': `Bearer ${refreshToken}` }-->
+<!--                });-->
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    localStorage.setItem('access_token', data.access_token);-->
+<!--                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);-->
+<!--                    return true;-->
+<!--                } else { logout(); return false; }-->
+<!--            } catch (error) { return false; }-->
+<!--        }-->
+
+<!--        async function fetchWithAuth(url, options = {}) {-->
+<!--            let token = getToken();-->
+<!--            const headers = { 'Authorization': `Bearer ${token}` };-->
+<!--            if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';-->
+<!--            let response = await fetch(url, { ...options, headers: { ...headers, ...options.headers } });-->
+<!--            if (response.status === 401) {-->
+<!--                const refreshed = await refreshToken();-->
+<!--                if (refreshed) {-->
+<!--                    const newToken = getToken();-->
+<!--                    response = await fetch(url, {-->
+<!--                        ...options,-->
+<!--                        headers: { ...headers, ...options.headers, 'Authorization': `Bearer ${newToken}` }-->
+<!--                    });-->
+<!--                }-->
+<!--            }-->
+<!--            return response;-->
+<!--        }-->
+
+<!--        function startRefreshTimer() {-->
+<!--            if (refreshTimer) clearInterval(refreshTimer);-->
+<!--            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);-->
+<!--        }-->
+
+<!--        function showMessage(text, isError = true) {-->
+<!--            const msgDiv = document.getElementById('message');-->
+<!--            msgDiv.textContent = text;-->
+<!--            msgDiv.className = `alert-premium ${isError ? 'alert-danger-premium' : 'alert-success-premium'}`;-->
+<!--            msgDiv.style.display = 'block';-->
+<!--            setTimeout(() => { msgDiv.style.display = 'none'; }, 3000);-->
+<!--        }-->
+
+<!--        async function createRequest() {-->
+<!--            const description = document.getElementById('description').value.trim();-->
+<!--            const light = document.getElementById('light').value;-->
+<!--            const watering = document.getElementById('watering').value;-->
+<!--            const soil = document.getElementById('soil').value;-->
+
+<!--            if (!description) {-->
+<!--                showMessage('Пожалуйста, опишите проблему вашего растения');-->
+<!--                return;-->
+<!--            }-->
+
+<!--            const care_conditions = {};-->
+<!--            if (light) care_conditions.light = light;-->
+<!--            if (watering) care_conditions.watering = watering;-->
+<!--            if (soil) care_conditions.soil = soil;-->
+
+<!--            if (requestDraftCrdt) {-->
+<!--                await requestDraftCrdt.setField('description', description);-->
+<!--                await requestDraftCrdt.setField('care_conditions_json', JSON.stringify(care_conditions));-->
+<!--            }-->
+
+<!--            if (!navigator.onLine) {-->
+<!--                await PlantRequestQueue.queueOfflineRequest({-->
+<!--                    description,-->
+<!--                    careConditions: care_conditions,-->
+<!--                    photos: [],-->
+<!--                });-->
+<!--                showMessage('📴 Заявка сохранена. Будет создана при подключении к сети.', false);-->
+<!--                return;-->
+<!--            }-->
+
+<!--            const requestData = {-->
+<!--                description: description,-->
+<!--                care_conditions: care_conditions,-->
+<!--                photos: []-->
+<!--            };-->
+
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/user/requests`, {-->
+<!--                    method: 'POST',-->
+<!--                    body: JSON.stringify(requestData)-->
+<!--                });-->
+
+<!--                if (response.ok) {-->
+<!--                    const data = await response.json();-->
+<!--                    sessionStorage.removeItem('request_draft_scope');-->
+<!--                    showMessage('✨ Заявка успешно создана! Перенаправление...', false);-->
+<!--                    setTimeout(() => { window.location.href = `/requests/${data.id}`; }, 1500);-->
+<!--                } else {-->
+<!--                    showMessage('Ошибка создания заявки: ' + response.status);-->
+<!--                }-->
+<!--            } catch (error) {-->
+<!--                console.error('Error:', error);-->
+<!--                await PlantRequestQueue.queueOfflineRequest({-->
+<!--                    description,-->
+<!--                    careConditions: care_conditions,-->
+<!--                    photos: [],-->
+<!--                });-->
+<!--                showMessage('📴 Нет сети — заявка сохранена для отправки позже.', false);-->
+<!--            }-->
+<!--        }-->
+
+<!--        async function loadUserInfo() {-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);-->
+<!--                if (response.ok) {-->
+<!--                    const user = await response.json();-->
+<!--                    document.getElementById('userName').textContent = user.username || user.email?.split('@')[0] || 'Пользователь';-->
+<!--                }-->
+<!--            } catch (error) { console.error('Error loading user:', error); }-->
+<!--        }-->
+
+<!--        if (!getToken()) { window.location.href = '/'; }-->
+<!--        else {-->
+<!--            startRefreshTimer();-->
+<!--            loadUserInfo();-->
+<!--            initRequestDraftCrdt().catch((e) => console.warn('CRDT init:', e));-->
+<!--            window.addEventListener('online', async () => {-->
+<!--                if (requestDraftCrdt) await requestDraftCrdt.syncNow();-->
+<!--                const { processed } = await PlantRequestQueue.processRequestQueue(fetchWithAuth, API_BASE);-->
+<!--                if (processed > 0) {-->
+<!--                    showMessage(`✨ Отправлено офлайн-заявок: ${processed}`, false);-->
+<!--                }-->
+<!--            });-->
+<!--        }-->
+<!--    </script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective for Plants — Новая заявка</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/css/offline-sync.css">
+<style>
+/* Palette: forest ink + bone paper, one cool accent (sage). No metallic tones. */
+:root{--ink:#06130f;--ink2:#0c231c;--leaf:#4aa675;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.015em;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:22px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.76);backdrop-filter:blur(18px) saturate(1.4);padding:12px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:500 1.55rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.brand i{color:var(--sage);font-size:1.05rem}
+.menu{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+.menu a.l{opacity:.72;font-size:.9rem;font-weight:400;transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent}
+.menu a.l:hover{opacity:1}
+.menu a.l i{margin-right:7px;color:var(--sage);opacity:.85}
+.menu a.l.act{opacity:1;border-color:var(--sage)}
+.menu .dropdown-toggle,.menu button{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:var(--ink2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(207,232,214,.1);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+
+/* header */
+.ph{background:radial-gradient(760px 520px at 82% 20%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:150px 0 140px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .wrap{position:relative}
+.ph h1{font-size:clamp(3rem,6vw,5.2rem);font-weight:400;letter-spacing:-.025em;margin-bottom:20px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p{color:#b3c9bc;max-width:30em;margin:0;font-size:1.1rem}
+
+/* layout */
+.cg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:-80px;position:relative;z-index:3;padding-bottom:120px;align-items:start}
+.fcard{background:#fbf9f4;border:1px solid var(--line);border-radius:26px;padding:44px}
+.sec{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.sec span{font:500 1.05rem var(--serif);color:var(--deep);letter-spacing:.04em}
+.sec h2{font-size:2rem}
+.grp{margin-bottom:42px}
+.lab{display:flex;align-items:center;gap:9px;font-weight:500;font-size:.88rem;margin-bottom:9px;color:var(--tx)}
+.lab i{color:var(--deep);width:16px;text-align:center}
+.fld{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
+.fld:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+textarea.fld{min-height:160px;resize:vertical;line-height:1.6}
+select.fld{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%2314231d' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.hnt{display:block;margin-top:10px;color:var(--mu);font-size:.85rem}
+.hnt i{margin-right:6px}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.note{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;background:#f0ede4;border:1px solid var(--line);margin-bottom:26px}
+.note .ic{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center;flex:none}
+.note strong{display:block;font-weight:500;margin-bottom:2px}
+.note small{color:var(--mu);font-size:.88rem;line-height:1.5;display:block}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:999px;font:500 .95rem 'Onest',sans-serif;border:1px solid var(--ink);transition:.3s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.bt-d{background:var(--ink);color:#fff;flex:1}
+.bt-d:hover{background:var(--deep);border-color:var(--deep);transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(6,19,15,.6);color:#fff}
+.bt-l{background:none;color:var(--tx);border-color:rgba(20,35,29,.3)}
+.bt-l:hover{border-color:var(--tx);color:var(--tx)}
+.alert-premium{padding:14px 20px;border-radius:14px;font-weight:400;margin-top:22px}
+.alert-success-premium{background:#dcebe1;color:#1d5a3f}
+.alert-danger-premium{background:#f4dcd8;color:#8c2b1d}
+
+/* readiness panel with a 3D stack of glass plates */
+.side{position:sticky;top:92px;background:radial-gradient(420px 300px at 70% 0,rgba(74,166,117,.22),transparent 70%),var(--ink);color:#fff;border-radius:28px;padding:34px 30px 26px;overflow:hidden;border:1px solid rgba(207,232,214,.12)}
+.side h3{font-size:1.9rem;margin-bottom:4px}
+.side .sb{color:#9fb8aa;font-size:.9rem;margin:0}
+.pl{perspective:1200px;height:420px;margin-top:26px;display:grid;place-items:center}
+.pl-in{position:relative;width:206px;height:206px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-36deg);transition:transform .45s ease-out}
+.plate{--z:0px;position:absolute;inset:0;border-radius:20px;border:1px solid rgba(207,232,214,.28);background:linear-gradient(145deg,rgba(207,232,214,.14),rgba(12,35,28,.55));transform:translateZ(var(--z));animation:bob 7s ease-in-out infinite;transition:background .7s,border-color .7s;display:flex;align-items:flex-end;padding:16px 20px}
+.plate:nth-child(2){--z:84px;animation-delay:-2.3s}
+.plate:nth-child(3){--z:168px;animation-delay:-4.6s}
+.plate b{font:500 1.35rem var(--serif);color:#7b9588;transition:color .7s}
+.plate::after{content:'';position:absolute;top:16px;right:16px;width:12px;height:12px;border-radius:50%;border:1px solid rgba(207,232,214,.4);transition:.6s}
+.plate.part{border-color:rgba(207,232,214,.6)}
+.plate.part b{color:#cfe0d5}
+.plate.done{border-color:var(--mint);background:linear-gradient(145deg,rgba(207,232,214,.28),rgba(207,232,214,.08))}
+.plate.done b{color:#fff}
+.plate.done::after,.plate.part::after{background:var(--mint);border-color:var(--mint)}
+.plate.part::after{background:transparent}
+@keyframes bob{0%,100%{transform:translateZ(var(--z))}50%{transform:translateZ(calc(var(--z) + 9px))}}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--hair);font-size:.92rem;color:#a9c0b3}
+.ck li i{color:#5d786a}
+.ck li.on{color:#fff}
+.ck li.on i{color:var(--mint)}
+.ck b{font-weight:400;color:#8fa99b;font-size:.84rem}
+.ck li.on b{color:var(--mint)}
+
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:24px}
+  .menu.open{display:flex}
+}
+@media(max-width:980px){
+  .cg{grid-template-columns:1fr;margin-top:-60px}
+  .side{position:static;order:-1}
+  .pl{height:350px;margin-top:20px}
+  .pl-in{width:170px;height:170px}
+  .plate:nth-child(2){--z:64px}.plate:nth-child(3){--z:128px}
+  .ph{padding:120px 0 110px}
+  .fcard{padding:28px 22px}
+  .cond{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/dashboard"><i class="fas fa-leaf"></i>Detective for Plants</a>
+    <button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="menu" id="menu">
+      <li><a class="l" href="/satellite"><i class="fa-solid fa-globe"></i>Карта</a></li>
+      <li><a class="l" href="/experts"><i class="fa-solid fa-user-doctor"></i>Наши эксперты</a></li>
+      <li><a class="l" href="/my-requests"><i class="fas fa-clipboard-list"></i>Мои заявки</a></li>
+      <li><a class="l act" href="/create-request"><i class="fas fa-plus-circle"></i>Создать заявку</a></li>
+      <li><a class="l" href="/payments"><i class="fas fa-credit-card"></i>Платежи</a></li>
+      <li class="dropdown">
+        <a class="l dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"><i class="fas fa-user-circle"></i><span id="userName">Пользователь</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Профиль</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="wrap">
+    <h1>Новая <em>заявка</em><br>на диагностику</h1>
+    <p>Опишите проблему вашего растения</p>
+  </div>
+</header>
+
+<main class="wrap cg">
+  <div class="fcard">
+    <form id="createRequestForm" onsubmit="return false">
+      <div class="grp">
+        <div class="sec"><span>01</span><h2>Описание проблемы</h2></div>
+        <label class="lab" for="description"><i class="fas fa-pen-alt"></i>Что происходит с растением</label>
+        <textarea class="fld" id="description" rows="5" placeholder="Опишите, что происходит с растением: пожелтение листьев, пятна, увядание, наличие вредителей и т.д."></textarea>
+        <small class="hnt"><i class="fas fa-info-circle"></i>Чем подробнее описание, тем точнее будет диагноз</small>
+      </div>
+
+      <div class="grp">
+        <div class="sec"><span>02</span><h2>Условия содержания</h2></div>
+        <div class="cond">
+          <div>
+            <label class="lab" for="light"><i class="fas fa-sun"></i>Освещение</label>
+            <select id="light" class="fld">
+              <option value="">Не указано</option>
+              <option value="Яркий прямой свет">Яркий прямой свет</option>
+              <option value="Яркий рассеянный свет">Яркий рассеянный свет</option>
+              <option value="Полутень">Полутень</option>
+              <option value="Тень">Тень</option>
+            </select>
+          </div>
+          <div>
+            <label class="lab" for="watering"><i class="fas fa-tint"></i>Полив</label>
+            <select id="watering" class="fld">
+              <option value="">Не указано</option>
+              <option value="Обильный, 2-3 раза в неделю">Обильный, 2-3 раза в неделю</option>
+              <option value="Умеренный, 1 раз в неделю">Умеренный, 1 раз в неделю</option>
+              <option value="Редкий, 1 раз в 2 недели">Редкий, 1 раз в 2 недели</option>
+            </select>
+          </div>
+          <div>
+            <label class="lab" for="soil"><i class="fas fa-mountain"></i>Грунт</label>
+            <select id="soil" class="fld">
+              <option value="">Не указано</option>
+              <option value="Универсальный">Универсальный</option>
+              <option value="Для кактусов и суккулентов">Для кактусов и суккулентов</option>
+              <option value="Для орхидей">Для орхидей</option>
+              <option value="Для пальм и фикусов">Для пальм и фикусов</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <div class="ic"><i class="fas fa-camera"></i></div>
+        <div><strong>Добавьте фото позже</strong><small>После создания заявки вы сможете добавить фотографии растения для более точной диагностики</small></div>
+      </div>
+
+      <span id="offlineSyncBadge" class="offline-sync-badge offline-sync-badge--online mb-3">
+        <i class="fas fa-cloud"></i><span id="offlineSyncText">Онлайн</span>
+      </span>
+
+      <div class="acts">
+        <button type="button" class="bt bt-d" onclick="createRequest()"><i class="fas fa-paper-plane"></i>Создать заявку</button>
+        <a href="/my-requests" class="bt bt-l"><i class="fas fa-times"></i>Отмена</a>
+      </div>
+    </form>
+    <div id="message" class="alert-premium" style="display: none;"></div>
+  </div>
+
+  <aside class="side">
+    <h3>Готовность заявки</h3>
+    <p class="sb">Каждый слой заполняется по мере ввода</p>
+    <div class="pl" id="pl" aria-hidden="true">
+      <div class="pl-in" id="plIn">
+        <div class="plate" id="pl1"><b>Описание</b></div>
+        <div class="plate" id="pl2"><b>Условия</b></div>
+        <div class="plate" id="pl3"><b>Отправка</b></div>
+      </div>
+    </div>
+    <ul class="ck">
+      <li id="ck1"><i class="far fa-circle"></i><span>Описание проблемы</span><b>нужно описать</b></li>
+      <li id="ck2"><i class="far fa-circle"></i><span>Условия содержания</span><b>0 из 3</b></li>
+      <li id="ck3"><i class="far fa-circle"></i><span>Отправка</span><b>ожидает</b></li>
+    </ul>
+  </aside>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/offline-sync/crdt-lww-map.js"></script>
+<script src="/static/js/offline-sync/offline-store.js"></script>
+<script src="/static/js/offline-sync/sync-client.js"></script>
+<script src="/static/js/offline-sync/request-queue.js"></script>
+<script>
+/* ---------- навигация ---------- */
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
+
+/* ---------- логика страницы (без изменений) ---------- */
+const API_BASE = '/api/v1';
+        let refreshTimer = null;
+        let requestDraftCrdt = null;
+
+        function getDraftScopeKey() {
+            let key = sessionStorage.getItem('request_draft_scope');
+            if (!key) {
+                key = 'draft-' + crypto.randomUUID();
+                sessionStorage.setItem('request_draft_scope', key);
+            }
+            return key;
+        }
+
+        function updateSyncBadge(status) {
+            const badge = document.getElementById('offlineSyncBadge');
+            const text = document.getElementById('offlineSyncText');
+            if (!badge || !text) return;
+            badge.className = 'offline-sync-badge';
+            if (status === 'offline_saved') {
+                badge.classList.add('offline-sync-badge--offline');
+                text.textContent = 'Черновик сохранён';
+            } else if (status === 'syncing') {
+                badge.classList.add('offline-sync-badge--syncing');
+                text.textContent = 'Синхронизация...';
+            } else {
+                badge.classList.add(navigator.onLine ? 'offline-sync-badge--online' : 'offline-sync-badge--offline');
+                text.textContent = navigator.onLine ? 'Онлайн' : 'Офлайн';
+            }
+        }
+
+        async function initRequestDraftCrdt() {
+            if (!window.PlantCrdtSync) return;
+            requestDraftCrdt = new PlantCrdtSync.CrdtSyncClient({
+                apiBase: API_BASE,
+                fetchWithAuth,
+                docType: 'request_draft',
+                scopeKey: getDraftScopeKey(),
+            });
+            requestDraftCrdt.onStatusChange((s) => updateSyncBadge(s));
+            await requestDraftCrdt.init();
+            requestDraftCrdt.bindField('description', document.getElementById('description'));
+            const careHandler = () => syncCareToCrdt();
+            ['light', 'watering', 'soil'].forEach((id) => {
+                document.getElementById(id)?.addEventListener('change', careHandler);
+            });
+            PlantCrdtSync.registerServiceWorker();
+        }
+
+        async function syncCareToCrdt() {
+            if (!requestDraftCrdt) return;
+            const care = {};
+            const light = document.getElementById('light').value;
+            const watering = document.getElementById('watering').value;
+            const soil = document.getElementById('soil').value;
+            if (light) care.light = light;
+            if (watering) care.watering = watering;
+            if (soil) care.soil = soil;
+            await requestDraftCrdt.setField('care_conditions_json', JSON.stringify(care));
+        }
+
+        function getToken() { return localStorage.getItem('access_token'); }
+        function getRefreshToken() { return localStorage.getItem('refresh_token'); }
+
+        function logout() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            localStorage.clear();
+            window.location.href = '/';
+        }
+
+        async function refreshToken() {
+            const refreshToken = getRefreshToken();
+            if (!refreshToken) return false;
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${refreshToken}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access_token);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    return true;
+                } else { logout(); return false; }
+            } catch (error) { return false; }
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            let token = getToken();
+            const headers = { 'Authorization': `Bearer ${token}` };
+            if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+            let response = await fetch(url, { ...options, headers: { ...headers, ...options.headers } });
+            if (response.status === 401) {
+                const refreshed = await refreshToken();
+                if (refreshed) {
+                    const newToken = getToken();
+                    response = await fetch(url, {
+                        ...options,
+                        headers: { ...headers, ...options.headers, 'Authorization': `Bearer ${newToken}` }
+                    });
+                }
+            }
+            return response;
+        }
+
+        function startRefreshTimer() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);
+        }
+
+        function showMessage(text, isError = true) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = text;
+            msgDiv.className = `alert-premium ${isError ? 'alert-danger-premium' : 'alert-success-premium'}`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => { msgDiv.style.display = 'none'; }, 3000);
+        }
+
+        async function createRequest() {
+            const description = document.getElementById('description').value.trim();
+            const light = document.getElementById('light').value;
+            const watering = document.getElementById('watering').value;
+            const soil = document.getElementById('soil').value;
+
+            if (!description) {
+                showMessage('Пожалуйста, опишите проблему вашего растения');
+                return;
+            }
+
+            const care_conditions = {};
+            if (light) care_conditions.light = light;
+            if (watering) care_conditions.watering = watering;
+            if (soil) care_conditions.soil = soil;
+
+            if (requestDraftCrdt) {
+                await requestDraftCrdt.setField('description', description);
+                await requestDraftCrdt.setField('care_conditions_json', JSON.stringify(care_conditions));
+            }
+
+            if (!navigator.onLine) {
+                await PlantRequestQueue.queueOfflineRequest({
+                    description,
+                    careConditions: care_conditions,
+                    photos: [],
+                });
+                showMessage('Заявка сохранена. Будет создана при подключении к сети.', false);
+                return;
+            }
+
+            const requestData = {
+                description: description,
+                care_conditions: care_conditions,
+                photos: []
+            };
+
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/user/requests`, {
+                    method: 'POST',
+                    body: JSON.stringify(requestData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    sessionStorage.removeItem('request_draft_scope');
+                    showMessage('Заявка успешно создана! Перенаправление...', false);
+                    setTimeout(() => { window.location.href = `/requests/${data.id}`; }, 1500);
+                } else {
+                    showMessage('Ошибка создания заявки: ' + response.status);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                await PlantRequestQueue.queueOfflineRequest({
+                    description,
+                    careConditions: care_conditions,
+                    photos: [],
+                });
+                showMessage('Нет сети — заявка сохранена для отправки позже.', false);
+            }
+        }
+
+        async function loadUserInfo() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);
+                if (response.ok) {
+                    const user = await response.json();
+                    document.getElementById('userName').textContent = user.username || user.email?.split('@')[0] || 'Пользователь';
+                }
+            } catch (error) { console.error('Error loading user:', error); }
+        }
+
+        if (!getToken()) { window.location.href = '/'; }
+        else {
+            startRefreshTimer();
+            loadUserInfo();
+            initRequestDraftCrdt().catch((e) => console.warn('CRDT init:', e));
+            window.addEventListener('online', async () => {
+                if (requestDraftCrdt) await requestDraftCrdt.syncNow();
+                const { processed } = await PlantRequestQueue.processRequestQueue(fetchWithAuth, API_BASE);
+                if (processed > 0) {
+                    showMessage(`Отправлено офлайн-заявок: ${processed}`, false);
+                }
+            });
+        }
+
+
+/* ---------- 3D-стопка: готовность заявки ---------- */
+function setPlate(n, state, label) {
+  const p = document.getElementById('pl' + n), c = document.getElementById('ck' + n);
+  p.className = 'plate' + (state ? ' ' + state : '');
+  c.className = state === 'done' ? 'on' : '';
+  c.querySelector('i').className = state === 'done' ? 'fas fa-check-circle' : 'far fa-circle';
+  if (label) c.querySelector('b').textContent = label;
+}
+function syncPlates() {
+  const d = document.getElementById('description').value.trim().length;
+  setPlate(1, d >= 10 ? 'done' : (d > 0 ? 'part' : ''), d >= 10 ? 'готово' : 'нужно описать');
+  const n = ['light', 'watering', 'soil'].filter(id => document.getElementById(id).value).length;
+  setPlate(2, n === 3 ? 'done' : (n > 0 ? 'part' : ''), n + ' из 3');
+}
+['description', 'light', 'watering', 'soil'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', syncPlates); el.addEventListener('change', syncPlates);
+});
+setInterval(syncPlates, 800);   // подхватывает черновик, восстановленный программно
+syncPlates();
+const _showMessage = showMessage;
+showMessage = function (text, isError) {
+  if (isError === false) setPlate(3, 'done', 'отправлено');
+  return _showMessage.apply(this, arguments);
+};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const side = document.querySelector('.side'), pin = document.getElementById('plIn');
+  side.addEventListener('pointermove', e => {
+    const r = side.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    pin.style.transform = 'rotateX(' + (56 - y * 10) + 'deg) rotateZ(' + (-36 + x * 16) + 'deg)';
+  });
+  side.addEventListener('pointerleave', () => { pin.style.transform = ''; });
+}
+</script>
+</body>
+</html>

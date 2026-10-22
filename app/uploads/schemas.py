@@ -12,7 +12,7 @@ upload_response_model = uploads_ns.model(
         "size": fields.Integer,
         "content_type": fields.String,
         "created_at": fields.String,
-    }
+    },
 )
 
 success_response_model = uploads_ns.model(
@@ -21,7 +21,7 @@ success_response_model = uploads_ns.model(
         "message": fields.String(description="Сообщение об успехе"),
         "photo_id": fields.Integer,
         "is_main": fields.Boolean,
-    }
+    },
 )
 
 photo_response_model = uploads_ns.model(
@@ -32,7 +32,7 @@ photo_response_model = uploads_ns.model(
         "thumbnail_url": fields.String,
         "is_main": fields.Boolean,
         "created_at": fields.String,
-    }
+    },
 )
 
 photos_list_model = uploads_ns.model(
@@ -40,5 +40,5 @@ photos_list_model = uploads_ns.model(
     {
         "items": fields.List(fields.Nested(photo_response_model)),
         "total": fields.Integer,
-    }
+    },
 )

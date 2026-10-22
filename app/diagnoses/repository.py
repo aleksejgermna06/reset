@@ -1,18 +1,25 @@
-from typing import Optional
 from datetime import datetime
+from typing import List, Optional, Tuple
 
+from app import db
 from app.core.error_handlers.error_code import ErrorCode
 from app.core.error_handlers.service_error import ServiceError
-from app.models import Diagnosis, RecoveryTracker, TreatmentHistory, Request, User, ExpertResponse
-from app import db
-from typing import List, Tuple
-
+from app.models import (
+    Diagnosis,
+    ExpertResponse,
+    RecoveryTracker,
+    Request,
+    TreatmentHistory,
+    User,
+)
 from app.requests.enums.statuses import ResponseStatus
 
 
 def get_current_user_id():
     from flask_jwt_extended import get_jwt_identity
+
     return int(get_jwt_identity())
+
 
 class DiagnosisRepository:
     def get_user_by_id(self, user_id: int) -> Optional[User]:
@@ -21,37 +28,42 @@ class DiagnosisRepository:
     def get_diagnosis_by_request_id(self, request_id: int) -> Optional[Diagnosis]:
         return Diagnosis.query.filter_by(request_id=request_id).first()
 
-    def get_recovery_tracker_by_diagnosis_id(self, diagnosis_id: int) -> Optional[RecoveryTracker]:
+    def get_recovery_tracker_by_diagnosis_id(
+        self, diagnosis_id: int
+    ) -> Optional[RecoveryTracker]:
         return RecoveryTracker.query.filter_by(diagnosis_id=diagnosis_id).first()
 
-    def create_recovery_tracker(self, diagnosis_id: int, client_id: int,
-                                scheduled_date, photos: List[str]) -> RecoveryTracker:
+    def create_recovery_tracker(
+        self, diagnosis_id: int, client_id: int, scheduled_date, photos: List[str]
+    ) -> RecoveryTracker:
         tracker = RecoveryTracker(
             diagnosis_id=diagnosis_id,
             client_id=client_id,
             scheduled_date=scheduled_date,
-            status='pending',
-            follow_up_photos=photos
+            status="pending",
+            follow_up_photos=photos,
         )
         db.session.add(tracker)
         return tracker
 
-    def update_recovery_tracker(self, tracker: RecoveryTracker,
-                                photos: List[str], scheduled_date) -> RecoveryTracker:
+    def update_recovery_tracker(
+        self, tracker: RecoveryTracker, photos: List[str], scheduled_date
+    ) -> RecoveryTracker:
         existing_photos = tracker.follow_up_photos or []
         tracker.follow_up_photos = existing_photos + photos
         tracker.scheduled_date = scheduled_date
-        tracker.status = 'pending'
+        tracker.status = "pending"
         tracker.updated_at = datetime.utcnow()
         return tracker
 
-    def create_treatment_history(self, diagnosis_id: int, client_id: int,
-                                 tracker_id: int, comment: str) -> TreatmentHistory:
+    def create_treatment_history(
+        self, diagnosis_id: int, client_id: int, tracker_id: int, comment: str
+    ) -> TreatmentHistory:
         history = TreatmentHistory(
             diagnosis_id=diagnosis_id,
             client_id=client_id,
             tracker_id=tracker_id,
-            comment=comment
+            comment=comment,
         )
         db.session.add(history)
         return history
@@ -59,24 +71,23 @@ class DiagnosisRepository:
     def commit(self):
         db.session.commit()
 
-    def get_user_requests_with_diagnoses(self, user_id: int, page: int = 1, per_page: int = 20) -> Tuple[
-        List[dict], int]:
-
-        query = db.session.query(
-            Request.id,
-            Request.description,
-            Request.status,
-            Request.created_at,
-            Diagnosis.id.label('diagnosis_id'),
-            Diagnosis.diagnosis_text,
-            Diagnosis.created_at.label('diagnosis_created_at'),
-            Diagnosis.expert_id
-        ).outerjoin(
-            Diagnosis, Diagnosis.request_id == Request.id
-        ).filter(
-            Request.client_id == user_id
-        ).order_by(
-            Request.created_at.desc()
+    def get_user_requests_with_diagnoses(
+        self, user_id: int, page: int = 1, per_page: int = 20
+    ) -> Tuple[List[dict], int]:
+        query = (
+            db.session.query(
+                Request.id,
+                Request.description,
+                Request.status,
+                Request.created_at,
+                Diagnosis.id.label("diagnosis_id"),
+                Diagnosis.diagnosis_text,
+                Diagnosis.created_at.label("diagnosis_created_at"),
+                Diagnosis.expert_id,
+            )
+            .outerjoin(Diagnosis, Diagnosis.request_id == Request.id)
+            .filter(Request.client_id == user_id)
+            .order_by(Request.created_at.desc())
         )
 
         total = query.count()
@@ -87,9 +98,11 @@ class DiagnosisRepository:
             item = {
                 "request_id": row.id,
                 "description": row.description,
-                "status": row.status.value if hasattr(row.status, 'value') else row.status,
+                "status": row.status.value
+                if hasattr(row.status, "value")
+                else row.status,
                 "created_at": row.created_at.isoformat(),
-                "diagnosis": None
+                "diagnosis": None,
             }
 
             if row.diagnosis_id:
@@ -97,7 +110,7 @@ class DiagnosisRepository:
                     "id": row.diagnosis_id,
                     "diagnosis_text": row.diagnosis_text,
                     "created_at": row.diagnosis_created_at.isoformat(),
-                    "expert_id": row.expert_id
+                    "expert_id": row.expert_id,
                 }
 
             items.append(item)
@@ -119,19 +132,24 @@ class DiagnosisRepository:
         request = Request.query.filter_by(id=diagnosis.request_id).first()
 
         if request.expert_id != user_id:
-            raise ServiceError(code=ErrorCode.FORBIDDEN, message="Только назначенный эксперт может завершить трекер")
+            raise ServiceError(
+                code=ErrorCode.FORBIDDEN,
+                message="Только назначенный эксперт может завершить трекер",
+            )
 
-        tracker.status = 'completed'
+        tracker.status = "completed"
         tracker.updated_at = datetime.utcnow()
         db.session.commit()
 
         return {
             "id": tracker.id,
             "status": tracker.status,
-            "completed_at": tracker.updated_at.isoformat()
+            "completed_at": tracker.updated_at.isoformat(),
         }
 
-    def complete_tracker_by_client(self, tracker_id: int, user_id: int, rating: int, comment: str = None) -> dict:
+    def complete_tracker_by_client(
+        self, tracker_id: int, user_id: int, rating: int, comment: str = None
+    ) -> dict:
         """Завершение трекера клиентом + оценка эксперта"""
         from app.models.expert_rating import ExpertRating
         from app.requests.enums.statuses import RequestStatus
@@ -147,24 +165,31 @@ class DiagnosisRepository:
         request = Request.query.filter_by(id=diagnosis.request_id).first()
 
         if request.client_id != user_id:
-            raise ServiceError(code=ErrorCode.FORBIDDEN, message="Только клиент может завершить трекер с оценкой")
+            raise ServiceError(
+                code=ErrorCode.FORBIDDEN,
+                message="Только клиент может завершить трекер с оценкой",
+            )
 
-        if tracker.status == 'completed':
-            raise ServiceError(code=ErrorCode.TRACKER_ALREADY_COMPLETED, message="Трекер уже завершён")
+        if tracker.status == "completed":
+            raise ServiceError(
+                code=ErrorCode.TRACKER_ALREADY_COMPLETED, message="Трекер уже завершён"
+            )
 
         accepted_response = ExpertResponse.query.filter_by(
-            request_id=request.id,
-            status=ResponseStatus.ACCEPTED
+            request_id=request.id, status=ResponseStatus.ACCEPTED
         ).first()
 
         existing_rating = ExpertRating.query.filter_by(request_id=request.id).first()
         if existing_rating:
-            raise ServiceError(code=ErrorCode.RATING_ALREADY_EXISTS, message="Вы уже оценили этого эксперта")
+            raise ServiceError(
+                code=ErrorCode.RATING_ALREADY_EXISTS,
+                message="Вы уже оценили этого эксперта",
+            )
 
-        tracker.status = 'completed'
+        tracker.status = "completed"
         tracker.updated_at = datetime.utcnow()
 
-        tracker.status = 'completed'
+        tracker.status = "completed"
         tracker.updated_at = datetime.utcnow()
 
         request.status = RequestStatus.CLOSED
@@ -175,7 +200,7 @@ class DiagnosisRepository:
             request_id=request.id,
             rating=rating,
             comment=comment,
-            created_at=datetime.utcnow()
+            created_at=datetime.utcnow(),
         )
         db.session.add(expert_rating)
         db.session.commit()
@@ -187,7 +212,6 @@ class DiagnosisRepository:
             "rating": {
                 "rating": rating,
                 "comment": comment,
-                "created_at": expert_rating.created_at.isoformat()
-            }
+                "created_at": expert_rating.created_at.isoformat(),
+            },
         }
-

@@ -3,27 +3,27 @@ from app.utils.time import utc_now
 
 
 class TreatmentHistory(db.Model):
-    __tablename__ = 'treatment_histories'
+    __tablename__ = "treatment_histories"
 
     id = db.Column(db.Integer, primary_key=True)
 
     diagnosis_id = db.Column(
         db.Integer,
-        db.ForeignKey('diagnoses.id', ondelete="CASCADE"),
+        db.ForeignKey("diagnoses.id", ondelete="CASCADE"),
         nullable=False,
-        index=True
+        index=True,
     )
     client_id = db.Column(
         db.Integer,
-        db.ForeignKey('users.id', ondelete="CASCADE"),
+        db.ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
-        index=True
+        index=True,
     )
     tracker_id = db.Column(
         db.Integer,
-        db.ForeignKey('recovery_trackers.id', ondelete="CASCADE"),
+        db.ForeignKey("recovery_trackers.id", ondelete="CASCADE"),
         nullable=True,
-        index=True
+        index=True,
     )
 
     comment = db.Column(db.Text, nullable=False)
@@ -31,7 +31,9 @@ class TreatmentHistory(db.Model):
 
     created_at = db.Column(db.DateTime, default=utc_now, nullable=False)
 
-    diagnosis = db.relationship("Diagnosis", backref=db.backref("history", lazy="dynamic"))
+    diagnosis = db.relationship(
+        "Diagnosis", backref=db.backref("history", lazy="dynamic")
+    )
     tracker = db.relationship("RecoveryTracker", backref="history_entries")
     client = db.relationship("User", backref="treatment_history_logs")
 

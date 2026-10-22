@@ -1,0 +1,118 @@
+{
+  "dashboard": {
+    "title": "Detective for Plants Monitoring",
+    "panels": [
+      {
+        "title": "Запросы в секунду",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(requests_total[5m])",
+            "legendFormat": "RPS"
+          }
+        ]
+      },
+      {
+        "title": "Ошибки HTTP (4xx, 5xx)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_400_total[5m])",
+            "legendFormat": "400"
+          },
+          {
+            "expr": "rate(http_500_total[5m])",
+            "legendFormat": "500"
+          }
+        ]
+      },
+      {
+        "title": "Длительность запросов",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(request_duration_seconds_bucket[5m]))",
+            "legendFormat": "p95"
+          },
+          {
+            "expr": "histogram_quantile(0.50, rate(request_duration_seconds_bucket[5m]))",
+            "legendFormat": "p50"
+          }
+        ],
+        "yAxis": {
+          "format": "s"
+        }
+      },
+      {
+        "title": "Длина очереди Celery",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "celery_queue_length",
+            "legendFormat": "Queue length"
+          }
+        ]
+      },
+      {
+        "title": "Активные задачи в Celery",
+        "type": "gauge",
+        "targets": [
+          {
+            "expr": "celery_queue_length",
+            "legendFormat": "Active tasks"
+          }
+        ],
+        "ranges": [
+          {
+            "from": 0,
+            "to": 10,
+            "color": "green"
+          },
+          {
+            "from": 11,
+            "to": 50,
+            "color": "orange"
+          },
+          {
+            "from": 51,
+            "to": 100,
+            "color": "red"
+          }
+        ]
+      },
+      {
+        "title": "Запросов новых заявок",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(requests_total{endpoint='/user/requests'}[1h])",
+            "legendFormat": "Requests per hour"
+          }
+        ]
+      },
+      {
+        "title": "Загрузка API по эндпоинтам",
+        "type": "piechart",
+        "targets": [
+          {
+            "expr": "sum by (endpoint) (rate(requests_total[5m]))",
+            "legendFormat": "{{endpoint}}"
+          }
+        ]
+      },
+      {
+        "title": "Health Check",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "up{job='web'}",
+            "legendFormat": "Web"
+          }
+        ],
+        "valueName": "current",
+        "thresholds": "0:1,1:2",
+        "colorBackground": true
+      }
+    ]
+  }
+}

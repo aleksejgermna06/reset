@@ -1,7 +1,10 @@
 from datetime import datetime
-from typing import Optional, List
-from app.models import Diagnosis, RecoveryTracker
+from typing import List, Optional
+
 from pydantic import BaseModel, Field, field_validator
+
+from app.models import Diagnosis, RecoveryTracker
+
 
 class DiagnosisResponseDTO(BaseModel):
     id: int
@@ -29,9 +32,8 @@ class DiagnosisResponseDTO(BaseModel):
             recommendation=diagnosis.recommendation,
             created_at=diagnosis.created_at,
             expert_name=diagnosis.expert.username if diagnosis.expert else None,
-            expert_avatar=diagnosis.expert.avatar if diagnosis.expert else None
+            expert_avatar=diagnosis.expert.avatar if diagnosis.expert else None,
         )
-
 
 
 class RecoveryTrackerResponseDTO(BaseModel):
@@ -48,7 +50,7 @@ class RecoveryTrackerResponseDTO(BaseModel):
     @classmethod
     def from_orm(cls, tracker: RecoveryTracker):
         days_until = None
-        if tracker.scheduled_date and tracker.status == 'pending':
+        if tracker.scheduled_date and tracker.status == "pending":
             days_until = max(0, (tracker.scheduled_date - datetime.utcnow()).days)
 
         return cls(
@@ -59,8 +61,8 @@ class RecoveryTrackerResponseDTO(BaseModel):
             status=tracker.status,
             follow_up_photos=tracker.follow_up_photos or [],
             days_until_next_checkup=days_until,
-            created_at=getattr(tracker, 'created_at', None),
-            updated_at=getattr(tracker, 'updated_at', None)
+            created_at=getattr(tracker, "created_at", None),
+            updated_at=getattr(tracker, "updated_at", None),
         )
 
 
@@ -79,20 +81,26 @@ class RequestDetailsDTO(BaseModel):
             id=request_obj.id,
             description=request_obj.description,
             care_conditions=request_obj.care_conditions,
-            status=request_obj.status.value if hasattr(request_obj.status, 'value') else request_obj.status,
+            status=request_obj.status.value
+            if hasattr(request_obj.status, "value")
+            else request_obj.status,
             created_at=request_obj.created_at,
             diagnosis=DiagnosisResponseDTO.from_orm(diagnosis) if diagnosis else None,
-            recovery_tracker=RecoveryTrackerResponseDTO.from_orm(tracker) if tracker else None
+            recovery_tracker=RecoveryTrackerResponseDTO.from_orm(tracker)
+            if tracker
+            else None,
         )
 
 
 class CreateRatingRequest(BaseModel):
     rating: int = Field(..., ge=1, le=5, description="Оценка от 1 до 5")
-    comment: str | None = Field(None, max_length=500, description="Комментарий к оценке")
+    comment: str | None = Field(
+        None, max_length=500, description="Комментарий к оценке"
+    )
 
-    @field_validator('rating')
+    @field_validator("rating")
     @classmethod
     def validate_rating(cls, v: int) -> int:
         if v < 1 or v > 5:
-            raise ValueError('Rating must be between 1 and 5')
+            raise ValueError("Rating must be between 1 and 5")
         return v

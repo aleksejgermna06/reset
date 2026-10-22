@@ -2,11 +2,11 @@ import os
 import uuid
 from typing import Optional, Tuple
 from urllib.parse import urlparse
-from flask import current_app
 
 import boto3
 from botocore.config import Config as BotoConfig
 from botocore.exceptions import ClientError
+from flask import current_app
 
 
 def _to_bool(value: str) -> bool:
@@ -54,7 +54,6 @@ def build_object_key(user_id: int, filename: str, prefix: str = "raw/requests") 
     return f"{prefix}/{user_id}/{uuid.uuid4().hex}_{safe_name}"
 
 
-
 def parse_s3_url(value: str) -> Tuple[Optional[str], Optional[str]]:
     if not value:
         return None, None
@@ -73,24 +72,28 @@ def parse_s3_url(value: str) -> Tuple[Optional[str], Optional[str]]:
 
 def build_public_url(bucket: str, key: str) -> str:
     public_endpoint = s3_settings()["public_endpoint"].rstrip("/")
+    if public_endpoint.startswith("http://") and not public_endpoint.startswith(
+        "http://localhost"
+    ):
+        public_endpoint = public_endpoint.replace("http://", "https://")
     return f"{public_endpoint}/{bucket}/{key}"
 
 
-def upload_fileobj_to_s3(file_obj, user_id: int, filename: str) -> str:
-
+def upload_fileobj_to_s3(
+    file_obj, user_id: int, filename: str, prefix: str = "raw/requests"
+) -> str:
     cfg = s3_settings()
     client = s3_client()
 
-    object_key = build_object_key(user_id=user_id, filename=filename)
+    object_key = build_object_key(user_id=user_id, filename=filename, prefix=prefix)
+
+    content_type = getattr(file_obj, "content_type", None) or "image/jpeg"
+    if content_type == "application/octet-stream":
+        content_type = "image/jpeg"
 
     try:
         client.upload_fileobj(
-            file_obj,
-            cfg["bucket"],
-            object_key,
-            ExtraArgs={
-                "ContentType": file_obj.content_type
-            }
+            file_obj, cfg["bucket"], object_key, ExtraArgs={"ContentType": content_type}
         )
     except ClientError as e:
         current_app.logger.error(f"MinIO upload error: {e}")
@@ -103,7 +106,7 @@ def build_public_url_from_s3_url(s3_url: str) -> str:
     bucket, key = parse_s3_url(s3_url)
     if bucket and key:
         public_url = build_public_url(bucket, key)
-        if public_url.startswith(('http://', 'https://')):
+        if public_url.startswith(("http://", "https://")):
             return public_url
     return "/test_data/img_1.png"
 
@@ -126,9 +129,9 @@ def generate_presigned_get(object_key: str, expires_in: int = 3600) -> str:
 
     try:
         url = client.generate_presigned_url(
-            'get_object',
-            Params={'Bucket': cfg['bucket'], 'Key': object_key},
-            ExpiresIn=expires_in
+            "get_object",
+            Params={"Bucket": cfg["bucket"], "Key": object_key},
+            ExpiresIn=expires_in,
         )
         return url
     except ClientError as e:

@@ -1,4 +1,4 @@
-from sqlalchemy import text, inspect
+from sqlalchemy import inspect, text
 
 from app import db
 
@@ -14,4 +14,3 @@ class HealthService:
     def get_tables_count(self) -> int:
         inspector = inspect(db.engine)
         return len(inspector.get_table_names())
-

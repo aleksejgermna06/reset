@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Результат заявки</title>
+</head>
+<body style="margin:0; padding:0; background: linear-gradient(135deg, #fff3f3, #f4f4f4); font-family: Arial, sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center">
+
+<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.1); margin:40px 0;">
+
+<!-- HEADER -->
+<tr>
+<td style="background: linear-gradient(135deg, #d32f2f, #ef5350); padding:30px; text-align:center; color:white;">
+    <h1 style="margin:0; font-size:26px;">🌿 Detective for Plants</h1>
+    <p style="margin:10px 0 0;">Результат рассмотрения заявки</p>
+</td>
+</tr>
+
+<!-- CONTENT -->
+<tr>
+<td style="padding:40px; color:#333;">
+
+<h2 style="margin-top:0;">{{ username }}, спасибо за заявку 💚</h2>
+
+<p style="font-size:16px; line-height:1.6;">
+Мы внимательно рассмотрели вашу заявку на роль эксперта.
+</p>
+
+<!-- INFO BLOCK -->
+<div style="
+    background:#fff5f5;
+    border-left:5px solid #ef5350;
+    padding:20px;
+    border-radius:10px;
+    margin:25px 0;
+">
+    <p style="margin:0; font-size:15px;">
+        К сожалению, на данный момент мы не можем одобрить вашу заявку.
+    </p>
+</div>
+
+<p style="font-size:16px; line-height:1.6;">
+Это может быть связано с текущими требованиями или высокой конкуренцией среди экспертов.
+</p>
+
+<!-- OPTIONAL REASON -->
+{% if reason %}
+<div style="
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:8px;
+    margin-top:20px;
+">
+    <p style="margin:0; font-size:14px;">
+        📌 Комментарий:<br>
+        {{ reason }}
+    </p>
+</div>
+{% endif %}
+
+<!-- REAPPLY CTA -->
+<div style="text-align:center; margin:30px 0;">
+    <a href="{{ retry_url }}"
+       style="
+        display:inline-block;
+        padding:14px 26px;
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        font-size:15px;
+        font-weight:bold;
+       ">
+        🔁 Подать заявку снова
+    </a>
+</div>
+
+<hr style="margin:30px 0; border:none; border-top:1px solid #eee;">
+
+<p style="font-size:14px; color:#777; text-align:center;">
+Мы будем рады видеть вас снова после доработки анкеты 🌱
+</p>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+<td style="background:#f1f1f1; padding:20px; text-align:center; font-size:12px; color:#888;">
+    © 2026 Detective for Plants <br>
+    Поддержка и развитие 🌿
+</td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+
+

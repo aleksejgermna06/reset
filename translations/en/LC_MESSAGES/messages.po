@@ -1,0 +1,179 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Detective for Plants\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Как это работает"
+msgstr "How it works"
+
+msgid "Преимущества"
+msgstr "Features"
+
+msgid "Отзывы"
+msgstr "Reviews"
+
+msgid "Войти"
+msgstr "Log in"
+
+msgid "Регистрация"
+msgstr "Sign up"
+
+msgid "Ваш персональный"
+msgstr "Your personal"
+
+msgid "детектив растений"
+msgstr "plant detective"
+
+msgid "Искусственный интеллект поможет определить болезнь вашего растения и подобрать эффективное лечение с точностью до 98%%"
+msgstr "Artificial intelligence will identify your plant's disease and recommend effective treatment with up to 98%% accuracy"
+
+msgid "Начать диагностику"
+msgstr "Start diagnosis"
+
+msgid "Диагностировано растений"
+msgstr "Plants diagnosed"
+
+msgid "Точность диагноза"
+msgstr "Diagnosis accuracy"
+
+msgid "Экспертов-ботаников"
+msgstr "Botanist experts"
+
+msgid "Поддержка"
+msgstr "Support"
+
+msgid "Растение"
+msgstr "Plant"
+
+msgid "Приближение"
+msgstr "Zoom in"
+
+msgid "Клетки растения"
+msgstr "Plant cells"
+
+msgid "Простой процесс"
+msgstr "Simple process"
+
+msgid "Как это работает?"
+msgstr "How does it work?"
+
+msgid "Сделайте фото"
+msgstr "Take a photo"
+
+msgid "Сфотографируйте больное растение или его листья"
+msgstr "Photograph the sick plant or its leaves"
+
+msgid "Загрузите в сервис"
+msgstr "Upload to the service"
+
+msgid "Опишите проблему и прикрепите фотографии"
+msgstr "Describe the problem and attach photos"
+
+msgid "Получите диагноз"
+msgstr "Get a diagnosis"
+
+msgid "Наши эксперты при помощи ИИ быстро поставят точный диагноз"
+msgstr "Our experts, with AI assistance, will provide an accurate diagnosis quickly"
+
+msgid "Почему мы?"
+msgstr "Why us?"
+
+msgid "Преимущества сервиса"
+msgstr "Service benefits"
+
+msgid "Искусственный интеллект"
+msgstr "Artificial intelligence"
+
+msgid "Точная диагностика по фото с помощью нейросетей"
+msgstr "Accurate photo-based diagnosis using neural networks"
+
+msgid "Эксперты-ботаники"
+msgstr "Botanist experts"
+
+msgid "Профессиональная консультация от опытных специалистов"
+msgstr "Professional advice from experienced specialists"
+
+msgid "Отслеживание лечения"
+msgstr "Treatment tracking"
+
+msgid "Контроль прогресса выздоровления вашего растения"
+msgstr "Monitor your plant's recovery progress"
+
+msgid "Что говорят наши клиенты"
+msgstr "What our clients say"
+
+msgid "Готовы спасти ваше растение?"
+msgstr "Ready to save your plant?"
+
+msgid "Присоединяйтесь к тысячам довольных пользователей"
+msgstr "Join thousands of satisfied users"
+
+msgid "Зарегистрироваться бесплатно"
+msgstr "Sign up for free"
+
+msgid "Создать аккаунт"
+msgstr "Create account"
+
+msgid "Диагностика болезней растений"
+msgstr "Plant disease diagnosis"
+
+msgid "Добро пожаловать!"
+msgstr "Welcome!"
+
+msgid "Логин"
+msgstr "Login"
+
+msgid "Email или имя пользователя"
+msgstr "Email or username"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Введите пароль"
+msgstr "Enter password"
+
+msgid "Войти в аккаунт"
+msgstr "Sign in"
+
+msgid "Нет аккаунта?"
+msgstr "No account?"
+
+msgid "Зарегистрироваться"
+msgstr "Register"
+
+msgid "Регистрация"
+msgstr "Sign up"
+
+msgid "Имя пользователя"
+msgstr "Username"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Подтвердите пароль"
+msgstr "Confirm password"
+
+msgid "Создать аккаунт"
+msgstr "Create account"
+
+msgid "Уже есть аккаунт?"
+msgstr "Already have an account?"
+
+msgid "Войти"
+msgstr "Log in"
+
+msgid "Премиум диагностика растений"
+msgstr "Premium plant diagnostics"
+
+msgid "Спросить у AI..."
+msgstr "Ask AI..."
+
+msgid "Ассистент печатает"
+msgstr "Assistant is typing"
+
+msgid "Нет соединения с сервером. Пожалуйста, обновите страницу."
+msgstr "No connection to the server. Please refresh the page."

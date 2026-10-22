@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:15-alpine
@@ -31,6 +29,7 @@ services:
       SECRET_KEY: ${SECRET_KEY}
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/1
+      REDIS_URL: redis://redis:6379/0
       CELERY_TASK_ALWAYS_EAGER: "false"
       S3_ENDPOINT_URL: http://minio:9000
       S3_PUBLIC_ENDPOINT: http://localhost:9000
@@ -38,8 +37,13 @@ services:
       S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
       S3_BUCKET: ${S3_BUCKET:-plant-uploads}
       ENABLE_NSFW_CHECK: ${ENABLE_NSFW_CHECK:-false}
+      TF_CPP_MIN_LOG_LEVEL: ${TF_CPP_MIN_LOG_LEVEL:-2}
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-1}
+      TF_NUM_INTEROP_THREADS: ${TF_NUM_INTEROP_THREADS:-1}
+      TF_NUM_INTRAOP_THREADS: ${TF_NUM_INTRAOP_THREADS:-1}
     volumes:
       - .:/app
+      - model_cache:/root/.cache/tensorflow
     depends_on:
       db:
         condition: service_healthy
@@ -47,15 +51,22 @@ services:
         condition: service_started
       minio:
         condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G
 
   celery_worker:
     build:
       context: .
       dockerfile: Dockerfile
-    command: celery -A app.celery_app.celery worker --loglevel=info
+    command: celery -A app.celery_app.celery worker --loglevel=info --concurrency=2
     environment:
       DATABASE_URL: ${DATABASE_URL}
       SECRET_KEY: ${SECRET_KEY}
+      REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/1
       CELERY_TASK_ALWAYS_EAGER: "false"
@@ -65,8 +76,13 @@ services:
       S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
       S3_BUCKET: ${S3_BUCKET:-plant-uploads}
       ENABLE_NSFW_CHECK: ${ENABLE_NSFW_CHECK:-false}
+      TF_CPP_MIN_LOG_LEVEL: ${TF_CPP_MIN_LOG_LEVEL:-2}
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-1}
+      TF_NUM_INTEROP_THREADS: ${TF_NUM_INTEROP_THREADS:-1}
+      TF_NUM_INTRAOP_THREADS: ${TF_NUM_INTRAOP_THREADS:-1}
     volumes:
       - .:/app
+      - model_cache:/root/.cache/tensorflow
     depends_on:
       db:
         condition: service_healthy
@@ -74,11 +90,89 @@ services:
         condition: service_started
       minio:
         condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G
+
+  celery_training:
+    build:
+      context: .
+      dockerfile: Dockerfile.celery
+    command: celery -A app.celery_app.celery worker -Q low_priority --loglevel=info --concurrency=1
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - db
+
+  celery_payment:
+    build:
+      context: .
+      dockerfile: Dockerfile.celery
+    command: celery -A app.celery_app.celery worker -Q high_priority --loglevel=info --concurrency=2
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - db
+
+  celery_analysis:
+    build:
+      context: .
+      dockerfile: Dockerfile.celery
+    command: celery -A app.celery_app.celery worker -Q medium_priority --loglevel=info --concurrency=2
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - db
+
+
+  celery_beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A app.celery_app.celery beat --loglevel=info
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
+      S3_BUCKET: ${S3_BUCKET:-plant-uploads}
+    volumes:
+      - .:/app
+    depends_on:
+      redis:
+        condition: service_started
 
   redis:
     image: redis:7-alpine
     ports:
       - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
 
   minio:
     image: minio/minio:latest
@@ -91,20 +185,99 @@ services:
       - "9001:9001"
     volumes:
       - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
 
   minio_init:
     image: minio/mc:latest
     depends_on:
       minio:
-        condition: service_started
+        condition: service_healthy
     entrypoint: >
       /bin/sh -c "
       sleep 5;
       mc alias set local http://minio:9000 ${S3_ACCESS_KEY:-minioadmin} ${S3_SECRET_KEY:-minioadmin} &&
       mc mb -p local/${S3_BUCKET:-plant-uploads} || true &&
-      mc anonymous set public local/${S3_BUCKET:-plant-uploads} || true
+      mc anonymous set public local/${S3_BUCKET:-plant-uploads} || true &&
+      mc mb -p local/thumbnails || true &&
+      mc mb -p local/web || true
       "
 
+  flower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A app.celery_app.celery flower --port=5555
+    ports:
+      - "5555:5555"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - web
+      - celery_worker
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    restart: unless-stopped
+
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: satellite
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+
+  tiler:
+    image: ghcr.io/developmentseed/titiler:latest
+    environment:
+      - CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif,.jp2
+    ports:
+      - "8080:8080"
+
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources
+    depends_on:
+      - prometheus
+    restart: unless-stopped
 volumes:
   postgres_data:
   minio_data:
+  redis_data:
+  model_cache:
+  prometheus_data:
+  grafana_data:
+  postgis_data:
