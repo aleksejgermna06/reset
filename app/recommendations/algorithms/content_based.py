@@ -2,9 +2,6 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
-from sklearn.metrics.pairwise import cosine_similarity
-import numpy as np
-
 
 class ContentBasedRecommender:
     """Похожие партнёрские растения по ML-меткам и условиям ухода."""
@@ -18,37 +15,30 @@ class ContentBasedRecommender:
         if not plants:
             return []
 
-        query_vec = self._context_vector(context)
         scored = []
         for plant in plants:
-            plant_vec = self._plant_vector(plant)
-            sim = float(cosine_similarity([query_vec], [plant_vec])[0][0])
-            score = 0.7 * sim + 0.3 * float(plant.get("popularity_score", 0))
+            sim = self._calculate_similarity(plant, context)
+            score = 0.8 * sim + 0.2 * float(plant.get("popularity_score", 0))
             scored.append({**plant, "score": round(score, 4), "algorithm": "cb"})
 
         scored.sort(key=lambda x: x["score"], reverse=True)
         return scored[:limit]
 
-    def _context_vector(self, ctx: Dict[str, Any]) -> np.ndarray:
-        species = (ctx.get("species") or "").lower()
-        disease = (ctx.get("disease_label") or "").lower()
-        care = ctx.get("care_conditions") or {}
-        return np.array([
-            hash(species) % 1000 / 1000.0,
-            hash(disease) % 1000 / 1000.0,
-            hash(str(care.get("light", ""))) % 1000 / 1000.0,
-            hash(str(care.get("watering", ""))) % 1000 / 1000.0,
-            hash(str(care.get("soil", ""))) % 1000 / 1000.0,
-            float(ctx.get("ml_confidence", 0.5)),
-        ])
+    def _calculate_similarity(self, plant: dict, context: Dict[str, Any]) -> float:
+        """Явно считает, насколько растение подходит под контекст."""
+        matches = 0
+        total_checks = 0
+        plant_species = (plant.get("species") or "").lower()
+        ctx_species = (context.get("species") or "").lower()
+        total_checks += 1
+        if plant_species and plant_species == ctx_species:
+            matches += 1
+        plant_disease = (plant.get("disease_label") or "").lower()
+        ctx_disease = (context.get("disease_label") or "").lower()
+        total_checks += 1
+        if plant_disease and plant_disease == ctx_disease:
+            matches += 1
+        if not ctx_species and not ctx_disease:
+            return 0.0
 
-    def _plant_vector(self, plant: dict) -> np.ndarray:
-        care = plant.get("care_profile") or {}
-        return np.array([
-            hash((plant.get("species") or "").lower()) % 1000 / 1000.0,
-            hash((plant.get("disease_label") or "").lower()) % 1000 / 1000.0,
-            hash(str(care.get("light", ""))) % 1000 / 1000.0,
-            hash(str(care.get("watering", ""))) % 1000 / 1000.0,
-            hash(str(care.get("soil", ""))) % 1000 / 1000.0,
-            float(plant.get("popularity_score", 0)),
-        ])
+        return matches / total_checks

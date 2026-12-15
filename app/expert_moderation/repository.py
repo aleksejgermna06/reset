@@ -17,8 +17,13 @@ class ExpertModerationRepository:
             status=ResponseStatus.PENDING
         ).first()
 
-    def create_application(self, expert_id: int) -> ExpertApplication:
-        application = ExpertApplication(expert_id=expert_id)
+    def get_latest_application(self, expert_id: int) -> Optional[ExpertApplication]:
+        return ExpertApplication.query.filter_by(expert_id=expert_id) \
+            .order_by(desc(ExpertApplication.created_at), desc(ExpertApplication.id)) \
+            .first()
+
+    def create_application(self, expert_id: int, note: str) -> ExpertApplication:
+        application = ExpertApplication(expert_id=expert_id, note=note)
         db.session.add(application)
         db.session.commit()
         return application

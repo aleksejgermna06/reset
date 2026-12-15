@@ -39,17 +39,16 @@ def upgrade():
                     )
 
     # Индексы
-    op.create_index('ix_ml_training_examples_request_id', 'ml_training_examples', ['request_id'])
-    op.create_index('ix_ml_training_examples_photo_id', 'ml_training_examples', ['photo_id'])
-    op.create_index('ix_ml_training_examples_used_for_training', 'ml_training_examples', ['used_for_training'])
-    op.create_index('ix_ml_training_examples_was_corrected', 'ml_training_examples', ['was_corrected'])
+    op.create_index('ix_ml_training_examples_request_id', 'ml_training_examples', ['request_id'], if_not_exists=True)
+    op.create_index('ix_ml_training_examples_photo_id', 'ml_training_examples', ['photo_id'], if_not_exists=True)
+    op.create_index('ix_ml_training_examples_used_for_training', 'ml_training_examples', ['used_for_training'], if_not_exists=True)
+    op.create_index('ix_ml_training_examples_was_corrected', 'ml_training_examples', ['was_corrected'], if_not_exists=True)
 
-    with op.batch_alter_table('users', schema=None) as batch_op:
-        batch_op.add_column(sa.Column('is_blocked', sa.Boolean(), nullable=True, server_default='false'))
-        batch_op.add_column(sa.Column('block_reason', sa.Text(), nullable=True))
-        batch_op.add_column(sa.Column('blocked_at', sa.DateTime(), nullable=True))
-        batch_op.add_column(sa.Column('is_muted', sa.Boolean(), nullable=True, server_default='false'))
-        batch_op.add_column(sa.Column('muted_until', sa.DateTime(), nullable=True))
+    op.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_blocked BOOLEAN DEFAULT FALSE")
+    op.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS block_reason TEXT")
+    op.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS blocked_at TIMESTAMP")
+    op.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_muted BOOLEAN DEFAULT FALSE")
+    op.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS muted_until TIMESTAMP")
 
 
 def downgrade():

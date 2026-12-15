@@ -35,9 +35,8 @@ def compare_entries(a: LwwEntry, b: LwwEntry) -> int:
     if a.lamport != b.lamport:
         return a.lamport - b.lamport
     if a.node_id != b.node_id:
-        return -1 if a.node_id < b.node_id else 1
+        return 1 if a.node_id < b.node_id else -1
     return 0
-
 
 def merge_entries(existing: Optional[LwwEntry], incoming: LwwEntry) -> LwwEntry:
     if existing is None:

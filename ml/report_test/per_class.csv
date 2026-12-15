@@ -1,0 +1,39 @@
+class,support,precision,recall,f1
+Apple Apple scab,5,1.0,0.8,0.8889
+Apple Black rot,5,1.0,1.0,1.0
+Apple Cedar apple rust,5,1.0,1.0,1.0
+Apple healthy,5,1.0,1.0,1.0
+Blueberry healthy,5,1.0,0.8,0.8889
+Cherry (including sour) Powdery mildew,5,1.0,1.0,1.0
+Cherry (including sour) healthy,5,1.0,1.0,1.0
+Corn (maize) Cercospora leaf spot Gray leaf spot,5,1.0,0.8,0.8889
+Corn (maize) Common rust,5,1.0,1.0,1.0
+Corn (maize) Northern Leaf Blight,5,0.8333,1.0,0.9091
+Corn (maize) healthy,5,1.0,1.0,1.0
+Grape Black rot,5,1.0,1.0,1.0
+Grape Esca (Black Measles),5,1.0,1.0,1.0
+Grape Leaf blight (Isariopsis Leaf Spot),5,1.0,1.0,1.0
+Grape healthy,5,1.0,1.0,1.0
+Orange Haunglongbing (Citrus greening),5,1.0,1.0,1.0
+Peach Bacterial spot,5,1.0,1.0,1.0
+Peach healthy,5,0.8333,1.0,0.9091
+"Pepper, bell Bacterial spot",5,0.8333,1.0,0.9091
+"Pepper, bell healthy",5,1.0,0.8,0.8889
+Potato Early blight,5,1.0,1.0,1.0
+Potato Late blight,5,1.0,0.8,0.8889
+Potato healthy,5,0.8333,1.0,0.9091
+Raspberry healthy,5,1.0,1.0,1.0
+Soybean healthy,5,1.0,1.0,1.0
+Squash Powdery mildew,5,1.0,1.0,1.0
+Strawberry Leaf scorch,5,1.0,1.0,1.0
+Strawberry healthy,5,1.0,1.0,1.0
+Tomato Bacterial spot,5,0.8,0.8,0.8
+Tomato Early blight,5,0.75,0.6,0.6667
+Tomato Late blight,5,1.0,0.6,0.75
+Tomato Leaf Mold,5,0.4545,1.0,0.625
+Tomato Septoria leaf spot,5,0.7143,1.0,0.8333
+Tomato Spider mites Two-spotted spider mite,5,0.75,0.6,0.6667
+Tomato Target Spot,5,1.0,0.8,0.8889
+Tomato Tomato Yellow Leaf Curl Virus,5,0.8333,1.0,0.9091
+Tomato Tomato mosaic virus,5,1.0,0.2,0.3333
+Tomato healthy,5,0.6667,0.8,0.7273

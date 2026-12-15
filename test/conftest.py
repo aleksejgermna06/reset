@@ -1,58 +1,57 @@
+"""Общие фикстуры автоматических тестов (pytest).
+
+Запуск (из корня проекта, при работающих PostgreSQL и Redis):
+    TEST_DATABASE_URL=postgresql://user:pass@db:5432/test_db pytest tests -v
+"""
 import os
 
 import pytest
 
-from app import create_app, db
-from app.models.user import Profile, User
+TEST_DB = os.environ.get("TEST_DATABASE_URL")
+if not TEST_DB:
+    pytest.skip("Не задана переменная TEST_DATABASE_URL", allow_module_level=True)
+
+os.environ.setdefault("SECRET_KEY", "test-secret-key")
+os.environ.setdefault("JWT_SECRET_KEY", "test-jwt-secret-key")
+os.environ.setdefault("DATABASE_URL", TEST_DB)
+
+from app import create_app, db  # noqa: E402
+from app.core.config import Config  # noqa: E402
+
+
+class TestConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = TEST_DB
 
 
 @pytest.fixture(scope="session")
 def app():
-    os.environ["FLASK_ENV"] = "testing"
-
-    app = create_app(config_name="testing")
-
-    app.config.update(
-        {
-            "SQLALCHEMY_DATABASE_URI": "postgresql://postgres:1234@localhost:5432/plants_test",
-            "TESTING": True,
-            "JWT_SECRET_KEY": "test-secret",
-        }
-    )
-
-    with app.app_context():
+    flask_app = create_app(TestConfig, enable_swagger=True)
+    with flask_app.app_context():
         db.create_all()
-        yield app
+        yield flask_app
         db.session.remove()
         db.drop_all()
 
 
-@pytest.fixture
+@pytest.fixture()
 def client(app):
     return app.test_client()
 
 
-@pytest.fixture
-def auth_headers(client):
-    payload = {
-        "email": "fix@test.com",
-        "username": "fixuser",
-        "password": "Password123",
-    }
-    client.post("/auth/register", json=payload)
-    login_res = client.post(
-        "/auth/login", json={"login": "fixuser", "password": "Password123"}
-    )
-
-    if login_res.status_code == 200:
-        token = login_res.json.get("access_token")
-        return {"Authorization": f"Bearer {token}"}
-    return {}
+PASSWORD = "Test1234"
 
 
-@pytest.fixture(autouse=True)
-def clean_db(app):
-    with app.app_context():
-        db.session.query(Profile).delete()
-        db.session.query(User).delete()
-        db.session.commit()
+def register(client, email, username, role="client", password=PASSWORD):
+    return client.post("/api/v1/auth/register", json={
+        "email": email, "username": username, "password": password, "role": role})
+
+
+def login(client, email, password=PASSWORD):
+    resp = client.post("/api/v1/auth/login", json={"login": email, "password": password})
+    assert resp.status_code == 200, resp.get_data(as_text=True)
+    return resp.get_json()["access_token"]
+
+
+def auth(token):
+    return {"Authorization": f"Bearer {token}"}

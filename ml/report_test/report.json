@@ -1,0 +1,122 @@
+{
+  "n": 190,
+  "accuracy": 0.9052631578947369,
+  "top3_accuracy": 0.9947368421052631,
+  "macro_precision": 0.9290043290043289,
+  "macro_recall": 0.9052631578947368,
+  "macro_f1": 0.9021331738437002,
+  "weighted_f1": 0.9021331738437001,
+  "correction_applied": true,
+  "threshold_curve": [
+    {
+      "tau": 0.2,
+      "accepted": 190,
+      "coverage": 1.0,
+      "precision": 0.9052631578947369,
+      "to_expert": 0
+    },
+    {
+      "tau": 0.3,
+      "accepted": 190,
+      "coverage": 1.0,
+      "precision": 0.9052631578947369,
+      "to_expert": 0
+    },
+    {
+      "tau": 0.4,
+      "accepted": 187,
+      "coverage": 0.9842105263157894,
+      "precision": 0.9144385026737968,
+      "to_expert": 3
+    },
+    {
+      "tau": 0.5,
+      "accepted": 178,
+      "coverage": 0.9368421052631579,
+      "precision": 0.9382022471910112,
+      "to_expert": 12
+    },
+    {
+      "tau": 0.6,
+      "accepted": 172,
+      "coverage": 0.9052631578947369,
+      "precision": 0.9534883720930233,
+      "to_expert": 18
+    },
+    {
+      "tau": 0.7,
+      "accepted": 159,
+      "coverage": 0.8368421052631579,
+      "precision": 0.9559748427672956,
+      "to_expert": 31
+    },
+    {
+      "tau": 0.8,
+      "accepted": 148,
+      "coverage": 0.7789473684210526,
+      "precision": 0.9797297297297297,
+      "to_expert": 42
+    },
+    {
+      "tau": 0.9,
+      "accepted": 137,
+      "coverage": 0.7210526315789474,
+      "precision": 0.9927007299270073,
+      "to_expert": 53
+    }
+  ],
+  "tau_for_precision_090": 0.2,
+  "most_confused": [
+    {
+      "true": "Tomato Spider mites Two-spotted spider mite",
+      "predicted": "Tomato Leaf Mold",
+      "count": 2
+    },
+    {
+      "true": "Tomato Tomato mosaic virus",
+      "predicted": "Tomato Leaf Mold",
+      "count": 2
+    },
+    {
+      "true": "Tomato Tomato mosaic virus",
+      "predicted": "Tomato healthy",
+      "count": 2
+    },
+    {
+      "true": "Apple Apple scab",
+      "predicted": "Peach healthy",
+      "count": 1
+    },
+    {
+      "true": "Blueberry healthy",
+      "predicted": "Tomato Leaf Mold",
+      "count": 1
+    },
+    {
+      "true": "Corn (maize) Cercospora leaf spot Gray leaf spot",
+      "predicted": "Corn (maize) Northern Leaf Blight",
+      "count": 1
+    },
+    {
+      "true": "Pepper, bell healthy",
+      "predicted": "Pepper, bell Bacterial spot",
+      "count": 1
+    },
+    {
+      "true": "Potato Late blight",
+      "predicted": "Potato healthy",
+      "count": 1
+    },
+    {
+      "true": "Tomato Bacterial spot",
+      "predicted": "Tomato Tomato Yellow Leaf Curl Virus",
+      "count": 1
+    },
+    {
+      "true": "Tomato Early blight",
+      "predicted": "Tomato Bacterial spot",
+      "count": 1
+    }
+  ],
+  "unmapped_folders": []
+}

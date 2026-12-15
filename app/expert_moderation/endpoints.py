@@ -2,9 +2,15 @@ from flask import request
 from flask_jwt_extended import jwt_required
 from flask_restx import Resource
 from injector import inject
+from pydantic import ValidationError
 
+from app.expert_moderation.dto import ApplyExpertDTO
 from app.expert_moderation.service import ExpertModerationService, get_current_user_id
-from app.expert_moderation.schemas import moderation_ns, moderation_action_model
+from app.expert_moderation.schemas import (
+    moderation_ns,
+    moderation_action_model,
+    apply_expert_model,
+)
 
 
 @moderation_ns.route("/expert/apply")
@@ -15,11 +21,33 @@ class ApplyForExpert(Resource):
         super().__init__(**kwargs)
 
     @jwt_required()
+    @moderation_ns.expect(apply_expert_model)
     def post(self):
-        """Подать заявку на статус эксперта"""
+        """Подать заявку на статус эксперта (сопроводительное обязательно)"""
+        try:
+            dto = ApplyExpertDTO.from_request(request)
+        except ValidationError:
+            return {
+                "message": "Сопроводительное письмо обязательно: от 30 до 1000 символов"
+            }, 400
+
         return self._service.apply_for_expert(
-            user_id=get_current_user_id()
+            user_id=get_current_user_id(),
+            note=dto.note
         ), 201
+
+
+@moderation_ns.route("/expert/my-application")
+class MyExpertApplication(Resource):
+    @inject
+    def __init__(self, service: ExpertModerationService, **kwargs):
+        self._service = service
+        super().__init__(**kwargs)
+
+    @jwt_required()
+    def get(self):
+        """Последняя заявка текущего пользователя (или null)"""
+        return self._service.get_my_application(user_id=get_current_user_id()), 200
 
 
 @moderation_ns.route("/admin/applications")

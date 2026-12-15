@@ -5,14 +5,19 @@ moderation_ns = Namespace("moderation", description="Модерация эксп
 apply_expert_model = moderation_ns.model(
     "ApplyExpert",
     {
-        "note": fields.String(description="Дополнительная информация (опционально)")
+        "note": fields.String(
+            required=True,
+            min_length=30,
+            max_length=1000,
+            description="Сопроводительное письмо: образование, опыт, специализация",
+        )
     }
 )
 
 moderation_action_model = moderation_ns.model(
     "ModerationAction",
     {
-        "status": fields.String(required=True, enum=['approve', 'declined'], description="Решение"),
+        "status": fields.String(required=True, enum=['approved', 'declined'], description="Решение"),
         "reason": fields.String(description="Причина отказа (обязательно при declined)")
     }
 )
