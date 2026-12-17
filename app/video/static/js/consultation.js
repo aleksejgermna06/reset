@@ -603,7 +603,6 @@
 
         socket.on('video:ended', () => {
             alert('Консультация завершена');
-            //window.location.href = `/expert/requests/${window.REQUEST_ID || ''}`;
             window.location.href = '/dashboard';
         });
 

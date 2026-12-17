@@ -11,8 +11,8 @@ class BonusTransaction(db.Model):
     amount = db.Column(db.Numeric(10, 2), nullable=False)
     balance_after = db.Column(db.Numeric(10, 2), nullable=False)
 
-    type = db.Column(db.String(50), nullable=False)  # 'referral_earning', 'purchase', 'withdrawal', 'expired'
-    status = db.Column(db.String(50), default='completed')  # pending, completed, failed, cancelled
+    type = db.Column(db.String(50), nullable=False)
+    status = db.Column(db.String(50), default='completed')
 
     description = db.Column(db.String(500))
     reference_id = db.Column(db.Integer)

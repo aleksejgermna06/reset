@@ -15,7 +15,6 @@ branch_labels = None
 depends_on = None
 
 def upgrade():
-    # Создаем таблицу user_settings
     op.create_table('user_settings',
         sa.Column('id', sa.Integer(), nullable=False),
         sa.Column('user_id', sa.Integer(), nullable=False),
@@ -37,5 +36,4 @@ def upgrade():
     )
 
 def downgrade():
-    # Удаляем таблицу user_settings
     op.drop_table('user_settings')

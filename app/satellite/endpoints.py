@@ -129,8 +129,6 @@ class SatelliteReports(Resource):
     @jwt_required()
     @handle_errors
     def post(self):
-        # фронт шлёт multipart: поле data (JSON) + необязательный файл photo; JSON тоже поддерживается.
-        # Создаётся заявка в вашем сервисе заявок и точка на карте, привязанная к ней.
         if (request.content_type or '').startswith('multipart/'):
             payload = json.loads(request.form.get('data', '{}'))
             photo = request.files.get('photo')
@@ -139,7 +137,6 @@ class SatelliteReports(Resource):
             photo = None
 
         data = ReportCreate(**payload)
-        # в заявку уходит только проверенное фото под ключом photo
         files = MultiDict([('photo', photo)]) if validate_report_photo(photo) else None
         report, req = SatelliteService().create_report(current_user_id(), data, self._requests, files)
         return report_with_request(report, req), 201

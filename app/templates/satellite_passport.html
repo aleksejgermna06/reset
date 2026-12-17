@@ -178,7 +178,6 @@ function render(d){
   $('#body').hidden=false;
 }
 $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share').textContent='Скопировано'}catch{prompt('Ссылка:',location.href)}};
-/* ---------- этикетка: один SVG для превью, печати и PNG ---------- */
 let LAST=null,LID=0;
 function qrData(text){
   try{

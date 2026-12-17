@@ -1,23 +1,16 @@
-/**
- * expert-dashboard.js — Логика панели эксперта
- * Инициализация, рендеринг, обработка событий
- */
 
 const ExpertDashboard = (function() {
     let expertData = null;
     let currentTab = 'new';
 
-    // === Инициализация ===
     async function init() {
         console.log('[ExpertDashboard] Initializing...');
 
-        // Проверка авторизации
         if (!ExpertAPI.getToken()) {
             window.location.href = '/';
             return;
         }
 
-        // Загрузка данных эксперта
         try {
             expertData = await ExpertAPI.getExpertProfile();
             renderExpertInfo(expertData);
@@ -28,30 +21,24 @@ const ExpertDashboard = (function() {
             return;
         }
 
-        // Загрузка заявок для активной вкладки
         await loadRequestsForTab(currentTab);
 
-        // Навешиваем обработчики
         bindEventListeners();
 
         console.log('[ExpertDashboard] Initialized ✓');
     }
 
-    // === Рендеринг: информация эксперта ===
     function renderExpertInfo(data) {
-        // Имя в навбаре
         const nameEl = document.getElementById('expertName');
         if (nameEl) {
             nameEl.textContent = data.full_name || data.username || 'Эксперт';
         }
 
-        // Рейтинг
         const ratingEl = document.getElementById('expertRating');
         if (ratingEl && data.avg_rating) {
             ratingEl.textContent = parseFloat(data.avg_rating).toFixed(1);
         }
 
-        // Аватар (если есть)
         if (data.avatar) {
             document.querySelectorAll('.expert-avatar').forEach(el => {
                 el.src = data.avatar;
@@ -60,7 +47,6 @@ const ExpertDashboard = (function() {
         }
     }
 
-    // === Рендеринг: статистика ===
     function renderStats(stats) {
         const mappings = {
             'pendingCount': stats.pending_requests || 0,
@@ -75,7 +61,6 @@ const ExpertDashboard = (function() {
             if (el) el.textContent = value;
         });
 
-        // Рейтинг в карточке
         if (stats.avg_rating) {
             const ratingCard = document.querySelector('.stat-card.rating .stat-number');
             if (ratingCard) {
@@ -84,7 +69,6 @@ const ExpertDashboard = (function() {
         }
     }
 
-    // === Загрузка заявок для вкладки ===
     async function loadRequestsForTab(tabName) {
         const container = document.querySelector(`#${tabName} .tab-content-inner`);
         if (!container) return;
@@ -114,7 +98,6 @@ const ExpertDashboard = (function() {
         }
     }
 
-    // === Рендеринг: доступные заявки (вкладка "Новые") ===
     function renderAvailableRequests(requests, container) {
         if (!requests || requests.length === 0) {
             container.innerHTML = '<div class="text-center text-muted py-4">Нет новых заявок</div>';
@@ -159,7 +142,6 @@ const ExpertDashboard = (function() {
         container.innerHTML = html;
     }
 
-    // === Рендеринг: мои отклики ===
     function renderMyResponses(responses, container) {
         if (!responses || responses.length === 0) {
             container.innerHTML = '<div class="text-center text-muted py-4">Вы ещё не откликались на заявки</div>';
@@ -207,7 +189,6 @@ const ExpertDashboard = (function() {
         container.innerHTML = html;
     }
 
-    // === Рендеринг: в работе / завершённые ===
     function renderExpertOrders(orders, container, tabName) {
         if (!orders || orders.length === 0) {
             container.innerHTML = `<div class="text-center text-muted py-4">Нет заявок ${tabName === 'active' ? 'в работе' : 'завершённых'}</div>`;
@@ -257,9 +238,7 @@ const ExpertDashboard = (function() {
         container.innerHTML = html;
     }
 
-    // === Обработчики событий ===
     function bindEventListeners() {
-        // Переключение вкладок
         document.querySelectorAll('#expertTabs .nav-link').forEach(tab => {
             tab.addEventListener('shown.bs.tab', (e) => {
                 currentTab = e.target.getAttribute('data-bs-target').replace('#', '');
@@ -267,7 +246,6 @@ const ExpertDashboard = (function() {
             });
         });
 
-        // Модальное окно отклика
         document.getElementById('responseModal')?.addEventListener('show.bs.modal', function(event) {
             const button = event.relatedTarget;
             const requestId = button?.getAttribute('data-request-id');
@@ -275,7 +253,6 @@ const ExpertDashboard = (function() {
             document.getElementById('responseModal').dataset.requestId = requestId;
         });
 
-        // Отправка отклика
         document.querySelector('#responseModal .btn-expert-primary')?.addEventListener('click', async function() {
             const modal = document.getElementById('responseModal');
             const requestId = modal.dataset.requestId;
@@ -290,16 +267,13 @@ const ExpertDashboard = (function() {
             try {
                 await ExpertAPI.submitResponse(requestId, data);
 
-                // Закрыть модалку
                 const bsModal = bootstrap.Modal.getInstance(modal);
                 bsModal.hide();
 
-                // Обновить счётчики
                 updatePendingCount(-1);
 
                 showMessage('✅ Отклик успешно отправлен!', 'success');
 
-                // Перезагрузить вкладку
                 loadRequestsForTab(currentTab);
             } catch (e) {
                 showMessage('❌ Ошибка: ' + e.message, 'danger');
@@ -307,7 +281,6 @@ const ExpertDashboard = (function() {
         });
     }
 
-    // === Вспомогательные функции ===
     function updatePendingCount(delta) {
         const els = ['pendingCount', 'newRequestsCount', 'heroNewCount'];
         els.forEach(id => {
@@ -320,7 +293,6 @@ const ExpertDashboard = (function() {
     }
 
     function showMessage(text, type = 'info') {
-        // Можно добавить toast-уведомления
         console.log(`[${type.toUpperCase()}] ${text}`);
     }
 
@@ -354,7 +326,6 @@ const ExpertDashboard = (function() {
         return map[status] || status;
     }
 
-    // === Глобальные функции (вызываются из HTML) ===
     window.viewRequest = function(requestId) {
         window.location.href = `/expert/requests/${requestId}`;
     };
@@ -372,12 +343,10 @@ const ExpertDashboard = (function() {
 
     window.completeRequest = function(requestId) {
         if (confirm('Завершить работу по этой заявке?')) {
-            // Реализовать API-вызов
             showMessage('Заявка завершена', 'success');
         }
     };
 
-    // === Публичный API модуля ===
     return {
         init,
         loadRequestsForTab,
@@ -387,7 +356,6 @@ const ExpertDashboard = (function() {
 
 })();
 
-// === Автозапуск при загрузке ===
 document.addEventListener('DOMContentLoaded', () => {
     ExpertDashboard.init();
 });

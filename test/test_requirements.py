@@ -19,9 +19,6 @@ from sqlalchemy.exc import IntegrityError
 from .conftest import PASSWORD, auth, login
 
 
-# --------------------------------------------------------------------------- #
-# Вспомогательные функции
-# --------------------------------------------------------------------------- #
 def _uid() -> str:
     return uuid.uuid4().hex[:10]
 
@@ -80,9 +77,6 @@ def make_diagnosis_with_tracker(request_id, expert_id, client_id, completed=True
     return diagnosis, tracker
 
 
-# --------------------------------------------------------------------------- #
-# FR-6, BR-01: загрузка файла недопустимого типа
-# --------------------------------------------------------------------------- #
 def test_upload_invalid_file_type(app, client):
     owner = make_user("client")
     req = make_request(owner.id)
@@ -99,10 +93,6 @@ def test_upload_invalid_file_type(app, client):
     assert resp.get_json()["error"] == "INVALID_FILE_TYPE"
 
 
-
-# --------------------------------------------------------------------------- #
-# FR-18: повторный callback платежа не меняет баланс эксперта повторно
-# --------------------------------------------------------------------------- #
 def test_repeated_payment_callback_does_not_credit_twice(app):
     from app.expert.enums.transaction_enums import TransactionStatus
     from app.finance.payment_users.service_payment import PaymentService
@@ -129,7 +119,7 @@ def test_repeated_payment_callback_does_not_credit_twice(app):
 
     repo.update_status.side_effect = complete
 
-    service = PaymentService.__new__(PaymentService)  # без Redis-зависимостей конструктора
+    service = PaymentService.__new__(PaymentService)
     service.transaction_repo = repo
     service.expert_service = MagicMock()
 
@@ -148,9 +138,6 @@ def test_repeated_payment_callback_does_not_credit_twice(app):
 )
 
 
-# --------------------------------------------------------------------------- #
-# BR-02: повторный отклик эксперта на одну заявку
-# --------------------------------------------------------------------------- #
 def test_repeated_expert_response_rejected(app, client):
     owner = make_user("client")
     expert = make_user("expert", verified=True)
@@ -168,11 +155,6 @@ def test_repeated_expert_response_rejected(app, client):
     assert second.get_json()["error"] == "RESPONSE_ALREADY_SENT"
 
 
-
-
-# --------------------------------------------------------------------------- #
-# BR-06: повторная оценка эксперта по заявке
-# --------------------------------------------------------------------------- #
 def test_repeated_expert_rating_rejected(app, client):
     owner = make_user("client")
     expert = make_user("expert")
@@ -189,9 +171,6 @@ def test_repeated_expert_rating_rejected(app, client):
     assert second.get_json()["error"] == "RATING_ALREADY_EXISTS"
 
 
-# --------------------------------------------------------------------------- #
-# BR-07: постановка диагноза создаёт трекер на сегодня + 14 дней
-# --------------------------------------------------------------------------- #
 def _diagnosis_service():
     from app.diagnoses.repository import DiagnosisRepository
     from app.diagnoses.service import DiagnosisService
@@ -222,9 +201,6 @@ def test_diagnosis_creates_tracker_in_14_days(app):
     assert Diagnosis.query.filter_by(request_id=req.id).count() == 1
 
 
-# --------------------------------------------------------------------------- #
-# RL-1: ошибка при сохранении диагноза откатывает транзакцию
-# --------------------------------------------------------------------------- #
 def test_diagnosis_failure_rolls_back_transaction(app, monkeypatch):
     from app import db
     from app.models import Diagnosis, RecoveryTracker
@@ -240,15 +216,12 @@ def test_diagnosis_failure_rolls_back_transaction(app, monkeypatch):
 
     with pytest.raises(RuntimeError):
         service.send_diagnosis(expert.id, req_id, _diagnosis_input())
-    db.session.rollback()  # то же делает Flask-SQLAlchemy при завершении запроса
+    db.session.rollback()
 
     assert Diagnosis.query.filter_by(request_id=req_id).count() == 0
     assert RecoveryTracker.query.join(Diagnosis).filter(Diagnosis.request_id == req_id).count() == 0
 
 
-# --------------------------------------------------------------------------- #
-# PR-1: время ответа на запрос списка заявок не более 2 секунд
-# --------------------------------------------------------------------------- #
 def test_requests_list_response_time_under_2s(app, client):
     from app import db
     from app.models.request import Request

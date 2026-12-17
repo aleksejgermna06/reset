@@ -218,7 +218,6 @@ class RecommendationRepository:
                 ml_class_label=label,
                 care_profile={"light": "bright_indirect", "watering": "moderate"},
                 partner_name="GreenPartner",
-                # partner_url=f"https://partner.example/plants/{slug}",
                 partner_url=f"/plant-shop?plant={slug}",
                 image_url="/static/placeholder.png",
                 description=f"Партнёрское растение: {label}",

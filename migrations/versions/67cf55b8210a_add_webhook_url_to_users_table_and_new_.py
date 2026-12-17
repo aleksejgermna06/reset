@@ -8,7 +8,6 @@ Create Date: 2026-04-29 09:10:12.714830
 from alembic import op
 import sqlalchemy as sa
 
-# revision identifiers, used by Alembic.
 revision = '67cf55b8210a'
 down_revision = '484668c4ece1'
 branch_labels = None
@@ -16,10 +15,8 @@ depends_on = None
 
 
 def upgrade():
-    # ✅ 1. Добавляем webhook_url в таблицу users
     op.add_column('users', sa.Column('webhook_url', sa.String(length=500), nullable=True))
 
-    # ✅ 2. Создаем новые таблицы для финансов
     op.create_table('idempotency_keys',
         sa.Column('key', sa.String(length=255), nullable=False),
         sa.Column('response', sa.JSON(), nullable=False),
@@ -104,11 +101,7 @@ def upgrade():
         sa.PrimaryKeyConstraint('id')
     )
 
-    # ✅ 3. НЕ ТРОГАЕМ expert_applications и transactions
-
-
 def downgrade():
-    # Откатываем в обратном порядке
     op.drop_table('financial_transactions')
     op.drop_table('withdrawal_requests')
     op.drop_table('rate_limit_logs')

@@ -7,7 +7,7 @@ class RateLimitLog(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
-    action = db.Column(db.String(100), nullable=False)  # payment, withdrawal
+    action = db.Column(db.String(100), nullable=False)
     timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     blocked = db.Column(db.Boolean, default=False)
 

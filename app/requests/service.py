@@ -157,13 +157,6 @@ class RequestService:
         NotificationService.notify_new_request(new_request.id, user_id)
 
         return new_request
-        # return self.create_request_with_photos(
-        #     user_id=user_id,
-        #     description=description,
-        #     care_conditions=care_conditions,
-        #     files=files,
-        #     json_payload=json_payload,
-        # )
 
     def get_diagnostic_request(self, request_id: int) -> Request:
         request_obj = self._requests.get_diagnostic_request(request_id)
@@ -230,19 +223,15 @@ class RequestService:
 
         user = self._requests.find_by_id(user_id)
 
-        # Проверка прав доступа
         if user.role in [UserRole.EXPERT, UserRole.ADMIN]:
-            # Эксперты и админы видят всё
             pass
 
-        # Проверяем статус оплаты
         payment = FinancialTransaction.query.filter_by(
             request_id=request_id,
             transaction_type=TransactionType.PAYMENT,
             status=TransactionStatus.COMPLETED
         ).first()
 
-        # Находим принятый отклик
         accepted_response = None
         if request_obj.responses:
             for resp in request_obj.responses:
@@ -250,7 +239,6 @@ class RequestService:
                     accepted_response = resp
                     break
 
-        # Формируем ответ
         result = {
             "id": request_obj.id,
             "description": request_obj.description,
@@ -262,7 +250,6 @@ class RequestService:
                                                                           'value') else request_obj.payment_status,
         }
 
-        # Добавляем информацию об оплате
         if accepted_response:
             result["selected_price"] = float(accepted_response.price) if hasattr(accepted_response, 'price') else None
             result["selected_expert_id"] = accepted_response.expert_id
@@ -272,7 +259,6 @@ class RequestService:
             result["selected_expert_id"] = None
             result["selected_expert_name"] = None
 
-        # Флаги для фронта
         if request_obj.status == RequestStatus.EXPERT_SELECTED:
             if payment:
                 result["requires_payment"] = False
@@ -292,14 +278,12 @@ class RequestService:
         from app.finance.payment_users import TransactionStatus, TransactionType
         from app.requests.enums.statuses import RequestStatus
 
-        # Проверяем статус оплаты через финансовые транзакции
         payment = FinancialTransaction.query.filter_by(
             request_id=request.id,
             transaction_type=TransactionType.PAYMENT,
             status=TransactionStatus.COMPLETED
         ).first()
 
-        # ✅ Используем только существующие поля
         result = {
             "id": request.id,
             "description": request.description,
@@ -311,9 +295,7 @@ class RequestService:
                                                                       'value') else request.payment_status,
         }
 
-        # ✅ Определяем, требуется ли оплата (на основе payment_status и статуса заявки)
         if request.status == RequestStatus.EXPERT_SELECTED:
-            # Проверяем есть ли успешная оплата через financial_transactions
             if payment:
                 result["requires_payment"] = False
                 result["is_paid"] = True
@@ -324,7 +306,6 @@ class RequestService:
             result["requires_payment"] = False
             result["is_paid"] = bool(payment)
 
-        # ✅ Добавляем цену из отклика (если нужно, ищем accepted response)
         accepted_response = None
         if request.responses:
             for resp in request.responses:
@@ -423,7 +404,7 @@ class RequestService:
             logger.info(f"Expert selected notification sent to expert {response.expert_id} for request {request.id}")
 
             telegram_title = "🎉 Вас выбрали экспертом!"
-            telegram_message = f"Клиент выбрал вас для работы\n\n💰 Сумма: {float(response.price)} ₽\n📋 Заявка #{request.id}"
+            telegram_message = f"Клиент выбрал вас для работы\n\n💰 Сумма: {float(response.price)} Br\n📋 Заявка #{request.id}"
 
             telegram_success = TelegramService.send_to_user(
                 user_id=response.expert_id,
@@ -443,7 +424,7 @@ class RequestService:
             notification_client = Notification(
                 to_user_id=user_id,
                 from_user_id=response.expert_id,
-                message=f"💳 Эксперт выбран! Для продолжения необходимо оплатить услугу в размере {float(response.price)} ₽.",
+                message=f"💳 Эксперт выбран! Для продолжения необходимо оплатить услугу в размере {float(response.price)} Br.",
                 notification_type=NotificationType.IN_APP,
                 is_read=False
             )

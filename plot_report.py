@@ -4,7 +4,7 @@ import json
 import os
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")  # чтобы работало без графической оболочки в Docker
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -16,11 +16,9 @@ def main():
 
     os.makedirs(args.out_dir, exist_ok=True)
 
-    # --- 1. Загружаем отчёт ---
     with open(os.path.join(args.input_dir, "report.json"), "r", encoding="utf-8") as f:
         report = json.load(f)
 
-    # --- 2. Матрица ошибок (для реальной модели) ---
     cm_path = os.path.join(args.input_dir, "confusion_matrix.csv")
     if os.path.exists(cm_path):
         cm = pd.read_csv(cm_path, index_col=0)
@@ -37,14 +35,11 @@ def main():
         plt.close()
         print("Сохранено: fig_real_confusion_matrix.png")
 
-    # --- 3. Метрики по классам (per_class.csv) ---
     pc_path = os.path.join(args.input_dir, "per_class.csv")
     if os.path.exists(pc_path):
         pc = pd.read_csv(pc_path)
-        # Сортируем по F1 для наглядности
         pc = pc.sort_values("f1", ascending=True)
 
-        # Столбчатая диаграмма F1 по всем классам
         plt.figure(figsize=(12, 10))
         plt.barh(pc["class"], pc["f1"], color="tab:blue")
         plt.xlabel("F1-мера")
@@ -55,7 +50,6 @@ def main():
         plt.close()
         print("Сохранено: fig_real_f1_per_class.png")
 
-        # Топ-10 худших классов (для текста диплома)
         worst = pc.head(10)
         plt.figure(figsize=(9, 6))
         plt.barh(worst["class"], worst["f1"], color="tab:red")
@@ -67,7 +61,6 @@ def main():
         plt.close()
         print("Сохранено: fig_real_worst10_f1.png")
 
-    # --- 4. Кривая порога (threshold_curve) ---
     if "threshold_curve" in report:
         curve = report["threshold_curve"]
         taus = [r["tau"] for r in curve]
@@ -89,7 +82,6 @@ def main():
         plt.close()
         print("Сохранено: fig_real_threshold_curve.png")
 
-    # --- 5. Сводная таблица (метрики + целевые значения) ---
     summary = {
         "Показатель": ["Accuracy", "Macro-F1", "Weighted-F1", "Top-3 accuracy", "N"],
         "Цель": [0.90, 0.85, "-", 0.97, "-"],

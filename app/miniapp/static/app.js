@@ -6,14 +6,12 @@ const ST = {new:['Новая','🆕','#F2B94B'],expert_selected:['Эксперт
 let token, tab = 'home', flt = 'all', q = '', last = null;
 const S = {me: null, reqs: null, set: null, garden: [], hist: []};
 
-/* ---- хранилище: Telegram CloudStorage, в браузере localStorage ---- */
 const store = {
   get: k => new Promise(r => tg?.CloudStorage ? tg.CloudStorage.getItem(k, (e, v) => r(v ? JSON.parse(v) : null)) : r(JSON.parse(localStorage.getItem(k) || 'null'))),
   set: (k, v) => new Promise(r => { const s = JSON.stringify(v); tg?.CloudStorage ? tg.CloudStorage.setItem(k, s, () => r()) : (localStorage.setItem(k, s), r()); })
 };
 const saveGarden = () => store.set('garden', S.garden), saveHist = () => store.set('hist', S.hist.slice(0, 6));
 
-/* ---- API ---- */
 const DEMO_DB = {
   me: {username: 'Анна', bonus: 480, active: 2, level: 'Садовод', next: 700},
   requests: [
@@ -34,7 +32,6 @@ async function auth() {
   const j = await r.json(); if (!r.ok) throw new Error(j.error); token = j.token;
 }
 
-/* ---- помощники ---- */
 const ring = (p, size, label, c = 'var(--leaf)') => { const R = 42, L = 2 * Math.PI * R;
   return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L * Math.max(0, Math.min(1, p))} ${L}" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle">${label}</text></svg>`; };
 const daysLeft = p => p.every - Math.floor((Date.now() - p.last) / 864e5);
@@ -44,7 +41,6 @@ const openSheet = h => { $('sheetBody').innerHTML = h; $('sheet').classList.add(
 const closeSheet = () => { $('sheet').classList.remove('open'); tg?.BackButton?.hide(); };
 const share = t => { const u = 'https://t.me/share/url?url=' + encodeURIComponent(location.origin + '/miniapp/') + '&text=' + encodeURIComponent(t); tg ? tg.openTelegramLink(u) : window.open(u); };
 
-/* ---- экраны ---- */
 function reqCard(r) { const [t, e, c] = ST[r.status] || ['—', '❓', '#888'];
   return `<div class="card tap row" data-a="req" data-v="${r.id}" tabindex="0"><div class="dot" style="--c:${c}">${e}</div><div class="grow"><div class="ell"><b>Заявка #${r.id}</b></div><div class="mute ell">${esc(r.description)}</div></div><span class="chip" style="--c:${c}">${t}</span></div>`; }
 const V = {
@@ -52,8 +48,8 @@ const V = {
     const m = S.me, rs = S.reqs; if (!m || !rs) return '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
     const list = rs.filter(r => (flt === 'all' || (flt === 'active' ? ['new','expert_selected','in_progress'].includes(r.status) : ['diagnosed','closed'].includes(r.status))) && (!q || (r.description + r.id).toLowerCase().includes(q.toLowerCase())));
     const u = tg?.initDataUnsafe?.user, due = dueCount();
-    return `<div class="hero"><div class="ava" style="${u?.photo_url ? `background-image:url(${esc(u.photo_url)})` : ''}">${u?.photo_url ? '' : '🌿'}</div><div class="grow"><h1>${esc(m.username)}</h1><div class="mute">${esc(m.level)} · ${m.bonus} ₽ бонусов</div></div></div>
-    <div class="bento"><div class="card tall">${ring(m.bonus / m.next, 112, Math.round(m.bonus / m.next * 100) + '%')}<div class="mute">До уровня «${m.next} ₽»<br>осталось ${Math.max(0, m.next - m.bonus)} ₽</div></div>
+    return `<div class="hero"><div class="ava" style="${u?.photo_url ? `background-image:url(${esc(u.photo_url)})` : ''}">${u?.photo_url ? '' : '🌿'}</div><div class="grow"><h1>${esc(m.username)}</h1><div class="mute">${esc(m.level)} · ${m.bonus} Br бонусов</div></div></div>
+    <div class="bento"><div class="card tall">${ring(m.bonus / m.next, 112, Math.round(m.bonus / m.next * 100) + '%')}<div class="mute">До уровня «${m.next} Br»<br>осталось ${Math.max(0, m.next - m.bonus)} Br</div></div>
     <div class="card tap" data-a="tab" data-v="home"><div class="big">${m.active}</div><div class="mute">активных заявок</div></div>
     <div class="card tap" data-a="tab" data-v="garden"><div class="big" style="color:${due ? 'var(--amber)' : 'inherit'}">${due || S.garden.length}</div><div class="mute">${due ? 'нужно полить' : 'растений в саду'}</div></div></div>
     <div class="qa"><button data-a="tab" data-v="scan"><b>📷</b>Диагностика</button><button data-a="qr"><b>🔳</b>Скан QR</button><button data-a="addplant"><b>🪴</b>В сад</button></div>
@@ -104,7 +100,6 @@ async function load() {
   render();
 }
 
-/* ---- действия ---- */
 const EMOJI = ['🪴', '🌵', '🌿', '🌸', '🍃', '🌺'];
 const A = {
   tab: v => { tab = v; hap(); render(); scrollTo(0, 0); },
@@ -112,7 +107,7 @@ const A = {
   search: () => {},
   req(id) { const r = S.reqs.find(x => x.id == id), [t, , c] = ST[r.status] || ['—', '', '#888'];
     const n = ['new','expert_selected','in_progress','diagnosed','closed'].indexOf(r.status) + 1;
-    openSheet(`<div class="row"><h2 class="grow">Заявка #${r.id}</h2><span class="chip" style="--c:${c}">${t}</span></div><p>${esc(r.description)}</p><div class="mute">Создана ${esc(r.created_at)}${r.price ? ' · ' + r.price + ' ₽' : ''}</div>
+    openSheet(`<div class="row"><h2 class="grow">Заявка #${r.id}</h2><span class="chip" style="--c:${c}">${t}</span></div><p>${esc(r.description)}</p><div class="mute">Создана ${esc(r.created_at)}${r.price ? ' · ' + r.price + ' Br' : ''}</div>
     <div class="tl">${['Заявка создана','Эксперт выбран','Идёт разбор','Диагноз готов','Закрыта'].slice(0, Math.max(1, n)).map(s => `<div>${s}</div>`).join('')}</div>
     ${['expert_selected','in_progress'].includes(r.status) ? '<button class="btn" data-a="expert">Открыть чат с экспертом</button>' : ''}${r.payment_status === 'pending' ? `<button class="btn alt" data-a="pay" data-v="${r.id}">Оплатить</button>` : ''}`); },
   expert: () => tg ? tg.close() : closeSheet(),
@@ -158,7 +153,6 @@ $('file').addEventListener('change', async e => {
   tg?.HapticFeedback?.notificationOccurred('success'); render();
 });
 
-/* ---- запуск ---- */
 const theme = () => document.documentElement.dataset.theme = tg?.colorScheme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 theme(); tg?.onEvent?.('themeChanged', theme);
 if (tg) { tg.ready(); tg.expand(); tg.disableVerticalSwipes?.(); tg.BackButton.onClick(closeSheet); tg.setHeaderColor?.('bg_color'); }

@@ -9,7 +9,6 @@ from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
-# revision identifiers, used by Alembic.
 revision = 'a4cdbe281ab4'
 down_revision = '5c2f3181df51'
 branch_labels = None
@@ -40,4 +39,3 @@ def upgrade():
 
 def downgrade():
     op.drop_table('satellite_reports')
-    # ### end Alembic commands ###

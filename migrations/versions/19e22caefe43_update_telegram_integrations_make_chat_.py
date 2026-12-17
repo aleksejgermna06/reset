@@ -9,7 +9,6 @@ from alembic import op
 import sqlalchemy as sa
 
 
-# revision identifiers, used by Alembic.
 revision = '19e22caefe43'
 down_revision = '12f03313d1c4'
 branch_labels = None
@@ -17,7 +16,6 @@ depends_on = None
 
 
 def upgrade():
-    # Только изменения для telegram_integrations
     op.alter_column('telegram_integrations', 'chat_id',
                     existing_type=sa.String(length=50),
                     nullable=True)

@@ -1,7 +1,6 @@
 from flask_restx import fields
 
 
-
 crdt_op_model = {
     "field": fields.String(required=True, description="Field key"),
     "value": fields.String(description="String value"),

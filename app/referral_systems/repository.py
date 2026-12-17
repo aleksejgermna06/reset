@@ -4,7 +4,6 @@ from app.models.bonus_transactions import BonusTransaction
 from app.models.referral_clicks import ReferralClick
 
 
-
 class ReferralRepository:
 
     @staticmethod

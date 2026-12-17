@@ -91,7 +91,6 @@ class RequestTransactions(Resource):
         )
 
 
-
 @payment_ns.route("/telegram-stars")
 class TelegramStarsPayment(Resource):
     @payment_ns.expect(telegram_payment_request_model)

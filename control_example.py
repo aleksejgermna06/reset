@@ -13,9 +13,6 @@ from collections import Counter, defaultdict
 OUT = "figures_control"
 os.makedirs(OUT, exist_ok=True)
 
-# ============================================================
-# 1. МАТРИЦА ОШИБОК (таблица 66)
-# ============================================================
 CLASSES = ["Late Blight", "Early Blight", "Leaf Mold", "healthy"]
 CM = np.array([
     [26, 2, 1, 1],
@@ -62,15 +59,11 @@ print(f"{'Macro':<15}{int(m['n']):>10}{int(m['n']):>11}"
 print(f"{'Weighted F1':<47}{m['weighted_f1']:>9.4f}")
 print(f"\nAccuracy = {m['accuracy']:.4f}")
 
-# Проверка (assert) — если не совпадает, скрипт упадёт с ошибкой
 assert abs(m["accuracy"] - 0.840) < 1e-3
 assert abs(m["macro_f1"] - 0.8368) < 1e-3
 assert abs(m["weighted_f1"] - 0.8391) < 1e-3
 print("[OK] Таблица 66 воспроизведена (accuracy=0,840; Macro-F1=0,8368; Weighted-F1=0,8391)")
 
-# ============================================================
-# 2. TOP-3 И ПОРОГ (таблицы 67-68)
-# ============================================================
 PROBS = [
     ("Late Blight",  ["Late Blight", "Early Blight", "Leaf Mold"], 0.82),
     ("Late Blight",  ["Early Blight", "Late Blight", "healthy"], 0.46),
@@ -122,9 +115,6 @@ assert abs(top1_acc - 7/12) < 1e-3
 assert abs(top3_acc - 10/12) < 1e-3
 print("[OK] Top-1 (58,3 %) и Top-3 (83,3 %) воспроизведены")
 
-# ============================================================
-# 3. КОРРЕКТИРУЮЩИЙ СЛОЙ (таблицы 69-71)
-# ============================================================
 def _signature(labels):
     return " | ".join([str(x).strip() for x in labels[:3] if str(x).strip()])
 
@@ -178,17 +168,12 @@ assert abs(entry["best_ratio"] - 0.75) < 1e-9
 assert entry["support"] == 4
 assert abs(score - 0.99) < 1e-3
 
-# Сценарий Б: единственная запись
 single = [{"ai_predictions": ["Tomato Leaf Mold", "Tomato healthy", "Tomato Early Blight"],
            "expert_label": "Tomato Early Blight"}]
 assert train_correction_model(single, min_support=1) != {}
 assert train_correction_model(single, min_support=3) == {}
 print("[OK] Таблицы 69-71 воспроизведены (D=40 %, Late Blight/0,75/4, score=0,99, min_support=3 отбрасывает)")
 
-# ============================================================
-# 4. РИСУНКИ 118, 119, 120
-# ============================================================
-# Рисунок 118 — матрица ошибок
 fig, ax = plt.subplots(figsize=(6.5, 5.5))
 im = ax.imshow(CM, cmap="Blues")
 ax.set_xticks(range(len(CLASSES))); ax.set_yticks(range(len(CLASSES)))
@@ -207,7 +192,6 @@ plt.tight_layout()
 plt.savefig(f"{OUT}/fig118_confusion_matrix.png", dpi=300)
 plt.close()
 
-# Рисунок 119 — метрики по классам (с числами над столбиками)
 x = np.arange(len(CLASSES)); w = 0.25
 fig, ax = plt.subplots(figsize=(10, 6))
 
@@ -215,13 +199,12 @@ bars1 = ax.bar(x - w, m["precision"], w, label="Precision", color="tab:blue")
 bars2 = ax.bar(x,     m["recall"],    w, label="Recall",    color="tab:orange")
 bars3 = ax.bar(x + w, m["f1"],        w, label="F1",        color="tab:green")
 
-# Функция для подписей
 def add_labels(bars, values):
     for bar, val in zip(bars, values):
         height = bar.get_height()
-        ax.annotate(f'{val:.3f}',             # текст (3 знака после запятой)
+        ax.annotate(f'{val:.3f}',
                     xy=(bar.get_x() + bar.get_width() / 2, height),
-                    xytext=(0, 3),            # сдвиг вверх на 3 пункта
+                    xytext=(0, 3),
                     textcoords="offset points",
                     ha='center', va='bottom',
                     fontsize=9, fontweight='bold')
@@ -232,7 +215,7 @@ add_labels(bars3, m["f1"])
 
 ax.set_xticks(x)
 ax.set_xticklabels(CLASSES, rotation=20, ha="right")
-ax.set_ylim(0, 1.15)  # чуть выше, чтобы числа не обрезались
+ax.set_ylim(0, 1.15)
 ax.set_ylabel("Значение")
 ax.set_title("Precision, Recall и F1 по классам (контрольный пример)")
 ax.legend(loc="upper right")
@@ -241,7 +224,6 @@ plt.tight_layout()
 plt.savefig(f"{OUT}/fig119_per_class.png", dpi=300)
 plt.close()
 
-# Рисунок 120 — кривая порога
 taus = [r["tau"] for r in curve]
 covs = [r["coverage"] * 100 for r in curve]
 precs = [r["precision"] * 100 for r in curve]

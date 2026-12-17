@@ -95,7 +95,6 @@ def create_app(config_object=None, enable_swagger=True):
     from app.telegram.webhook import telegram_bp
 
     flask_app.register_blueprint(telegram_bp)
-    # async_mode='threading',             gevent
     socketio.init_app(
         flask_app,
         async_mode="threading",

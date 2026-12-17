@@ -1,59 +1,3 @@
-# import os
-# from celery import Celery
-# from celery.schedules import crontab
-# from app import create_app
-#
-# celery = Celery(
-#     __name__,
-#     broker=os.getenv("CELERY_BROKER_URL", "redis://redis:6379/0"),
-#     backend=os.getenv("CELERY_RESULT_BACKEND", "redis://redis:6379/1"),
-#     include=[
-#         "app.tasks.image_analysis",
-#         "app.tasks.ml_retraining",
-#         "app.tasks.notification_tasks",
-#         "app.recommendations.tasks",
-#     ],
-# )
-#
-# task_always_eager = os.getenv("CELERY_TASK_ALWAYS_EAGER", "false").lower() == "true"
-#
-# celery.conf.update(
-#     task_always_eager=task_always_eager,
-#     task_serializer="json",
-#     accept_content=["json"],
-#     result_serializer="json",
-#     timezone="UTC",
-#     enable_utc=True,
-#     task_ignore_result=task_always_eager,
-#     broker_connection_retry_on_startup=True,
-#     beat_schedule={
-#         "train-recommendation-als": {
-#             "task": "recommendations.train_als",
-#             "schedule": 3600.0 * 6,
-#         },
-#         "retrain-ml-corrections-weekly": {
-#             "task": "ml.retrain_corrections",
-#             "schedule": crontab(hour=3, minute=0, day_of_week=1),
-#         },
-#     },
-# )
-#
-#
-# _app_instance = None
-#
-# def get_flask_app():
-#     global _app_instance
-#     if _app_instance is None:
-#         _app_instance = create_app(enable_swagger=False)
-#     return _app_instance
-#
-# class ContextTask(celery.Task):
-#     def __call__(self, *args, **kwargs):
-#         app = get_flask_app()
-#         with app.app_context():
-#             return self.run(*args, **kwargs)
-#
-# celery.Task = ContextTask
 
 import os
 
@@ -202,7 +146,7 @@ celery.conf.update(
         },
         "check-failed-payments": {
             "task": "app.tasks.payment_tasks.check_failed_payments",
-            "schedule": 300.0,  # Каждые 5 минут
+            "schedule": 300.0,
             "options": {
                 "queue": "payment_queue",
                 "priority": 2,

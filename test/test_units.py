@@ -4,15 +4,15 @@ import re
 
 import pytest
 
-PASSWORD_RE = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"  # правило из RegisterBody
+PASSWORD_RE = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
 
 
 @pytest.mark.parametrize("password, ok", [
     ("Test1234", True),
-    ("testtest1", False),   # нет заглавной буквы
-    ("TESTTEST1", False),   # нет строчной буквы
-    ("Testtest", False),    # нет цифры
-    ("Te1", False),         # короче 8 символов
+    ("testtest1", False),
+    ("TESTTEST1", False),
+    ("Testtest", False),
+    ("Te1", False),
 ])
 def test_password_policy(password, ok):
     assert bool(re.match(PASSWORD_RE, password)) is ok

@@ -1,4 +1,3 @@
-/* Service worker — offline shell cache + background sync trigger */
 'use strict';
 
 const CACHE_NAME = 'plant-detective-v1';

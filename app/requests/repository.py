@@ -10,7 +10,6 @@ from app.models.request import Request
 from app.utils.time import utc_now
 
 
-
 class RequestRepository:
     def __init__(self):
         self._session = db.session
@@ -46,15 +45,6 @@ class RequestRepository:
         )
         return items, total
 
-    # def list_available_for_expert(self, expert_user_id: int) -> List[Request]:
-    #     return (
-    #         self._session.query(Request)
-    #         .filter(
-    #             Request.status == RequestStatus.NEW,
-    #             Request.client_id != expert_user_id,
-    #         )
-    #         .all()
-    #     )
     def list_available_for_expert(self, expert_user_id: int, page: int = 1, per_page: int = 10) -> Tuple[
         List[Request], int]:
         query = self._session.query(Request).filter(

@@ -16,7 +16,7 @@ class WebhookEvent(db.Model):
     next_retry_at = db.Column(db.DateTime, nullable=True)
     last_error = db.Column(db.Text, nullable=True)
 
-    status = db.Column(db.String(50), default='pending')  # pending, success, failed, dead
+    status = db.Column(db.String(50), default='pending')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     completed_at = db.Column(db.DateTime, nullable=True)
 

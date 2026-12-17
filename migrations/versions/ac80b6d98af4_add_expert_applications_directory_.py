@@ -9,7 +9,6 @@ from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
-# revision identifiers, used by Alembic.
 revision = 'ac80b6d98af4'
 down_revision = '2ffcb8cb43a7'
 branch_labels = None
@@ -32,7 +31,7 @@ def upgrade():
                     sa.Column('expert_id', sa.Integer(), nullable=False),
                     sa.Column('admin_id', sa.Integer(), nullable=True),
                     sa.Column('status', sa.Enum('pending', 'approved', 'declined', name='application_status_enum'),
-                              nullable=False),  # ← новое имя
+                              nullable=False),
                     sa.Column('rejection_comment', sa.Text(), nullable=True),
                     sa.Column('created_at', sa.DateTime(), nullable=True),
                     sa.ForeignKeyConstraint(['admin_id'], ['users.id'], ondelete='SET NULL'),
@@ -59,16 +58,15 @@ def upgrade():
     with op.batch_alter_table('expert_ratings', schema=None) as batch_op:
         batch_op.create_index(batch_op.f('ix_expert_ratings_expert_id'), ['expert_id'], unique=False)
 
-    # Для транзакций тоже новые имена
     op.create_table('transactions',
                     sa.Column('id', sa.Integer(), nullable=False),
                     sa.Column('expert_id', sa.Integer(), nullable=False),
                     sa.Column('request_id', sa.Integer(), nullable=True),
                     sa.Column('amount', sa.Numeric(precision=10, scale=2), nullable=False),
                     sa.Column('type', sa.Enum('income', 'withdrawal', 'refund', name='transaction_type_enum_new'),
-                              nullable=False),  # ← новое имя
+                              nullable=False),
                     sa.Column('status', sa.Enum('pending', 'completed', 'refunded', name='transaction_status_enum_new'),
-                              nullable=False),  # ← новое имя
+                              nullable=False),
                     sa.Column('created_at', sa.DateTime(), nullable=True),
                     sa.ForeignKeyConstraint(['expert_id'], ['users.id'], ondelete='CASCADE'),
                     sa.ForeignKeyConstraint(['request_id'], ['requests.id'], ondelete='SET NULL'),

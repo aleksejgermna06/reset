@@ -4,7 +4,6 @@ from celery import current_app
 from flask_jwt_extended import get_jwt_identity
 
 
-
 def rate_limit(limit=10, window=60, by='user'):
 
     def decorator(f):

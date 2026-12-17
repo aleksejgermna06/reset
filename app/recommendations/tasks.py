@@ -6,7 +6,6 @@ from app.celery_app import celery
 logger = logging.getLogger(__name__)
 
 
-#@celery.task(name="recommendations.train_als")
 @shared_task(
     name="recommendations.train_als",
     queue="training_queue",
@@ -28,7 +27,6 @@ def train_als_models():
     return result
 
 
-#@celery.task(name="recommendations.invalidate_cache")
 @shared_task(
     name="recommendations.invalidate_cache",
     queue="training_queue",

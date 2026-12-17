@@ -5,7 +5,7 @@
     app.register_blueprint(miniapp_bp)
 
 Конфиг: TELEGRAM_BOT_TOKEN, ANTHROPIC_API_KEY,
-необязательно: MINIAPP_VISION_MODEL, MINIAPP_INITDATA_TTL, RUB_PER_STAR.
+необязательно: MINIAPP_VISION_MODEL, MINIAPP_INITDATA_TTL, BYN_PER_STAR.
 """
 from .routes import miniapp_bp
 

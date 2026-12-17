@@ -27,7 +27,6 @@ from app.telegram.service import TelegramService
 logger = logging.getLogger(__name__)
 
 
-
 class PaymentService:
 
     def __init__(self):
@@ -115,7 +114,7 @@ class PaymentService:
             notification = Notification(
                 to_user_id=expert_id,
                 from_user_id=user_id,
-                message=f"Создан платеж на заявку #{request_id} на сумму {float(amount)} ₽. Ожидайте подтверждения оплаты.",
+                message=f"Создан платеж на заявку #{request_id} на сумму {float(amount)} Br. Ожидайте подтверждения оплаты.",
                 notification_type=NotificationType.IN_APP,
                 is_read=False
             )
@@ -196,7 +195,7 @@ class PaymentService:
             notification_expert = Notification(
                 to_user_id=transaction.expert_id,
                 from_user_id=transaction.user_id,
-                message=f"✅ Оплата заявки #{transaction.request_id} прошла успешно! Сумма: {float(transaction.amount)} ₽. Вы получите {float(transaction.expert_amount)} ₽",
+                message=f"✅ Оплата заявки #{transaction.request_id} прошла успешно! Сумма: {float(transaction.amount)} Br. Вы получите {float(transaction.expert_amount)} Br",
                 notification_type=NotificationType.IN_APP,
                 is_read=False
             )
@@ -215,7 +214,7 @@ class PaymentService:
 
         try:
             telegram_title = "💰 Получена оплата"
-            telegram_message = f"Заявка #{transaction.request_id} оплачена\n\n💸 Сумма: {float(transaction.amount)} ₽\n💰 Ваша сумма: {float(transaction.expert_amount)} ₽"
+            telegram_message = f"Заявка #{transaction.request_id} оплачена\n\n💸 Сумма: {float(transaction.amount)} Br\n💰 Ваша сумма: {float(transaction.expert_amount)} Br"
 
             telegram_success = TelegramService.send_to_user(
                 user_id=transaction.expert_id,
@@ -253,7 +252,7 @@ class PaymentService:
 
         try:
             telegram_title = "💰 Оплата прошла успешно"
-            telegram_message = f"Заявка #{transaction.request_id} оплачена\n\n💸 Сумма: {float(transaction.amount)} ₽\n\nЭксперт приступит к работе"
+            telegram_message = f"Заявка #{transaction.request_id} оплачена\n\n💸 Сумма: {float(transaction.amount)} Br\n\nЭксперт приступит к работе"
 
             telegram_success = TelegramService.send_to_user(
                 user_id=transaction.user_id,
@@ -320,7 +319,6 @@ class PaymentService:
             logger.error(f"Failed to send test payment notification: {e}")
 
         return result
-
 
 
     def process_mock_payment(self, transaction_id: int, user_id: int, payment_data: dict) -> dict:

@@ -128,7 +128,7 @@ def parse_intervals(payload: dict) -> list:
             ndvi_s = bands['ndvi']['stats']
             cloud_s = outs['cloud']['bands']['B0']['stats']
             if cloud_s['sampleCount'] == cloud_s['noDataCount']:
-                continue  # в этот день над полем снимка нет
+                continue
             cloud = _num(cloud_s.get('mean'))
             n_valid = ndvi_s['sampleCount'] - ndvi_s['noDataCount']
             if cloud is None:

@@ -9,7 +9,6 @@ from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
-# revision identifiers, used by Alembic.
 revision = 'f199de69e33f'
 down_revision = '3f4d5e6a7b88'
 branch_labels = None
@@ -38,7 +37,6 @@ def upgrade():
                     sa.PrimaryKeyConstraint('id')
                     )
 
-    # Индексы
     op.create_index('ix_ml_training_examples_request_id', 'ml_training_examples', ['request_id'], if_not_exists=True)
     op.create_index('ix_ml_training_examples_photo_id', 'ml_training_examples', ['photo_id'], if_not_exists=True)
     op.create_index('ix_ml_training_examples_used_for_training', 'ml_training_examples', ['used_for_training'], if_not_exists=True)

@@ -24,7 +24,6 @@ section{padding:120px 0;scroll-margin-top:60px}
 .sh h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
 .sh p{color:var(--mu);margin:16px 0 0}
 
-/* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;padding:22px 0;color:#fff;transition:.4s}
 .nav.s{background:rgba(6,19,15,.72);backdrop-filter:blur(18px) saturate(1.4);padding:12px 0;box-shadow:0 1px 0 var(--hair)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -46,7 +45,6 @@ section{padding:120px 0;scroll-margin-top:60px}
 .btn-o{border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}.btn-o:hover{border-color:var(--gold);color:var(--gold)}
 .btn-lg{padding:16px 36px}
 
-/* заявка на статус эксперта */
 .menu a.btn-apply{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.28);color:#fff;opacity:1;font-size:.85rem;font-weight:400;letter-spacing:.02em;cursor:pointer;transition:.25s;background:transparent}
 .menu a.btn-apply i{margin:0;color:var(--gold);opacity:1;font-size:.85rem}
 .menu a.btn-apply:hover{border-color:var(--gold);color:var(--gold);background:rgba(216,184,120,.06)}
@@ -79,7 +77,6 @@ section{padding:120px 0;scroll-margin-top:60px}
 .toast-x.show{opacity:1;transform:none}
 .toast-x.ok{border-left-color:#5ee6a0}.toast-x.err{border-left-color:#f0a9a0}
 
-/* hero */
 .hero{background:radial-gradient(760px 560px at 78% 40%,rgba(52,140,98,.38) 0,transparent 70%),radial-gradient(500px 400px at 8% 100%,rgba(216,184,120,.08) 0,transparent 70%),var(--ink);color:#fff;padding-top:120px;overflow:hidden;position:relative}
 .hero::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .wrap.g{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;min-height:640px;position:relative}
@@ -111,7 +108,6 @@ section{padding:120px 0;scroll-margin-top:60px}
 .stats strong{display:block;font:400 2.8rem/1 var(--serif);color:#fff;margin-bottom:8px}
 .stats small{color:#8fae9f;font-size:.86rem}
 
-/* features */
 .alt{background:var(--paper)}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .fl{list-style:none;margin:0;padding:0}
@@ -131,14 +127,12 @@ section{padding:120px 0;scroll-margin-top:60px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{font-size:.76rem;padding:6px 13px;border-radius:99px;border:1px solid var(--hair);color:#e6dcc4}
 
-/* reviews */
 .rv{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
 .rv figure{margin:0;padding-top:26px;border-top:1px solid var(--tx)}
 .rv .st{color:var(--gold2);font-size:.8rem;margin-bottom:18px;letter-spacing:3px}
 .rv blockquote{margin:0;font:400 1.55rem/1.3 var(--serif)}
 .rv cite{display:block;margin-top:20px;font-style:normal;font-size:.88rem;color:var(--mu)}
 
-/* notifications */
 .notification-btn{position:relative;cursor:pointer;padding:4px 10px;color:#fff;opacity:.85}
 .notification-btn:hover{opacity:1}
 .notification-btn>i{font-size:1.1rem}
@@ -332,12 +326,10 @@ section{padding:120px 0;scroll-margin-top:60px}
 <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ---------- навигация ---------- */
 const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
 addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
 document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
 
-/* ---------- логика кабинета (без изменений) ---------- */
 const API_BASE = '/api/v1';
 let refreshTimer = null;
 let socket = null;
@@ -554,7 +546,6 @@ async function getUserInfo() {
     return null;
 }
 
-/* ---------- заявка на статус эксперта ---------- */
 function showToast(text, type) {
     const t = document.getElementById('toastX');
     t.textContent = text;
@@ -598,7 +589,6 @@ async function refreshExpertState(roleArg) {
         const data = await response.json();
         const app = data.application || null;
         if (app && app.status === 'accepted') {
-            // заявку одобрили: подтягиваем новую роль и прячем кнопку
             const user = await getUserInfo();
             if (user && user.role === 'expert') showToast('Ваша заявка одобрена. Вам присвоен статус эксперта.', 'ok');
             item.hidden = true;
@@ -681,7 +671,6 @@ if (!getToken()) {
     initWebSocket();
 }
 
-/* ---------- 3D: растение — диагностика и лечение ---------- */
 (function () {
   const wrap = document.getElementById('scene'), cv = document.getElementById('leafCanvas');
   if (!wrap || !window.THREE) { if (wrap) wrap.classList.add('no-gl'); return; }

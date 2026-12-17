@@ -116,7 +116,6 @@ def apply_correction_model(predictions: List[Tuple[str, float]], top_k: int = 3)
     if not best_label or support <= 0:
         return predictions
 
-    # Confident learned override/boost. We do not discard the CNN output, only rerank.
     learned_score = min(0.995, max(top_conf, 0.55 + min(ratio, 0.4)) + min(support, 10) * 0.01)
     merged: Dict[str, float] = {label: float(score) for label, score in predictions}
     merged[best_label] = max(merged.get(best_label, 0.0), learned_score)

@@ -34,7 +34,7 @@ class RequestResponseSchema(BaseModel):
     model_config = ConfigDict(
         from_attributes=True,
         json_encoders={
-            datetime: lambda v: v.isoformat() #TEST
+            datetime: lambda v: v.isoformat()
         }
     )
 

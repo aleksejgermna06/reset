@@ -86,7 +86,7 @@ class UserProfile:
         if user.is_verified:
             raise ServiceError(code=ErrorCode.ALREADY_VERIFIED)
 
-        code = "108074"  # сделал пока так, чтобы не сохранять в бд(вообще можно сделать таблицу, и хранить их условно по 15 минут)
+        code = "108074"
         self._users.commit()
 
         EmailService.send_verification_code(user.email, code)

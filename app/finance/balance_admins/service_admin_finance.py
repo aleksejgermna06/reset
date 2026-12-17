@@ -54,7 +54,7 @@ class AdminFinanceService:
                 from app import db
                 db.session.commit()
 
-            message = f"Вывод {withdrawal.amount}₽ одобрен"
+            message = f"Вывод {withdrawal.amount} Br одобрен"
         else:
             withdrawal = self.withdrawal_repo.update_status(
                 withdrawal_id,

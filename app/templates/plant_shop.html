@@ -19,7 +19,6 @@
             color: #1a3a2a;
         }
 
-        /* Header */
         .header {
             background: linear-gradient(135deg, #0f2e1f 0%, #1b4d2e 100%);
             color: white;
@@ -113,7 +112,6 @@
             font-weight: bold;
         }
 
-        /* Categories */
         .categories {
             background: white;
             padding: 16px 0;
@@ -154,7 +152,6 @@
             border-color: #2d6a4f;
         }
 
-        /* Products */
         .products-section {
             padding: 48px 0;
         }
@@ -281,7 +278,6 @@
             background: linear-gradient(135deg, #1f543d, #16452f);
         }
 
-        /* Cart Modal */
         .cart-modal {
             display: none;
             position: fixed;
@@ -503,7 +499,7 @@
 </div>
 
 <div class="footer">
-    <p><i class="fas fa-truck"></i> Бесплатная доставка от 3000₽ &nbsp;|&nbsp; <i class="fas fa-shield-alt"></i> Гарантия здоровья &nbsp;|&nbsp; <i class="fas fa-leaf"></i> Выращено с заботой</p>
+    <p><i class="fas fa-truck"></i> Бесплатная доставка от 3000 Br &nbsp;|&nbsp; <i class="fas fa-shield-alt"></i> Гарантия здоровья &nbsp;|&nbsp; <i class="fas fa-leaf"></i> Выращено с заботой</p>
     <p style="margin-top: 12px; font-size: 13px;">© 2024 PlantShop — выбирайте только здоровые растения</p>
 </div>
 
@@ -517,7 +513,6 @@
 </div>
 
 <script>
-    // === ДАННЫЕ РАСТЕНИЙ из вашего списка ===
     const allPlants = [
         { id: 1, name: "Яблоня", disease: "Apple Scab", price: 1890, category: "плодовые", image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400", desc: "Сорт устойчивый к парше, сладкие плоды", partnerUrl: "https://greensad.ru/catalog/apple_scab", isHealthy: false },
         { id: 2, name: "Яблоня", disease: "Apple Black Rot", price: 1690, category: "плодовые", image: "https://images.unsplash.com/photo-1598703390245-7c6e6c9fb918?w=400", desc: "Высокоурожайный сорт", partnerUrl: "https://greensad.ru/catalog/apple_black_rot", isHealthy: false },
@@ -554,7 +549,6 @@
     let currentCategory = 'all';
     let currentSearch = '';
 
-    // Уникальные категории
     const categories = ['all', ...new Set(allPlants.map(p => p.category))];
 
     function saveCart() {
@@ -602,7 +596,6 @@
     }
 
     function goToPartner(product) {
-        // Перенаправление на реальный сайт партнёра
         window.open(product.partnerUrl, '_blank');
     }
 
@@ -623,7 +616,7 @@
                     <div class="cart-item-image" style="background-image: url(${item.image})"></div>
                     <div class="cart-item-info">
                         <div class="cart-item-title">${item.name} ${item.disease !== 'Healthy' ? '(' + item.disease + ')' : ''}</div>
-                        <div class="cart-item-price">${item.price.toLocaleString()} ₽</div>
+                        <div class="cart-item-price">${item.price.toLocaleString()} Br</div>
                         <div class="cart-item-quantity">
                             <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
                             <span style="min-width: 28px; text-align: center;">${item.quantity}</span>
@@ -637,7 +630,7 @@
 
         cartContainer.innerHTML += `
             <div class="cart-total">
-                <h3 style="margin-bottom: 8px;">Итого: ${total.toLocaleString()} ₽</h3>
+                <h3 style="margin-bottom: 8px;">Итого: ${total.toLocaleString()} Br</h3>
                 <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
                 <p style="font-size: 12px; margin-top: 12px; color: #8ba58f;"><i class="fas fa-truck"></i> Доставка по РФ от 3 дней</p>
             </div>
@@ -650,7 +643,7 @@
             return;
         }
         const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
-        alert(`✅ Заказ оформлен!\n\nСумма: ${total.toLocaleString()} ₽\nС вами свяжется менеджер для подтверждения.\n\n🌿 Спасибо за доверие!`);
+        alert(`✅ Заказ оформлен!\n\nСумма: ${total.toLocaleString()} Br\nС вами свяжется менеджер для подтверждения.\n\n🌿 Спасибо за доверие!`);
         cart = [];
         saveCart();
         renderCart();
@@ -710,7 +703,7 @@
                     <div class="product-title">${p.name}</div>
                     <div class="product-disease ${p.isHealthy ? 'healthy' : ''}">${p.disease}</div>
                     <div class="product-desc">${p.desc}</div>
-                    <div class="product-price">${p.price.toLocaleString()} <small>₽</small></div>
+                    <div class="product-price">${p.price.toLocaleString()} <small> Br</small></div>
                     <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${p.id})">
                         <i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>В корзину
                     </button>
@@ -746,13 +739,11 @@
         });
     }
 
-    // Инициализация
     renderCategories();
     renderProducts();
     updateCartCount();
     renderCart();
 
-    // Поиск
     document.getElementById('searchInput').addEventListener('input', (e) => {
         currentSearch = e.target.value;
         renderProducts();

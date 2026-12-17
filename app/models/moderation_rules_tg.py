@@ -8,9 +8,9 @@ class ModerationRule(db.Model):
     __tablename__ = 'moderation_rules'
 
     id = db.Column(db.Integer, primary_key=True)
-    rule_type = db.Column(db.String(20), nullable=False)  # spam, profanity, advertising, etc.
-    pattern = db.Column(db.String(500), nullable=False)  # Regex pattern или слово
-    action = db.Column(db.String(20), default='block')  # block, warn, delete
+    rule_type = db.Column(db.String(20), nullable=False)
+    pattern = db.Column(db.String(500), nullable=False)
+    action = db.Column(db.String(20), default='block')
     is_active = db.Column(db.Boolean, default=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     created_by = db.Column(db.Integer, db.ForeignKey('users.id'))

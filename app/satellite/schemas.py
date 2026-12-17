@@ -5,7 +5,7 @@ from typing import Optional, List
 
 class FieldCreate(BaseModel):
     name: str
-    geometry: str  # GeoJSON-строка (WKT тоже принимается и конвертируется)
+    geometry: str
 
 
 class FieldUpdate(BaseModel):

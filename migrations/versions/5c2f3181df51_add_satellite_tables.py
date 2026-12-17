@@ -9,7 +9,6 @@ from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
-# revision identifiers, used by Alembic.
 revision = '5c2f3181df51'
 down_revision = 'f199de69e33f'
 branch_labels = None

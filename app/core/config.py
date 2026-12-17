@@ -32,7 +32,7 @@ class Config:
     JWT_ACCESS_TOKEN_EXPIRES = _timedelta_seconds("JWT_ACCESS_TOKEN_EXPIRES", 900)
     JWT_REFRESH_TOKEN_EXPIRES = _timedelta_seconds("JWT_REFRESH_TOKEN_EXPIRES", 1296000)
 
-    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024
 
     S3_ENDPOINT_URL = os.getenv("S3_ENDPOINT_URL", "http://minio:9000")
     S3_PUBLIC_ENDPOINT = os.getenv("S3_PUBLIC_ENDPOINT", "http://localhost:9000")

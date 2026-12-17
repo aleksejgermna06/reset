@@ -1,6 +1,3 @@
-/**
- * Hybrid recommendations widget with 👍/👎 feedback.
- */
 (function (global) {
     'use strict';
 
@@ -81,21 +78,7 @@
             `;
         }
 
-//        _plantCard(item, type) {
-//            return `
-//                <div class="rec-card">
-//                    <img src="${item.image_url || '/static/placeholder.png'}" alt="" class="rec-card-img" onerror="this.src='/static/placeholder.png'">
-//                    <div class="rec-card-body">
-//                        <div class="rec-card-title">${this._esc(item.display_name)}</div>
-//                        <small class="text-muted">${this._esc(item.species || '')}</small>
-//                        ${item.partner_url ? `<a href="${item.partner_url}" target="_blank" rel="noopener" class="rec-link">Партнёр →</a>` : ''}
-//                        ${this._feedbackButtons(type, item.id)}
-//                    </div>
-//                </div>
-//            `;
-//        }
         _plantCard(item, type) {
-            // 🔥 Проверяем, является ли ссылка внутренней (на ваш магазин)
             const isInternalLink = item.partner_url && item.partner_url.startsWith('/');
 
             return `

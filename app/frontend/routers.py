@@ -26,10 +26,6 @@ def web_manifest():
     )
 
 
-# ========================
-# AUTH PAGES
-# ========================
-
 @frontend_bp.route('/')
 def landing_page():
     token = request.cookies.get('access_token')
@@ -44,7 +40,7 @@ def landing_page():
             elif user_role == 'admin':
                 return redirect('/admin/dashboard')
             else:
-                return redirect('/dashboard')  # ❗ FIXED (не /)
+                return redirect('/dashboard')
         except Exception:
             pass
 
@@ -85,10 +81,6 @@ def register_page():
         print(f"Error rendering template: {e}")
         return f"Error: {e}", 500
 
-# ========================
-# USER DASHBOARD
-# ========================
-
 @frontend_bp.route('/dashboard')
 def dashboard():
     return render_template('user/dashboard.html')
@@ -113,10 +105,6 @@ def request_detail(request_id):
 def my_requests():
     return render_template('user/my_requests.html')
 
-
-# ========================
-# ADMIN / EXPERT
-# ========================
 
 ADMIN_SECTIONS = {
     'dashboard',
@@ -186,10 +174,6 @@ def expert_finance():
 def expert_profiles(expert_id):
     return render_template('expert/public_profile.html')
 
-# ========================
-# PAYMENTS
-# ========================
-
 @frontend_bp.route('/payments')
 def payments():
     return render_template('user/payments.html')
@@ -200,14 +184,9 @@ def mock_payment():
     return render_template('mock_payment.html')
 
 
-# ========================
-# CHAT
-# ========================
-
 @frontend_bp.route('/chat/<int:request_id>')
 def chat_page(request_id):
     return render_template('chat.html')
-
 
 
 @frontend_bp.route('/experts')
@@ -215,15 +194,10 @@ def experts_list():
     """Страница со списком всех экспертов"""
     return render_template('experts_list.html')
 
-# ========================
-# QR
-# ========================
-
 @frontend_bp.route('/qr/<string:token>')
 def qr_diagnosis(token):
     """Страница диагноза по QR-коду"""
     return render_template('qr/diagnosis.html', token=token)
-
 
 
 @frontend_bp.route('/plant-shop')

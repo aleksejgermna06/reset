@@ -28,7 +28,7 @@ def send_response_notification(self, request_id: int, expert_id: int, price: flo
             notification = Notification(
                 to_user_id=client_id,
                 from_user_id=expert_id,
-                message=f"Эксперт {expert_username} откликнулся на вашу заявку #{request_id}! Стоимость: {price} ₽",
+                message=f"Эксперт {expert_username} откликнулся на вашу заявку #{request_id}! Стоимость: {price} Br",
                 notification_type=NotificationType.IN_APP,
                 is_read=False
             )
@@ -52,7 +52,7 @@ def send_response_notification(self, request_id: int, expert_id: int, price: flo
             logger.info(f"Attempting to send Telegram to user {client_id}")
 
             telegram_title = "📝 Новый отклик на заявку"
-            telegram_message = f"Эксперт {expert_username} оставил отклик\n\n💰 Цена: {price} ₽\n📋 Заявка #{request_id}"
+            telegram_message = f"Эксперт {expert_username} оставил отклик\n\n💰 Цена: {price} Br\n📋 Заявка #{request_id}"
 
             try:
                 telegram_success = TelegramService.send_to_user(

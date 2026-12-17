@@ -11,7 +11,6 @@ from app.tasks.mail_push_sms import EmailService
 
 logger = logging.getLogger(__name__)
 
-# Типы уведомлений (фронт знает про них: иконки в колокольчике)
 NOTIF_EXPERT_APPROVED = "expert_application_approved"
 NOTIF_EXPERT_DECLINED = "expert_application_declined"
 
@@ -34,7 +33,7 @@ class ExpertModerationService:
         Ошибка уведомления не должна ломать модерацию, поэтому всё в try/except.
         """
         try:
-            pass  # <- сюда вызов вашего сервиса уведомлений
+            pass
         except Exception:
             logger.exception("Не удалось создать уведомление %s для user_id=%s", notif_type, user_id)
 
@@ -123,7 +122,6 @@ class ExpertModerationService:
 
         expert = self._repo.get_user_by_id(application.expert_id)
 
-        # фронт/DTO используют "approve", внутри всегда "approved"
         if status == "approve":
             status = "approved"
 

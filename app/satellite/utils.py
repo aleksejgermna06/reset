@@ -8,7 +8,7 @@ from shapely import wkt
 from shapely.geometry import shape, mapping, Point
 
 MAX_FIELD_KM2 = 500.0
-MIN_FIELD_KM2 = 0.00001  # ~10 м²
+MIN_FIELD_KM2 = 0.00001
 PHOTO_EXT = {'jpg', 'jpeg', 'png', 'webp'}
 
 

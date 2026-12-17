@@ -303,9 +303,9 @@ class AdminService:
         self._repo.commit()
         return self.serialize_request(item)
 
-    def list_diagnoses(self, admin_id: int, q, page, per_page) -> Dict[str, Any]:
+    def list_diagnoses(self, admin_id: int, q, page, per_page, sort=None, order=None) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_diagnoses(q, page, per_page)
+        items, total = self._repo.list_diagnoses(q, page, per_page, sort, order)
 
         def mapper(item):
             data = item.to_dict()
@@ -315,9 +315,11 @@ class AdminService:
 
         return self._page_payload(items, total, page, per_page, mapper)
 
-    def list_applications(self, admin_id: int, status, page, per_page) -> Dict[str, Any]:
+    def list_applications(
+        self, admin_id: int, status, page, per_page, q=None, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_applications(status, page, per_page)
+        items, total = self._repo.list_applications(status, page, per_page, q, sort, order)
         return self._page_payload(items, total, page, per_page, self.serialize_application)
 
     def process_application(
@@ -333,9 +335,11 @@ class AdminService:
         service = ExpertModerationService(ExpertModerationRepository())
         return service.process_application(application_id, admin_id, mapped, reason)
 
-    def list_complaints(self, admin_id: int, status, page, per_page) -> Dict[str, Any]:
+    def list_complaints(
+        self, admin_id: int, status, page, per_page, q=None, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_complaints(status, page, per_page)
+        items, total = self._repo.list_complaints(status, page, per_page, q, sort, order)
         return self._page_payload(items, total, page, per_page, lambda c: c.to_dict())
 
     def update_complaint(
@@ -354,9 +358,9 @@ class AdminService:
 
         return ComplaintService.update_status(complaint_id, status, admin_id, response)
 
-    def list_diseases(self, admin_id: int, q, page, per_page) -> Dict[str, Any]:
+    def list_diseases(self, admin_id: int, q, page, per_page, sort=None, order=None) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_diseases(q, page, per_page)
+        items, total = self._repo.list_diseases(q, page, per_page, sort, order)
         return self._page_payload(items, total, page, per_page, self.serialize_disease)
 
     def create_disease(self, admin_id: int, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -394,9 +398,11 @@ class AdminService:
         self._repo.commit()
         return {"message": "Запись удалена"}
 
-    def list_partners(self, admin_id: int, q, page, per_page) -> Dict[str, Any]:
+    def list_partners(
+        self, admin_id: int, q, page, per_page, is_active=None, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_partners(q, page, per_page)
+        items, total = self._repo.list_partners(q, page, per_page, is_active, sort, order)
         return self._page_payload(items, total, page, per_page, self.serialize_partner)
 
     def save_partner(
@@ -441,9 +447,11 @@ class AdminService:
         self._repo.commit()
         return self.serialize_partner(partner)
 
-    def list_referrals(self, admin_id: int, page, per_page) -> Dict[str, Any]:
+    def list_referrals(
+        self, admin_id: int, page, per_page, q=None, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_referrals(page, per_page)
+        items, total = self._repo.list_referrals(page, per_page, q, sort, order)
 
         def mapper(item):
             data = item.to_dict() if hasattr(item, "to_dict") else {
@@ -466,10 +474,31 @@ class AdminService:
 
         return self._page_payload(items, total, page, per_page, mapper)
 
-    def list_ml_examples(self, admin_id: int, corrected, page, per_page) -> Dict[str, Any]:
+    def list_ml_examples(
+        self, admin_id: int, corrected, page, per_page, q=None, trained=None, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_ml_examples(corrected, page, per_page)
+        items, total = self._repo.list_ml_examples(
+            corrected, page, per_page, q, trained, sort, order
+        )
         return self._page_payload(items, total, page, per_page, lambda x: x.to_dict())
+
+    def get_ml_status(self, admin_id: int) -> Dict[str, Any]:
+        self.ensure_admin(admin_id)
+        from app.ml.correction_model import load_correction_model
+
+        stats = self._repo.ml_stats()
+        model = load_correction_model()
+        total = stats["total"]
+        stats["correction_rate"] = round(stats["corrected"] / total * 100, 1) if total else 0.0
+        stats["ai_accuracy"] = round(100 - stats["correction_rate"], 1) if total else None
+        stats["model"] = {
+            "trained_at": model.get("trained_at"),
+            "examples_count": model.get("examples_count", 0),
+            "rules_by_signature": len(model.get("by_signature") or {}),
+            "rules_by_top_prediction": len(model.get("by_top_prediction") or {}),
+        }
+        return stats
 
     def retrain_ml(self, admin_id: int) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
@@ -482,9 +511,11 @@ class AdminService:
             result = retrain_correction_model()
             return {"status": "completed", **result}
 
-    def list_ratings(self, admin_id: int, page, per_page) -> Dict[str, Any]:
+    def list_ratings(
+        self, admin_id: int, page, per_page, q=None, rating=None, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
-        items, total = self._repo.list_ratings(page, per_page)
+        items, total = self._repo.list_ratings(page, per_page, q, rating, sort, order)
 
         def mapper(item):
             data = item.to_dict()
@@ -495,10 +526,12 @@ class AdminService:
 
         return self._page_payload(items, total, page, per_page, mapper)
 
-    def list_finance(self, admin_id: int, kind: str, status, page, per_page) -> Dict[str, Any]:
+    def list_finance(
+        self, admin_id: int, kind: str, status, page, per_page, sort=None, order=None
+    ) -> Dict[str, Any]:
         self.ensure_admin(admin_id)
         if kind == "withdrawals":
-            items, total = self._repo.list_withdrawals(status, page, per_page)
+            items, total = self._repo.list_withdrawals(status, page, per_page, sort, order)
 
             def mapper(item):
                 data = item.to_dict()
@@ -509,7 +542,7 @@ class AdminService:
 
             return self._page_payload(items, total, page, per_page, mapper)
 
-        items, total = self._repo.list_transactions(status, page, per_page)
+        items, total = self._repo.list_transactions(status, page, per_page, sort, order)
         return self._page_payload(items, total, page, per_page, lambda x: x.to_dict())
 
     def process_withdrawal(

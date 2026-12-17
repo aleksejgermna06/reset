@@ -31,6 +31,10 @@ def _page():
     return request.args.get("page", 1, type=int), request.args.get("per_page", 20, type=int)
 
 
+def _sort():
+    return {"sort": request.args.get("sort") or None, "order": request.args.get("order") or None}
+
+
 @admin_ns.route("/me")
 class AdminMe(Resource):
     @jwt_required()
@@ -70,6 +74,7 @@ class AdminUsers(Resource):
                 is_verified=_bool_arg("is_verified"),
                 page=page,
                 per_page=per_page,
+                **_sort(),
             ),
             200,
         )
@@ -103,6 +108,7 @@ class AdminRequests(Resource):
                 payment_status=request.args.get("payment_status"),
                 page=page,
                 per_page=per_page,
+                **_sort(),
             ),
             200,
         )
@@ -132,7 +138,12 @@ class AdminDiagnoses(Resource):
     @admin_required
     def get(self):
         page, per_page = _page()
-        return AdminService().list_diagnoses(_admin_id(), request.args.get("q"), page, per_page), 200
+        return (
+            AdminService().list_diagnoses(
+                _admin_id(), request.args.get("q"), page, per_page, **_sort()
+            ),
+            200,
+        )
 
 
 @admin_ns.route("/applications")
@@ -143,7 +154,12 @@ class AdminApplications(Resource):
         page, per_page = _page()
         return (
             AdminService().list_applications(
-                _admin_id(), request.args.get("status"), page, per_page
+                _admin_id(),
+                request.args.get("status"),
+                page,
+                per_page,
+                q=request.args.get("q"),
+                **_sort(),
             ),
             200,
         )
@@ -175,7 +191,12 @@ class AdminComplaints(Resource):
         page, per_page = _page()
         return (
             AdminService().list_complaints(
-                _admin_id(), request.args.get("status"), page, per_page
+                _admin_id(),
+                request.args.get("status"),
+                page,
+                per_page,
+                q=request.args.get("q"),
+                **_sort(),
             ),
             200,
         )
@@ -202,7 +223,12 @@ class AdminDiseases(Resource):
     @admin_required
     def get(self):
         page, per_page = _page()
-        return AdminService().list_diseases(_admin_id(), request.args.get("q"), page, per_page), 200
+        return (
+            AdminService().list_diseases(
+                _admin_id(), request.args.get("q"), page, per_page, **_sort()
+            ),
+            200,
+        )
 
     @jwt_required()
     @admin_required
@@ -231,7 +257,17 @@ class AdminPartners(Resource):
     @admin_required
     def get(self):
         page, per_page = _page()
-        return AdminService().list_partners(_admin_id(), request.args.get("q"), page, per_page), 200
+        return (
+            AdminService().list_partners(
+                _admin_id(),
+                request.args.get("q"),
+                page,
+                per_page,
+                is_active=_bool_arg("is_active"),
+                **_sort(),
+            ),
+            200,
+        )
 
     @jwt_required()
     @admin_required
@@ -255,7 +291,12 @@ class AdminReferrals(Resource):
     @admin_required
     def get(self):
         page, per_page = _page()
-        return AdminService().list_referrals(_admin_id(), page, per_page), 200
+        return (
+            AdminService().list_referrals(
+                _admin_id(), page, per_page, q=request.args.get("q"), **_sort()
+            ),
+            200,
+        )
 
 
 @admin_ns.route("/ml-examples")
@@ -266,10 +307,24 @@ class AdminMlExamples(Resource):
         page, per_page = _page()
         return (
             AdminService().list_ml_examples(
-                _admin_id(), _bool_arg("corrected"), page, per_page
+                _admin_id(),
+                _bool_arg("corrected"),
+                page,
+                per_page,
+                q=request.args.get("q"),
+                trained=_bool_arg("trained"),
+                **_sort(),
             ),
             200,
         )
+
+
+@admin_ns.route("/ml/status")
+class AdminMlStatus(Resource):
+    @jwt_required()
+    @admin_required
+    def get(self):
+        return AdminService().get_ml_status(_admin_id()), 200
 
 
 @admin_ns.route("/ml/retrain")
@@ -286,7 +341,17 @@ class AdminRatings(Resource):
     @admin_required
     def get(self):
         page, per_page = _page()
-        return AdminService().list_ratings(_admin_id(), page, per_page), 200
+        return (
+            AdminService().list_ratings(
+                _admin_id(),
+                page,
+                per_page,
+                q=request.args.get("q"),
+                rating=request.args.get("rating", type=int),
+                **_sort(),
+            ),
+            200,
+        )
 
 
 @admin_ns.route("/finance/<string:kind>")
@@ -299,7 +364,7 @@ class AdminFinanceLists(Resource):
         page, per_page = _page()
         return (
             AdminService().list_finance(
-                _admin_id(), kind, request.args.get("status"), page, per_page
+                _admin_id(), kind, request.args.get("status"), page, per_page, **_sort()
             ),
             200,
         )

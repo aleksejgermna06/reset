@@ -61,46 +61,6 @@ def _resolve_request_access(request_id: int, user_id: int):
     return request_obj, is_client, expert_id
 
 
-# @video_ns.route("/start")
-# class StartVideoConsultation(Resource):
-#     @jwt_required()
-#     @video_ns.expect(start_consultation_model)
-#     def post(self):
-#         """Создать или получить комнату видео-консультации по заявке."""
-#         user_id = int(get_jwt_identity())
-#         data = video_ns.payload or {}
-#         request_id = data.get("request_id")
-#
-#         request_obj, is_client, expert_id = _resolve_request_access(request_id, user_id)
-#         if request_obj is False:
-#             return {"error": "Access denied"}, 403
-#         if not request_obj:
-#             return {"error": "Request not found"}, 404
-#
-#         existing = VideoConsultationRoom.get_active_room_for_request(request_id)
-#         if existing:
-#             return {
-#                 "room_id": existing["id"],
-#                 "status": existing["status"],
-#                 "join_url": f"/video/consultation/{existing['id']}",
-#                 "already_exists": True,
-#             }, 200
-#
-#         room_expert_id = expert_id or _accepted_expert_id_for_request(request_id)
-#
-#         room_id = VideoConsultationRoom.create_room(
-#             request_id=request_id,
-#             client_id=request_obj.client_id,
-#             expert_id=room_expert_id,
-#         )
-#
-#         return {
-#             "room_id": room_id,
-#             "status": "waiting",
-#             "join_url": f"/video/consultation/{room_id}",
-#             "created_at": datetime.utcnow().isoformat(),
-#         }, 201
-
 @video_ns.route("/start")
 class StartVideoConsultation(Resource):
     @jwt_required()
@@ -158,10 +118,8 @@ class VerifyExpertPassword(Resource):
     def post(self):
         import os
         data = request.get_json()
-        #password = data.get('password', '')
         expert_password = os.environ.get('EXPERT_PASSWORD', '1111')
 
-        #if password == expert_password:
         if '1111' == expert_password:
             return {'valid': True}, 200
         return {'valid': False}, 401

@@ -1,6 +1,3 @@
-/**
- * CRDT sync client — coordinates local LWW map, IndexedDB queue, and REST API.
- */
 (function (global) {
     'use strict';
 
@@ -8,14 +5,6 @@
     const store = global.PlantOfflineStore;
 
     class CrdtSyncClient {
-        /**
-         * @param {object} opts
-         * @param {string} opts.apiBase - e.g. /api/v1
-         * @param {function} opts.fetchWithAuth
-         * @param {string} opts.docType
-         * @param {string} opts.scopeKey
-         * @param {number} [opts.requestId]
-         */
         constructor(opts) {
             this.apiBase = opts.apiBase;
             this.fetchWithAuth = opts.fetchWithAuth;

@@ -352,7 +352,7 @@ class GroupService:
         for i in range(count):
 
             group = ChatGroup(
-                group_id=f"-100{1000000000 + i}",  # Заглушка
+                group_id=f"-100{1000000000 + i}",
                 status='free',
                 extra_data={'name': f"{prefix} #{i + 1}"}
             )

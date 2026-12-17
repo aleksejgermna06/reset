@@ -34,7 +34,6 @@ class User(db.Model):
         db.String(5), nullable=False, default="ru", server_default="ru"
     )
 
-    # Moderation / messaging restrictions
     is_blocked = db.Column(db.Boolean, default=False, nullable=False)
     block_reason = db.Column(db.String(500), nullable=True)
     blocked_at = db.Column(db.DateTime, nullable=True)

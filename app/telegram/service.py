@@ -172,5 +172,3 @@ class TelegramService:
             return {"is_active": False}
 
 
-
-

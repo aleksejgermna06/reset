@@ -9,7 +9,6 @@ from alembic import op
 import sqlalchemy as sa
 
 
-# revision identifiers, used by Alembic.
 revision = '5df4dc010a90'
 down_revision = '0ce239a97990'
 branch_labels = None
@@ -17,7 +16,6 @@ depends_on = None
 
 
 def upgrade():
-    # Только добавление полей в diagnoses
     with op.batch_alter_table('diagnoses', schema=None) as batch_op:
         batch_op.add_column(sa.Column('qr_token', sa.String(length=64), nullable=True))
         batch_op.add_column(sa.Column('plant_name', sa.String(length=200), nullable=True))

@@ -1,5 +1,3 @@
-# scripts/create_group_pool.py
-# !/usr/bin/env python
 import sys
 import os
 sys.path.insert(0, '/app')
@@ -13,14 +11,6 @@ def create_pool():
     app = create_app()
     with app.app_context():
         print("🚀 Создание пула групп...")
-
-        # ВАЖНО: Замените на реальные ID групп!
-        # Как получить ID группы:
-        # 1. Создать группу в Telegram
-        # 2. Добавить бота в группу
-        # 3. Отправить любое сообщение в группу
-        # 4. Бот получит update с chat_id группы
-        # 5. Использовать этот ID
 
         group_ids = [
             '-1004424884095',

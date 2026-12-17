@@ -1,6 +1,3 @@
-/**
- * Offline request creation queue — syncs when back online.
- */
 (function (global) {
     'use strict';
 

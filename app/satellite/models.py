@@ -59,7 +59,7 @@ class SatelliteReport(db.Model):
     lat = db.Column(db.Float, nullable=False)
     lng = db.Column(db.Float, nullable=False)
     photo_path = db.Column(db.String(255), nullable=True)
-    status = db.Column(db.String(20), nullable=False, default='new')  # new / work / done
+    status = db.Column(db.String(20), nullable=False, default='new')
     expert_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
     request_id = db.Column(db.Integer, db.ForeignKey('requests.id', ondelete='SET NULL'), nullable=True, index=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)

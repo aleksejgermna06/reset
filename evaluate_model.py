@@ -21,7 +21,6 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-# Соответствие имён каталогов PlantVillage названиям классов модели (app/ml/class_names.txt)
 PLANTVILLAGE_MAP = {
     "Apple___Apple_scab": "Apple Scab",
     "Apple___Black_rot": "Apple Black Rot",
@@ -78,8 +77,6 @@ def map_folder(folder: str, class_names: Sequence[str]) -> Optional[str]:
     return by_norm.get(_norm(folder))
 
 
-# ---------- метрики (без TensorFlow) ----------
-
 def compute_metrics(cm: np.ndarray) -> Dict:
     """cm[i][j] – число изображений класса i, отнесённых к классу j."""
     cm = np.asarray(cm, dtype=float)
@@ -92,7 +89,7 @@ def compute_metrics(cm: np.ndarray) -> Dict:
         recall = np.where(tp + fn > 0, tp / (tp + fn), 0.0)
         f1 = np.where(precision + recall > 0, 2 * precision * recall / (precision + recall), 0.0)
     support = cm.sum(axis=1)
-    present = support > 0  # усреднение только по классам, присутствующим в выборке
+    present = support > 0
     return {
         "n": int(n),
         "accuracy": float(tp.sum() / n) if n else 0.0,
@@ -137,8 +134,6 @@ def most_confused(cm: np.ndarray, labels: Sequence[str], top: int = 10) -> List[
     return sorted(pairs, key=lambda x: -x["count"])[:top]
 
 
-# ---------- прогон модели ----------
-
 def collect_samples(data_dir: str, class_names: Sequence[str], limit: Optional[int]):
     samples, unmapped = [], []
     for folder in sorted(os.listdir(data_dir)):
@@ -167,7 +162,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     sys.path.insert(0, os.getcwd())
-    from app.ml import get_classifier  # тот же способ загрузки, что и в приложении
+    from app.ml import get_classifier
     from app.ml.correction_model import apply_correction_model
 
     clf = get_classifier()

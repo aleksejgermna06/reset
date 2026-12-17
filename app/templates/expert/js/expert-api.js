@@ -1,12 +1,7 @@
-/**
- * expert-api.js — API-слой для панели эксперта
- * Все запросы к бэкенду для эксперта
- */
 
 const ExpertAPI = (function() {
     const API_BASE = '/api/v1';
 
-    // === Утилиты ===
     function getToken() {
         return localStorage.getItem('access_token');
     }
@@ -26,10 +21,9 @@ const ExpertAPI = (function() {
         });
 
         if (response.status === 401) {
-            // Токен истёк — пробуем обновить
             const refreshed = await refreshToken();
             if (refreshed) {
-                return fetchJSON(url, options); // повторный запрос
+                return fetchJSON(url, options);
             }
             throw new Error('Unauthorized');
         }
@@ -42,7 +36,6 @@ const ExpertAPI = (function() {
         return response.json();
     }
 
-    // === Обновление токена ===
     async function refreshToken() {
         const rt = localStorage.getItem('refresh_token');
         if (!rt) return false;
@@ -66,9 +59,7 @@ const ExpertAPI = (function() {
         return false;
     }
 
-    // === Эксперт: профиль и статистика ===
     async function getExpertProfile() {
-        // Пробуем /experts/me, если нет — /profiles/me
         try {
             return await fetchJSON(`${API_BASE}/experts/me`);
         } catch (e) {
@@ -77,64 +68,50 @@ const ExpertAPI = (function() {
         }
     }
 
-    // === Заявки: доступные для эксперта ===
     async function getAvailableRequests(page = 1, filters = {}) {
         const params = new URLSearchParams({
             page: page.toString(),
             ...filters
         });
-        // ⚠️ Нужен эндпоинт на бэкенде: GET /api/v1/experts/requests/available
         return await fetchJSON(`${API_BASE}/experts/requests/available?${params}`);
     }
 
-    // === Заявки: мои отклики ===
     async function getMyResponses(page = 1, status = null) {
         const params = new URLSearchParams({ page: page.toString() });
         if (status) params.append('status', status);
-        // ⚠️ Нужен эндпоинт: GET /api/v1/experts/responses
         return await fetchJSON(`${API_BASE}/experts/responses?${params}`);
     }
 
-    // === Заявки: в работе / завершённые ===
     async function getExpertOrders(statusFilter = null, page = 1) {
         const params = new URLSearchParams({ page: page.toString() });
         if (statusFilter) params.append('status', statusFilter);
-        // ⚠️ Нужен эндпоинт: GET /api/v1/experts/requests/my/orders
         return await fetchJSON(`${API_BASE}/experts/requests/my/orders?${params}`);
     }
 
-    // === Отклик на заявку ===
     async function submitResponse(requestId, data) {
-        // POST /api/v1/experts/requests/<id>/accept
         return await fetchJSON(`${API_BASE}/experts/requests/${requestId}/accept`, {
             method: 'POST',
             body: JSON.stringify(data)
         });
     }
 
-    // === Просмотр деталей заявки ===
     async function getRequestDetails(requestId) {
-        // GET /api/v1/requests/<id> (проверка прав внутри)
         return await fetchJSON(`${API_BASE}/requests/${requestId}`);
     }
 
-    // === Предложения (отклики других экспертов) — для клиента ===
     async function getRequestProposals(requestId) {
         return await fetchJSON(`${API_BASE}/requests/${requestId}/proposals`);
     }
 
-    // === Фото заявки ===
     async function getRequestPhotos(requestId) {
         return await fetchJSON(`${API_BASE}/requests/${requestId}/photos`);
     }
 
-    // === Выход ===
     function logout() {
         localStorage.clear();
         window.location.href = '/';
     }
 
-    // === Публичный API ===
     return {
         getExpertProfile,
         getAvailableRequests,
@@ -145,7 +122,6 @@ const ExpertAPI = (function() {
         getRequestProposals,
         getRequestPhotos,
         logout,
-        // Утилиты
         getToken,
         fetchJSON
     };

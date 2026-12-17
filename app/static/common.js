@@ -1,4 +1,3 @@
-// common.js
 if (typeof API_BASE === 'undefined') {
     const API_BASE = '/api/v1';
 }
@@ -30,7 +29,6 @@ async function refreshToken() {
     } catch (error) { logout(); return false; }
 }
 
-// ✅ ДОБАВЬ ЭТУ ФУНКЦИЮ
 async function fetchWithAuth(url, options = {}) {
     let token = getToken();
     let response = await fetch(url, {
@@ -69,7 +67,6 @@ if (getToken()) {
     startRefreshTimer();
 }
 
-// ✅ Функция escapeHtml (добавь, если её нет)
 function escapeHtml(text) {
     if (!text) return '';
     const div = document.createElement('div');
@@ -77,7 +74,6 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// ✅ Функция formatDate (добавь, если её нет)
 function formatDate(dateString) {
     if (!dateString) return 'неизвестно';
     const date = new Date(dateString);
@@ -90,7 +86,6 @@ function formatDate(dateString) {
     return date.toLocaleDateString('ru-RU');
 }
 
-// ✅ Гарантированное получение user_id
 async function ensureUserId() {
     let userId = localStorage.getItem('user_id');
 

@@ -1,6 +1,3 @@
-/**
- * IndexedDB persistence for CRDT ops and offline upload queue.
- */
 (function (global) {
     'use strict';
 

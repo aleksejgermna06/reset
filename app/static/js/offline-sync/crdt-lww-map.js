@@ -1,6 +1,3 @@
-/**
- * LWW-Map CRDT — must match server merge in app/sync/crdt.py
- */
 (function (global) {
     'use strict';
 

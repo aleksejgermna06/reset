@@ -78,7 +78,7 @@ class PaymentService:
         price = accepted_price(request_id) if req else None
         if not req or not price:
             return None
-        stars = max(1, round(price / current_app.config.get("RUB_PER_STAR", 2)))
+        stars = max(1, round(price / current_app.config.get("BYN_PER_STAR", 0.05)))
         token = current_app.config["TELEGRAM_BOT_TOKEN"]
         r = requests.post(f"https://api.telegram.org/bot{token}/createInvoiceLink", json={
             "title": f"Заявка #{req.id}", "description": "Консультация эксперта",

@@ -113,7 +113,6 @@ class ModerationService:
                         )
 
                         user = User.query.get(user_id)
-                        # Если автозапрета ещё не случилось — ограничим отправку на время.
                         if user and not user.is_blocked:
                             ModerationService.mute_user(
                                 user_id=user_id,
@@ -135,7 +134,6 @@ class ModerationService:
                         )
 
                         user = User.query.get(user_id)
-                        # Ограничение отправки после предупреждения (мьют).
                         if user and not user.is_blocked:
                             ModerationService.mute_user(
                                 user_id=user_id,
@@ -177,7 +175,6 @@ class ModerationService:
                 user.block_reason = f"Автоблокировка: {warnings} предупреждений"
                 user.blocked_at = datetime.utcnow()
                 db.session.commit()
-                # Блокировка подразумевает вечное ограничение отправки сообщений.
                 if hasattr(user, "is_muted"):
                     user.is_muted = False
                     user.muted_until = None
@@ -196,7 +193,6 @@ class ModerationService:
         user.is_muted = True
         user.muted_until = datetime.utcnow() + timedelta(minutes=minutes)
         if reason and not user.block_reason:
-            # reason может быть не блок-логикой, поэтому храним без гарантий.
             user.block_reason = reason
         db.session.commit()
         return True

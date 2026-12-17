@@ -65,7 +65,6 @@
     let cropState = null;
     let options = {};
 
-    // ИИ-переменные
     let model = null;
     let isModelLoading = false;
     let modelLoaded = false;
@@ -93,18 +92,12 @@
         if (videoEl) videoEl.srcObject = null;
     }
 
-    // ================= ИИ-ДЕТЕКЦИЯ РАСТЕНИЙ =================
-
-    /**
-     * Загрузка модели MobileNet из TensorFlow Hub
-     */
     async function loadModel() {
         if (modelLoaded) return true;
         if (isModelLoading) return false;
 
         isModelLoading = true;
 
-        // Показываем индикатор загрузки
         const statusEl = modalEl?.querySelector('.plant-cam-ai-status');
         if (statusEl) {
             statusEl.style.display = 'block';
@@ -113,12 +106,10 @@
         }
 
         try {
-            // Проверяем доступность TensorFlow.js
             if (typeof tf === 'undefined') {
                 throw new Error('TensorFlow.js не загружен. Добавьте скрипт tensorflow.js на страницу.');
             }
 
-            // Загружаем MobileNet модель из TF Hub
             model = await tf.loadGraphModel(
                 'https://tfhub.dev/google/tfjs-model/mobilenet_v2_100_224/classification/3/default/1',
                 { fromTFHub: true }
@@ -149,45 +140,37 @@
         }
     }
 
-    /**
-     * Детекция растения с помощью MobileNet
-     * Классы растений в ImageNet: 970-990 (цветы, деревья, листья, фрукты)
-     */
     async function detectPlantWithAI(video) {
         if (!modelLoaded || !model || !video || video.readyState < 2) {
             return { hasPlant: null, confidence: 0, label: '', plantClasses: [] };
         }
 
         try {
-            // Подготовка изображения
             const imgTensor = tf.browser.fromPixels(video)
                 .resizeNearestNeighbor([224, 224])
                 .toFloat()
                 .div(tf.scalar(255))
                 .expandDims();
 
-            // Получаем предсказания
             const predictions = await model.predict(imgTensor).data();
             tf.dispose(imgTensor);
 
-            // Классы растений в ImageNet (примерный диапазон, можно расширить)
             const plantClassRanges = [
-                { start: 970, end: 990, label: 'растение' },      // Основные растения
-                { start: 920, end: 940, label: 'лист' },           // Листья
-                { start: 940, end: 960, label: 'цветок' },         // Цветы
-                { start: 960, end: 970, label: 'дерево' },         // Деревья
-                { start: 900, end: 920, label: 'фрукт' },          // Фрукты/овощи
+                { start: 970, end: 990, label: 'растение' },
+                { start: 920, end: 940, label: 'лист' },
+                { start: 940, end: 960, label: 'цветок' },
+                { start: 960, end: 970, label: 'дерево' },
+                { start: 900, end: 920, label: 'фрукт' },
             ];
 
             let bestScore = 0;
             let bestLabel = '';
             let detectedClasses = [];
 
-            // Поиск наилучшего совпадения среди классов растений
             for (let range of plantClassRanges) {
                 for (let i = range.start; i <= range.end && i < predictions.length; i++) {
                     const score = predictions[i];
-                    if (score > 0.1) { // Порог детекции
+                    if (score > 0.1) {
                         detectedClasses.push({ classId: i, score, label: range.label });
                         if (score > bestScore) {
                             bestScore = score;
@@ -197,7 +180,6 @@
                 }
             }
 
-            // Также проверяем популярные классы растений по конкретным индексам
             const specificPlantClasses = {
                 985: 'роза', 986: 'тюльпан', 987: 'подсолнух', 988: 'лилия',
                 989: 'орхидея', 990: 'кактус', 970: 'трава', 971: 'куст',
@@ -238,9 +220,6 @@
         }
     }
 
-    /**
-     * Базовый анализ по цвету (зеленый) как запасной вариант
-     */
     function detectPlantByColor(video) {
         if (!video || video.readyState < 2) return { hasPlant: false, percentage: 0 };
 
@@ -272,7 +251,6 @@
             const g = data[i + 1];
             const b = data[i + 2];
 
-            // Зеленый диапазон: G преобладает над R и B
             const isGreen = (g > r + 15 && g > b + 15 && g > 40);
 
             if (isGreen) plantPixels++;
@@ -282,8 +260,6 @@
         const percentage = totalAnalyzed > 0 ? (plantPixels / totalAnalyzed) * 100 : 0;
         return { hasPlant: percentage > 15, percentage: Math.round(percentage) };
     }
-
-    // ================= Функции качества кадра =================
 
     function computeAlignmentScore(video) {
         if (!video || video.readyState < 2) return 0;
@@ -342,7 +318,6 @@
 
         if (!fill || !label) return;
 
-        // Получаем ИИ-детекцию
         let aiResult = { hasPlant: null, confidencePercent: 0, label: '' };
         let colorResult = { hasPlant: false, percentage: 0 };
 
@@ -355,7 +330,6 @@
             colorResult = detectPlantByColor(videoEl);
         }
 
-        // Определяем наличие растения
         let hasPlant = false;
         let plantInfo = '';
 
@@ -373,7 +347,6 @@
             plantInfo = `❌ Растение не обнаружено`;
         }
 
-        // Обновляем UI в зависимости от наличия растения
         fill.style.width = score + '%';
 
         if (!hasPlant && (modelLoaded || (!modelLoaded && videoEl))) {
@@ -401,7 +374,6 @@
             if (arFrame) arFrame.style.borderColor = '#ff9800';
         }
 
-        // Обновляем статус ИИ
         if (aiStatus && modelLoaded && aiResult.hasPlant !== null) {
             aiStatus.style.display = 'block';
             if (aiResult.hasPlant === true) {
@@ -417,8 +389,6 @@
             aiStatus.style.color = colorResult.hasPlant ? '#2e7d32' : '#ef6c00';
         }
     }
-
-    // ================= Основные функции камеры =================
 
     async function startCamera() {
         stopCamera();
@@ -444,7 +414,6 @@
         videoEl.srcObject = stream;
         await videoEl.play();
 
-        // Загружаем ИИ-модель в фоне
         loadModel();
 
         if (alignTimer) clearInterval(alignTimer);
@@ -487,7 +456,6 @@
     async function captureFrame() {
         if (!videoEl) return;
 
-        // Проверяем наличие растения через ИИ или цвет
         let hasPlant = false;
         let confidenceMsg = '';
 
@@ -706,8 +674,6 @@
         );
     }
 
-    // ================= Биндинг событий =================
-
     function bindModalEvents() {
         modalEl.querySelectorAll('.plant-cam-shot-btn').forEach((btn) => {
             btn.addEventListener('click', () => applyShotTypeUI(btn.dataset.shot));
@@ -774,8 +740,6 @@
             }
         }
     }
-
-    // ================= Инициализация модального окна =================
 
     function ensureModal() {
         if (modalEl) return modalEl;

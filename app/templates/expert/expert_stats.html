@@ -1,676 +1,3 @@
-<!--<!DOCTYPE html>-->
-<!--<html lang="ru">-->
-<!--<head>-->
-<!--    <meta charset="UTF-8">-->
-<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">-->
-<!--    <title>Detective for Plants — Статистика эксперта</title>-->
-
-<!--    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">-->
-
-
-<!--    &lt;!&ndash; Bootstrap 5 CSS &ndash;&gt;-->
-<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">-->
-<!--    &lt;!&ndash; Font Awesome &ndash;&gt;-->
-<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
-<!--    &lt;!&ndash; Google Fonts &ndash;&gt;-->
-<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">-->
-<!--    &lt;!&ndash; AOS Animation &ndash;&gt;-->
-<!--    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">-->
-
-<!--    <style>-->
-<!--        * {-->
-<!--            margin: 0;-->
-<!--            padding: 0;-->
-<!--            box-sizing: border-box;-->
-<!--        }-->
-
-<!--        body {-->
-<!--            background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);-->
-<!--            min-height: 100vh;-->
-<!--            font-family: 'Inter', sans-serif;-->
-<!--            position: relative;-->
-<!--            overflow-x: hidden;-->
-<!--        }-->
-
-<!--        /* Анимированные частицы */-->
-<!--        .particle {-->
-<!--            position: fixed;-->
-<!--            width: 6px;-->
-<!--            height: 6px;-->
-<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
-<!--            border-radius: 50%;-->
-<!--            opacity: 0;-->
-<!--            animation: floatParticle 25s infinite ease-in-out;-->
-<!--            pointer-events: none;-->
-<!--            z-index: 0;-->
-<!--        }-->
-
-<!--        @keyframes floatParticle {-->
-<!--            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }-->
-<!--            10% { opacity: 0.5; }-->
-<!--            90% { opacity: 0.5; }-->
-<!--            100% { transform: translateY(-20vh) translateX(80px) rotate(360deg); opacity: 0; }-->
-<!--        }-->
-
-<!--        /* Премиум навбар */-->
-<!--        .navbar-premium {-->
-<!--            background: rgba(255, 255, 255, 0.98);-->
-<!--            backdrop-filter: blur(20px);-->
-<!--            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);-->
-<!--            padding: 18px 0;-->
-<!--            transition: all 0.3s ease;-->
-<!--            position: fixed;-->
-<!--            top: 0;-->
-<!--            width: 100%;-->
-<!--            z-index: 1000;-->
-<!--        }-->
-
-<!--        .navbar-premium.scrolled {-->
-<!--            padding: 12px 0;-->
-<!--            background: rgba(255, 255, 255, 0.98);-->
-<!--            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);-->
-<!--        }-->
-
-<!--        .main-content {-->
-<!--            padding-top: 90px;-->
-<!--        }-->
-
-<!--        .navbar-brand-premium {-->
-<!--            font-size: 1.8rem;-->
-<!--            font-weight: 800;-->
-<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
-<!--            -webkit-background-clip: text;-->
-<!--            -webkit-text-fill-color: transparent;-->
-<!--            background-clip: text;-->
-<!--            letter-spacing: -0.5px;-->
-<!--        }-->
-
-<!--        .nav-link-premium {-->
-<!--            font-weight: 500;-->
-<!--            color: #1a1a2e !important;-->
-<!--            transition: all 0.3s;-->
-<!--            position: relative;-->
-<!--            margin: 0 6px;-->
-<!--        }-->
-
-<!--        .nav-link-premium::after {-->
-<!--            content: '';-->
-<!--            position: absolute;-->
-<!--            bottom: -6px;-->
-<!--            left: 50%;-->
-<!--            width: 0;-->
-<!--            height: 2px;-->
-<!--            background: linear-gradient(90deg, #2e7d32, #43a047);-->
-<!--            transition: all 0.3s;-->
-<!--            transform: translateX(-50%);-->
-<!--            border-radius: 2px;-->
-<!--        }-->
-
-<!--        .nav-link-premium:hover::after,-->
-<!--        .nav-link-premium.active::after {-->
-<!--            width: 70%;-->
-<!--        }-->
-
-<!--        /* Hero секция */-->
-<!--        .hero-premium {-->
-<!--            background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);-->
-<!--            color: white;-->
-<!--            border-radius: 32px;-->
-<!--            padding: 35px 40px;-->
-<!--            margin-bottom: 30px;-->
-<!--            position: relative;-->
-<!--            overflow: hidden;-->
-<!--            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);-->
-<!--        }-->
-
-<!--        .hero-premium::before {-->
-<!--            content: '';-->
-<!--            position: absolute;-->
-<!--            top: -50%;-->
-<!--            right: -20%;-->
-<!--            width: 150%;-->
-<!--            height: 150%;-->
-<!--            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);-->
-<!--            transform: rotate(45deg);-->
-<!--            pointer-events: none;-->
-<!--        }-->
-
-<!--        .hero-premium h1 {-->
-<!--            font-size: 28px;-->
-<!--            font-weight: 800;-->
-<!--            margin-bottom: 8px;-->
-<!--        }-->
-
-<!--        /* Премиум карточки */-->
-<!--        .card-premium {-->
-<!--            background: rgba(255, 255, 255, 0.98);-->
-<!--            backdrop-filter: blur(20px);-->
-<!--            border-radius: 28px;-->
-<!--            padding: 28px;-->
-<!--            margin-bottom: 25px;-->
-<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
-<!--            transition: all 0.3s ease;-->
-<!--        }-->
-
-<!--        .card-premium:hover {-->
-<!--            transform: translateY(-4px);-->
-<!--            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);-->
-<!--            background: white;-->
-<!--        }-->
-
-<!--        .card-title-premium {-->
-<!--            font-size: 20px;-->
-<!--            font-weight: 700;-->
-<!--            color: #1a1a2e;-->
-<!--            margin-bottom: 20px;-->
-<!--            display: flex;-->
-<!--            align-items: center;-->
-<!--            gap: 12px;-->
-<!--            border-left: 4px solid #2e7d32;-->
-<!--            padding-left: 16px;-->
-<!--        }-->
-
-<!--        .card-title-premium i {-->
-<!--            color: #2e7d32;-->
-<!--            font-size: 22px;-->
-<!--        }-->
-
-<!--        /* Рейтинг круг */-->
-<!--        .rating-circle-premium {-->
-<!--            width: 140px;-->
-<!--            height: 140px;-->
-<!--            border-radius: 50%;-->
-<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
-<!--            display: flex;-->
-<!--            flex-direction: column;-->
-<!--            align-items: center;-->
-<!--            justify-content: center;-->
-<!--            margin: 0 auto 20px;-->
-<!--            color: white;-->
-<!--            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);-->
-<!--            transition: transform 0.3s;-->
-<!--        }-->
-
-<!--        .rating-circle-premium:hover {-->
-<!--            transform: scale(1.05);-->
-<!--        }-->
-
-<!--        .rating-number-premium {-->
-<!--            font-size: 52px;-->
-<!--            font-weight: 800;-->
-<!--            line-height: 1;-->
-<!--        }-->
-
-<!--        .rating-stars-premium {-->
-<!--            font-size: 18px;-->
-<!--            letter-spacing: 3px;-->
-<!--            margin-top: 5px;-->
-<!--        }-->
-
-<!--        .stat-number-premium {-->
-<!--            font-size: 36px;-->
-<!--            font-weight: 800;-->
-<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
-<!--            -webkit-background-clip: text;-->
-<!--            -webkit-text-fill-color: transparent;-->
-<!--            background-clip: text;-->
-<!--        }-->
-
-<!--        /* Карточка отзыва */-->
-<!--        .review-card-premium {-->
-<!--            background: rgba(255, 255, 255, 0.98);-->
-<!--            backdrop-filter: blur(20px);-->
-<!--            border-radius: 24px;-->
-<!--            padding: 24px;-->
-<!--            margin-bottom: 20px;-->
-<!--            transition: all 0.3s ease;-->
-<!--            border: 1px solid rgba(255, 255, 255, 0.5);-->
-<!--        }-->
-
-<!--        .review-card-premium:hover {-->
-<!--            transform: translateY(-4px);-->
-<!--            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);-->
-<!--            background: white;-->
-<!--        }-->
-
-<!--        /* Кнопки */-->
-<!--        .btn-outline-premium {-->
-<!--            border: 2px solid #4CAF50;-->
-<!--            border-radius: 60px;-->
-<!--            padding: 10px 24px;-->
-<!--            font-weight: 600;-->
-<!--            color: #2e7d32;-->
-<!--            background: white;-->
-<!--            transition: all 0.3s ease;-->
-<!--        }-->
-
-<!--        .btn-outline-premium:hover {-->
-<!--            background: linear-gradient(135deg, #2e7d32, #43a047);-->
-<!--            color: white;-->
-<!--            transform: translateY(-2px);-->
-<!--        }-->
-
-<!--        /* Пустое состояние */-->
-<!--        .empty-state-premium {-->
-<!--            text-align: center;-->
-<!--            padding: 60px 20px;-->
-<!--            background: rgba(255, 255, 255, 0.6);-->
-<!--            backdrop-filter: blur(10px);-->
-<!--            border-radius: 28px;-->
-<!--        }-->
-
-<!--        .empty-state-premium i {-->
-<!--            font-size: 64px;-->
-<!--            color: #a5d6a7;-->
-<!--            margin-bottom: 20px;-->
-<!--        }-->
-
-<!--        /* Декоративные элементы */-->
-<!--        .decor-leaf {-->
-<!--            position: fixed;-->
-<!--            opacity: 0.05;-->
-<!--            font-size: 180px;-->
-<!--            pointer-events: none;-->
-<!--            z-index: 0;-->
-<!--            animation: leafFloat 8s ease-in-out infinite;-->
-<!--        }-->
-
-<!--        @keyframes leafFloat {-->
-<!--            0%, 100% { transform: translateY(0) rotate(0deg); }-->
-<!--            50% { transform: translateY(-15px) rotate(5deg); }-->
-<!--        }-->
-
-<!--        .decor-leaf-1 { bottom: 20px; left: 20px; transform: rotate(-15deg); animation-delay: 0s; }-->
-<!--        .decor-leaf-2 { top: 100px; right: 30px; transform: rotate(25deg); animation-delay: 2s; }-->
-
-<!--        /* Хлебные крошки */-->
-<!--        .breadcrumb-premium {-->
-<!--            margin-bottom: 20px;-->
-<!--        }-->
-
-<!--        .breadcrumb-premium a {-->
-<!--            color: rgba(255, 255, 255, 0.8);-->
-<!--            text-decoration: none;-->
-<!--            transition: color 0.2s;-->
-<!--        }-->
-
-<!--        .breadcrumb-premium a:hover {-->
-<!--            color: white;-->
-<!--        }-->
-
-<!--        @media (max-width: 768px) {-->
-<!--            .main-content { padding-top: 80px; }-->
-<!--            .hero-premium { padding: 25px; }-->
-<!--            .hero-premium h1 { font-size: 22px; }-->
-<!--            .card-premium { padding: 20px; }-->
-<!--            .rating-circle-premium { width: 100px; height: 100px; }-->
-<!--            .rating-number-premium { font-size: 36px; }-->
-<!--            .decor-leaf { display: none; }-->
-<!--        }-->
-<!--    </style>-->
-<!--</head>-->
-<!--<body>-->
-
-<!--    &lt;!&ndash; Генерация частиц &ndash;&gt;-->
-<!--    <script>-->
-<!--        for(let i = 0; i < 50; i++) {-->
-<!--            const particle = document.createElement('div');-->
-<!--            particle.className = 'particle';-->
-<!--            particle.style.left = Math.random() * 100 + '%';-->
-<!--            particle.style.animationDelay = Math.random() * 20 + 's';-->
-<!--            particle.style.animationDuration = 15 + Math.random() * 12 + 's';-->
-<!--            document.body.appendChild(particle);-->
-<!--        }-->
-<!--    </script>-->
-
-<!--    &lt;!&ndash; Декоративные элементы &ndash;&gt;-->
-<!--    <i class="fas fa-leaf decor-leaf decor-leaf-1"></i>-->
-<!--    <i class="fas fa-seedling decor-leaf decor-leaf-2"></i>-->
-
-<!--    &lt;!&ndash; Премиум навбар &ndash;&gt;-->
-<!--    <nav class="navbar-premium">-->
-<!--        <div class="container">-->
-<!--            <a class="navbar-brand-premium" href="/expert/dashboard">-->
-<!--                <i class="fas fa-leaf me-2"></i>-->
-<!--                Detective for Plants-->
-<!--                <span class="badge ms-2" style="background: linear-gradient(135deg, #2e7d32, #43a047); font-size: 11px;">ЭКСПЕРТ</span>-->
-<!--            </a>-->
-<!--            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">-->
-<!--                <span class="navbar-toggler-icon"></span>-->
-<!--            </button>-->
-<!--            <div class="collapse navbar-collapse" id="navbarNav">-->
-<!--                <ul class="navbar-nav ms-auto align-items-center gap-1 gap-lg-2">-->
-<!--                    <li class="nav-item">-->
-<!--                        <a class="nav-link-premium" href="/expert/dashboard">-->
-<!--                            <i class="fas fa-tachometer-alt me-1"></i>Дашборд-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                    <li class="nav-item">-->
-<!--                        <a class="nav-link-premium" href="/expert/requests">-->
-<!--                            <i class="fas fa-clipboard-list me-1"></i>Заявки-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                    <li class="nav-item">-->
-<!--                        <a class="nav-link-premium" href="/expert/finance">-->
-<!--                            <i class="fas fa-chart-line me-1"></i>Финансы-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                    <li class="nav-item dropdown">-->
-<!--                        <a class="nav-link-premium dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">-->
-<!--                            <div class="me-2" style="background: rgba(46, 125, 50, 0.15); border-radius: 30px; padding: 4px 12px;">-->
-<!--                                <i class="fas fa-star text-warning"></i>-->
-<!--                                <span id="expertRating">0.0</span>-->
-<!--                            </div>-->
-<!--                            <i class="fas fa-user-md me-1"></i>-->
-<!--                            <span id="expertName">Загрузка...</span>-->
-<!--                        </a>-->
-<!--                        <ul class="dropdown-menu dropdown-menu-end">-->
-<!--                            <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Мой профиль</a></li>-->
-<!--                            <li><a class="dropdown-item" href="/expert/stats"><i class="fas fa-chart-line me-2"></i>Моя статистика</a></li>-->
-<!--                            <li><hr class="dropdown-divider"></li>-->
-<!--                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>-->
-<!--                        </ul>-->
-<!--                    </li>-->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </nav>-->
-
-<!--    <div class="main-content">-->
-<!--        <div class="container mt-4">-->
-
-<!--            &lt;!&ndash; Hero секция &ndash;&gt;-->
-<!--            <div class="hero-premium" data-aos="fade-up" data-aos-duration="800">-->
-<!--                <nav class="breadcrumb-premium">-->
-<!--                    <ol class="breadcrumb bg-transparent mb-2">-->
-<!--                        <li class="breadcrumb-item"><a href="/expert/dashboard">Главная</a></li>-->
-<!--                        <li class="breadcrumb-item active" style="color: white;">Статистика</li>-->
-<!--                    </ol>-->
-<!--                </nav>-->
-<!--                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">-->
-<!--                    <div>-->
-<!--                        <h1><i class="fas fa-chart-line me-3"></i>Моя статистика</h1>-->
-<!--                        <p class="mb-0 opacity-90">Ваша профессиональная деятельность и отзывы клиентов</p>-->
-<!--                    </div>-->
-<!--                    <a href="/expert/requests" class="btn btn-outline-premium">-->
-<!--                        <i class="fas fa-arrow-left me-2"></i>Назад к заявкам-->
-<!--                    </a>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            <div class="row g-4">-->
-<!--                &lt;!&ndash; Левая колонка - общая статистика &ndash;&gt;-->
-<!--                <div class="col-lg-4">-->
-<!--                    <div class="card-premium" data-aos="fade-up" data-aos-delay="100">-->
-<!--                        <div class="rating-circle-premium">-->
-<!--                            <div class="rating-number-premium" id="avgRating">0.0</div>-->
-<!--                            <div class="rating-stars-premium" id="starsDisplay">☆☆☆☆☆</div>-->
-<!--                        </div>-->
-<!--                        <div class="text-center">-->
-<!--                            <div class="stat-number-premium" id="reviewsCount">0</div>-->
-<!--                            <p class="text-muted">отзывов</p>-->
-<!--                        </div>-->
-<!--                        <div class="mt-3 p-3 rounded-4" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">-->
-<!--                            <div class="d-flex justify-content-between align-items-center">-->
-<!--                                <span><i class="fas fa-ruble-sign text-success me-1"></i> Баланс</span>-->
-<!--                                <span class="fw-bold fs-3 text-success" id="balance">0 ₽</span>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                        <div class="mt-3 text-center">-->
-<!--                            <div class="small text-muted">-->
-<!--                                <i class="fas fa-medal me-1"></i>Статус:-->
-<!--                                <span class="fw-bold text-success" id="expertLevel">Начинающий</span>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-
-<!--                &lt;!&ndash; Правая колонка - отзывы клиентов &ndash;&gt;-->
-<!--                <div class="col-lg-8">-->
-<!--                    <div class="card-premium" data-aos="fade-up" data-aos-delay="150">-->
-<!--                        <div class="card-title-premium">-->
-<!--                            <i class="fas fa-comment-dots"></i>-->
-<!--                            <span>Отзывы клиентов</span>-->
-<!--                        </div>-->
-<!--                        <div id="reviewsList">-->
-<!--                            <div class="text-center py-5">-->
-<!--                                <div class="spinner-border text-success"></div>-->
-<!--                                <p class="mt-3 text-muted">Загрузка отзывов...</p>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--        </div>-->
-<!--    </div>-->
-
-<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>-->
-<!--    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>-->
-<!--    <script>-->
-<!--        AOS.init({ once: true, offset: 100, duration: 800 });-->
-
-<!--        window.addEventListener('scroll', function() {-->
-<!--            const navbar = document.querySelector('.navbar-premium');-->
-<!--            if (window.scrollY > 50) navbar.classList.add('scrolled');-->
-<!--            else navbar.classList.remove('scrolled');-->
-<!--        });-->
-
-<!--        const API_BASE = '/api/v1';-->
-<!--        let refreshTimer = null;-->
-
-<!--        function getToken() { return localStorage.getItem('access_token'); }-->
-<!--        function getRefreshToken() { return localStorage.getItem('refresh_token'); }-->
-
-<!--        function logout() {-->
-<!--            if (refreshTimer) clearInterval(refreshTimer);-->
-<!--            localStorage.clear();-->
-<!--            window.location.href = '/';-->
-<!--        }-->
-
-<!--        async function refreshToken() {-->
-<!--            const refreshToken = getRefreshToken();-->
-<!--            if (!refreshToken) return false;-->
-<!--            try {-->
-<!--                const response = await fetch(`${API_BASE}/auth/refresh`, {-->
-<!--                    method: 'POST',-->
-<!--                    headers: { 'Authorization': `Bearer ${refreshToken}` }-->
-<!--                });-->
-<!--                if (response.ok) {-->
-<!--                    const data = await response.json();-->
-<!--                    localStorage.setItem('access_token', data.access_token);-->
-<!--                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);-->
-<!--                    return true;-->
-<!--                } else { logout(); return false; }-->
-<!--            } catch (error) { return false; }-->
-<!--        }-->
-
-<!--        async function fetchWithAuth(url, options = {}) {-->
-<!--            let token = getToken();-->
-<!--            let response = await fetch(url, {-->
-<!--                ...options,-->
-<!--                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }-->
-<!--            });-->
-<!--            if (response.status === 401) {-->
-<!--                const refreshed = await refreshToken();-->
-<!--                if (refreshed) {-->
-<!--                    const newToken = getToken();-->
-<!--                    response = await fetch(url, {-->
-<!--                        ...options,-->
-<!--                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }-->
-<!--                    });-->
-<!--                }-->
-<!--            }-->
-<!--            return response;-->
-<!--        }-->
-
-<!--        function startRefreshTimer() {-->
-<!--            if (refreshTimer) clearInterval(refreshTimer);-->
-<!--            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);-->
-<!--        }-->
-
-<!--        async function loadStats() {-->
-<!--            try {-->
-<!--                // 1. Загружаем статистику (рейтинг, отзывы)-->
-<!--                const statsResponse = await fetchWithAuth(`${API_BASE}/experts/requests/stats`);-->
-<!--                if (statsResponse.ok) {-->
-<!--                    const stats = await statsResponse.json();-->
-<!--                    const avgRating = stats.avg_rating || 0;-->
-<!--                    const reviewsCount = stats.reviews_count || 0;-->
-
-<!--                    document.getElementById('avgRating').textContent = avgRating.toFixed(1);-->
-<!--                    document.getElementById('reviewsCount').textContent = reviewsCount;-->
-<!--                    document.getElementById('expertRating').textContent = avgRating.toFixed(1);-->
-<!--                    document.getElementById('expertName').textContent = localStorage.getItem('user_name') || 'Эксперт';-->
-
-<!--                    // Определяем уровень эксперта-->
-<!--                    let level = '🌱 Начинающий';-->
-<!--                    if (reviewsCount >= 50 && avgRating >= 4.5) level = '🏆 Мастер';-->
-<!--                    else if (reviewsCount >= 20 && avgRating >= 4.0) level = '⭐ Продвинутый';-->
-<!--                    else if (reviewsCount >= 10 && avgRating >= 3.5) level = '👍 Опытный';-->
-<!--                    document.getElementById('expertLevel').innerHTML = level;-->
-
-<!--                    // Звёзды-->
-<!--                    const fullStars = Math.floor(avgRating);-->
-<!--                    const halfStar = avgRating % 1 >= 0.5;-->
-<!--                    let starsHtml = '';-->
-<!--                    for (let i = 0; i < fullStars; i++) starsHtml += '★';-->
-<!--                    if (halfStar) starsHtml += '½';-->
-<!--                    for (let i = starsHtml.length; i < 5; i++) starsHtml += '☆';-->
-<!--                    document.getElementById('starsDisplay').innerHTML = starsHtml;-->
-<!--                } else {-->
-<!--                    console.error('Failed to load stats:', statsResponse.status);-->
-<!--                }-->
-
-<!--                // 2. ✅ Загружаем баланс из правильной ручки-->
-<!--                const balanceResponse = await fetchWithAuth(`${API_BASE}/finance/experts/balance`);-->
-<!--                if (balanceResponse.ok) {-->
-<!--                    const balance = await balanceResponse.json();-->
-<!--                    // Используем available_balance для отображения доступных средств-->
-<!--                    const availableBalance = balance.available_balance || balance.balance || 0;-->
-<!--                    document.getElementById('balance').textContent = availableBalance.toLocaleString('ru-RU') + ' ₽';-->
-<!--                    console.log('Balance loaded:', availableBalance);-->
-<!--                } else {-->
-<!--                    console.error('Failed to load balance:', balanceResponse.status);-->
-<!--                    document.getElementById('balance').textContent = '0 ₽';-->
-<!--                }-->
-
-<!--            } catch (error) {-->
-<!--                console.error('Error loading stats:', error);-->
-<!--                document.getElementById('balance').textContent = '0 ₽';-->
-<!--            }-->
-<!--            return null;-->
-<!--        }-->
-
-<!--        async function loadReviews() {-->
-<!--            const container = document.getElementById('reviewsList');-->
-<!--            container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p class="mt-3 text-muted">Загрузка отзывов...</p></div>';-->
-
-<!--            try {-->
-<!--                const response = await fetchWithAuth(`${API_BASE}/experts/requests/reviews`);-->
-<!--                if (response.ok) {-->
-<!--                    const data = await response.json();-->
-<!--                    const reviews = data.reviews || [];-->
-
-<!--                    if (reviews.length === 0) {-->
-<!--                        container.innerHTML = `-->
-<!--                            <div class="empty-state-premium">-->
-<!--                                <i class="fas fa-star-half-alt"></i>-->
-<!--                                <h5 class="mt-3">Пока нет отзывов</h5>-->
-<!--                                <p class="text-muted">После завершения лечения клиенты смогут оставить отзыв о вашей работе</p>-->
-<!--                            </div>-->
-<!--                        `;-->
-<!--                        return;-->
-<!--                    }-->
-
-<!--                    container.innerHTML = reviews.map(review => {-->
-<!--                        const clientName = review.client?.full_name || review.client?.username || 'Клиент';-->
-<!--                        const clientAvatar = review.client?.avatar ? `<img src="${review.client.avatar}" class="rounded-circle" width="50" height="50" style="object-fit: cover;">` :-->
-<!--                            `<div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;"><i class="fas fa-user text-white fa-lg"></i></div>`;-->
-
-<!--                        return `-->
-<!--                            <div class="review-card-premium" data-aos="fade-up" data-aos-duration="600">-->
-<!--                                <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">-->
-<!--                                    <div class="d-flex gap-3 align-items-center">-->
-<!--                                        <div class="flex-shrink-0">${clientAvatar}</div>-->
-<!--                                        <div>-->
-<!--                                            <div class="fw-bold">${escapeHtml(clientName)}</div>-->
-<!--                                            <div class="text-warning mt-1">-->
-<!--                                                ${renderStars(review.rating)}-->
-<!--                                                <span class="text-dark ms-2 small">${review.rating}/5</span>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                    <div class="text-muted small"><i class="far fa-calendar-alt me-1"></i>${formatDate(review.created_at)}</div>-->
-<!--                                </div>-->
-<!--                                ${review.comment ? `-->
-<!--                                    <div class="mt-2 p-3 rounded-4" style="background: #f8fafc;">-->
-<!--                                        <i class="fas fa-quote-left text-muted me-2 opacity-50"></i>-->
-<!--                                        ${escapeHtml(review.comment)}-->
-<!--                                    </div>-->
-<!--                                ` : ''}-->
-<!--                                <div class="mt-3">-->
-<!--                                    <a href="/expert/requests/${review.request_id}" class="text-decoration-none small text-success">-->
-<!--                                        <i class="fas fa-seedling me-1"></i>Перейти к заявке #${review.request_id}-->
-<!--                                    </a>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        `;-->
-<!--                    }).join('');-->
-<!--                } else {-->
-<!--                    container.innerHTML = '<div class="alert alert-danger-premium">Ошибка загрузки отзывов</div>';-->
-<!--                }-->
-<!--            } catch (error) {-->
-<!--                console.error('Error loading reviews:', error);-->
-<!--                container.innerHTML = '<div class="alert alert-danger-premium">Ошибка подключения к серверу</div>';-->
-<!--            }-->
-<!--        }-->
-
-<!--        function renderStars(rating) {-->
-<!--            let stars = '';-->
-<!--            for (let i = 1; i <= 5; i++) {-->
-<!--                if (i <= rating) stars += '<i class="fas fa-star" style="color: #FFD700;"></i>';-->
-<!--                else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt" style="color: #FFD700;"></i>';-->
-<!--                else stars += '<i class="far fa-star" style="color: #FFD700;"></i>';-->
-<!--            }-->
-<!--            return stars;-->
-<!--        }-->
-
-<!--        async function loadExpertData() {-->
-<!--            try {-->
-<!--                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);-->
-<!--                if (response.ok) {-->
-<!--                    const expert = await response.json();-->
-<!--                    document.getElementById('expertName').textContent = expert.username || 'Эксперт';-->
-<!--                    localStorage.setItem('user_name', expert.username || 'Эксперт');-->
-<!--                }-->
-<!--            } catch (error) {}-->
-<!--        }-->
-
-<!--        function escapeHtml(text) {-->
-<!--            if (!text) return '';-->
-<!--            const div = document.createElement('div');-->
-<!--            div.textContent = text;-->
-<!--            return div.innerHTML;-->
-<!--        }-->
-
-<!--        function formatDate(dateString) {-->
-<!--            if (!dateString) return 'неизвестно';-->
-<!--            const date = new Date(dateString);-->
-<!--            const now = new Date();-->
-<!--            const diffDays = Math.floor((now - date) / 86400000);-->
-<!--            if (diffDays === 0) return 'сегодня';-->
-<!--            if (diffDays === 1) return 'вчера';-->
-<!--            if (diffDays < 7) return `${diffDays} дн назад`;-->
-<!--            return date.toLocaleDateString('ru-RU');-->
-<!--        }-->
-
-<!--        if (!getToken()) { window.location.href = '/'; }-->
-<!--        else { startRefreshTimer(); loadExpertData(); loadStats(); loadReviews(); }-->
-<!--    </script>-->
-<!--<script src="/templates/common.js"></script>-->
-<!--</body>-->
-<!--</html>-->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -684,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Detective for Plants — expert area. Forest ink + bone paper, one cool accent (sage). */
 :root{--ink:#06130f;--ink2:#0c231c;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -694,7 +20,6 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 
-/* ---- nav ---- */
 .nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;color:#fff;transition:.4s}
 .nav.s{background:rgba(6,19,15,.8);backdrop-filter:blur(18px) saturate(1.4);padding:11px 0;box-shadow:0 1px 0 var(--hair)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -717,7 +42,6 @@ a{color:inherit;text-decoration:none}
 .menu .badge{font-size:.62rem}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
 
-/* ---- header band ---- */
 .ph{background:radial-gradient(760px 520px at 80% 40%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:128px 0 150px;position:relative;overflow:hidden}
 .ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .ph .pg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
@@ -737,7 +61,6 @@ a{color:inherit;text-decoration:none}
 .main-content{margin-top:-84px;position:relative;z-index:3;padding-bottom:110px}
 .main-content>.container{max-width:1200px}
 
-/* ---- buttons ---- */
 .btn{border-radius:999px;font-weight:500;font-size:.93rem;padding:11px 26px;transition:.3s cubic-bezier(.2,.7,.2,1)}
 .btn-sm{padding:7px 18px;font-size:.84rem}
 .btn-lg{padding:14px 34px}
@@ -760,7 +83,6 @@ a{color:inherit;text-decoration:none}
 .ph .btn-outline-premium:hover{border-color:#fff!important;color:#fff!important}
 .ph .btn-light{background:var(--bone)!important}
 
-/* ---- cards ---- */
 .card-premium,.stat-card-premium,.reviews-card{background:#fbf9f4;border:1px solid var(--line);border-radius:26px}
 .card-premium{padding:30px;margin-bottom:24px}
 .card-title-premium{font:500 1.7rem var(--serif);margin-bottom:20px;display:flex;align-items:center;gap:10px;line-height:1.1}
@@ -786,7 +108,6 @@ a{color:inherit;text-decoration:none}
 .border-bottom,.border-top{border-color:var(--line)!important}
 hr{border-color:var(--line);opacity:1}
 
-/* ---- tabs, filters, pagination ---- */
 .tabs-premium,.nav-tabs-premium{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;list-style:none;padding:0;scrollbar-width:none}
 .tab-premium,.nav-tabs-premium .nav-link{padding:16px 20px;cursor:pointer;color:var(--mu);position:relative;white-space:nowrap;border:0;background:none;font-weight:400;border-radius:0}
 .tab-premium i,.nav-tabs-premium .nav-link i{color:var(--deep);margin-right:6px}
@@ -801,7 +122,6 @@ hr{border-color:var(--line);opacity:1}
 .page-item-premium.active .page-link-premium{background:var(--ink);border-color:var(--ink);color:var(--mint)}
 .page-item-premium.disabled{opacity:.35;pointer-events:none}
 
-/* ---- list rows: requests, transactions, withdrawals, reviews ---- */
 .request-card-premium,.transaction-card-premium,.withdrawal-card-premium,.review-card-premium{background:#fbf9f4;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-bottom:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;animation:rise .5s both}
 .request-card-premium:hover,.transaction-card-premium:hover,.withdrawal-card-premium:hover{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 30px 44px -30px rgba(20,35,29,.4)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -818,7 +138,6 @@ hr{border-color:var(--line);opacity:1}
 .review-card-premium{padding:22px 0;border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;margin:0}
 .review-card-premium:last-child{border-bottom:0}
 
-/* ---- status badges ---- */
 .status-badge-premium{display:inline-block;white-space:nowrap;font-size:.76rem;font-weight:500;padding:5px 14px;border-radius:99px;border:1px solid transparent}
 .status-new-premium,.status-available-premium{background:#dcebe1;color:#1d5a3f}
 .status-in-progress-premium,.status-progress-premium,.status-processing-premium,.status-expert-premium{background:#e4ebe6;color:#2f6b4f;border-color:rgba(47,107,79,.25)}
@@ -827,7 +146,6 @@ hr{border-color:var(--line);opacity:1}
 .status-declined-premium,.status-rejected-premium{background:#f4dcd8;color:#8c2b1d}
 .status-closed-premium{background:#e7e5dc;color:#6b6f68}
 
-/* ---- forms ---- */
 .form-label{font-weight:500;font-size:.88rem;margin-bottom:8px}
 .form-control,.form-select,.form-control-premium,.filter-select-premium{width:100%;border:1px solid var(--line);border-radius:14px;background-color:#fff;padding:12px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
 .filter-select-premium{width:auto;min-width:180px}
@@ -836,7 +154,6 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
 .form-text{color:var(--mu)}
 .form-check-input:checked{background-color:var(--deep);border-color:var(--deep)}
 
-/* ---- alerts, toasts ---- */
 .alert{border:0;border-radius:14px}
 .alert-premium{padding:14px 20px;border-radius:14px;font-weight:400}
 .alert-success-premium,.alert-success{background:#dcebe1;color:#1d5a3f}
@@ -852,7 +169,6 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
 .badge.bg-white{background:rgba(20,35,29,.08)!important;color:var(--tx)!important}
 .bg-success.bg-opacity-10{background:rgba(47,107,79,.1)!important}
 
-/* ---- modals ---- */
 .modal-content{border:1px solid var(--hair);border-radius:24px;background:#fbf9f4;overflow:hidden}
 .modal-header{border-bottom:1px solid var(--line);padding:20px 28px}
 .modal-title{font:500 1.6rem var(--serif)}
@@ -861,7 +177,6 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
 .modal-footer{border-top:1px solid var(--line);padding:16px 28px}
 .modal-backdrop.show{opacity:.7;background:var(--ink)}
 
-/* ---- request detail: photos, conditions, ML, diagnosis, progress ---- */
 .photo-grid,.photo-gallery-premium{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .photo-item-premium{position:relative;border-radius:16px;overflow:hidden;background:#ebe7dc;border:1px solid var(--line);cursor:pointer}
 .photo-item-premium img{display:block;width:100%;height:130px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -875,13 +190,11 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
 .progress-bar-premium{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--deep),var(--sage))}
 .progress-bar{background:var(--deep)}
 
-/* ---- statistics ---- */
 .rating-circle-premium{width:190px;height:190px;border-radius:50%;margin:0 auto 22px;display:grid;place-content:center;text-align:center;background:var(--ink);color:#fff;border:1px solid var(--hair);box-shadow:0 30px 40px -26px rgba(6,19,15,.7)}
 .rating-number-premium{font:500 3.8rem/1 var(--serif)}
 .rating-stars-premium{color:var(--mint);letter-spacing:3px;font-size:1rem}
 .rt-bal{background:#f0ede4!important;border:1px solid var(--line)}
 
-/* ---- embedded chat (request detail) ---- */
 .chat-container{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fbf9f4}
 .chat-messages{height:440px;overflow-y:auto;padding:22px;background:var(--bone);display:flex;flex-direction:column;gap:6px}
 .chat-messages>.text-center{margin:auto}
@@ -925,12 +238,10 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
 .edit-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px;border-top:1px solid var(--line)}
 .chat-error-toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:4000;padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;border:1px solid var(--hair)}
 
-/* ---- notifications (dashboard) ---- */
 .notification-item{padding:12px 16px;border-bottom:1px solid var(--hair);color:#dfeee4;font-size:.9rem;position:relative}
 .notification-item.unread{background:rgba(207,232,214,.08)}
 .notification-close{background:none;border:0;color:#8fa99b;position:absolute;top:8px;right:10px;cursor:pointer}
 
-/* ---- responsive ---- */
 @media(max-width:1100px){
   .burger{display:block}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:22px 24px;gap:16px}
@@ -977,11 +288,8 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
 <div class="main-content">
         <div class="container">
 
-            <!-- Hero секция -->
-
 
             <div class="row g-4">
-                <!-- Левая колонка - общая статистика -->
                 <div class="col-lg-4">
                     <div class="card-premium">
                         <div class="rating-circle-premium">
@@ -994,8 +302,8 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
                         </div>
                         <div class="mt-3 p-3 rounded-4" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
                             <div class="d-flex justify-content-between align-items-center">
-                                <span><i class="fas fa-ruble-sign text-success me-1"></i> Баланс</span>
-                                <span class="fw-bold fs-3 text-success" id="balance">0 ₽</span>
+                                <span><i class="fas fa-coins text-success me-1"></i> Баланс</span>
+                                <span class="fw-bold fs-3 text-success" id="balance">0 Br</span>
                             </div>
                         </div>
                         <div class="mt-3 text-center">
@@ -1007,7 +315,6 @@ textarea.form-control,textarea.form-control-premium{line-height:1.6}
                     </div>
                 </div>
 
-                <!-- Правая колонка - отзывы клиентов -->
                 <div class="col-lg-8">
                     <div class="card-premium">
                         <div class="card-title-premium">
@@ -1035,9 +342,6 @@ addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { pa
 document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
 </script>
 <script>
-
-
-
 
 
         const API_BASE = '/api/v1';
@@ -1095,7 +399,6 @@ document.getElementById('burger').addEventListener('click', () => menuEl.classLi
 
         async function loadStats() {
             try {
-                // 1. Загружаем статистику (рейтинг, отзывы)
                 const statsResponse = await fetchWithAuth(`${API_BASE}/experts/requests/stats`);
                 if (statsResponse.ok) {
                     const stats = await statsResponse.json();
@@ -1107,14 +410,12 @@ document.getElementById('burger').addEventListener('click', () => menuEl.classLi
                     document.getElementById('expertRating').textContent = avgRating.toFixed(1);
                     document.getElementById('expertName').textContent = localStorage.getItem('user_name') || 'Эксперт';
 
-                    // Определяем уровень эксперта
                     let level = '🌱 Начинающий';
                     if (reviewsCount >= 50 && avgRating >= 4.5) level = 'Мастер';
                     else if (reviewsCount >= 20 && avgRating >= 4.0) level = 'Продвинутый';
                     else if (reviewsCount >= 10 && avgRating >= 3.5) level = '👍 Опытный';
                     document.getElementById('expertLevel').innerHTML = level;
 
-                    // Звёзды
                     const fullStars = Math.floor(avgRating);
                     const halfStar = avgRating % 1 >= 0.5;
                     let starsHtml = '';
@@ -1126,22 +427,20 @@ document.getElementById('burger').addEventListener('click', () => menuEl.classLi
                     console.error('Failed to load stats:', statsResponse.status);
                 }
 
-                // 2. Загружаем баланс из правильной ручки
                 const balanceResponse = await fetchWithAuth(`${API_BASE}/finance/experts/balance`);
                 if (balanceResponse.ok) {
                     const balance = await balanceResponse.json();
-                    // Используем available_balance для отображения доступных средств
                     const availableBalance = balance.available_balance || balance.balance || 0;
-                    document.getElementById('balance').textContent = availableBalance.toLocaleString('ru-RU') + ' ₽';
+                    document.getElementById('balance').textContent = availableBalance.toLocaleString('ru-RU') + ' Br';
                     console.log('Balance loaded:', availableBalance);
                 } else {
                     console.error('Failed to load balance:', balanceResponse.status);
-                    document.getElementById('balance').textContent = '0 ₽';
+                    document.getElementById('balance').textContent = '0 Br';
                 }
 
             } catch (error) {
                 console.error('Error loading stats:', error);
-                document.getElementById('balance').textContent = '0 ₽';
+                document.getElementById('balance').textContent = '0 Br';
             }
             return null;
         }
@@ -1254,7 +553,6 @@ document.getElementById('burger').addEventListener('click', () => menuEl.classLi
 
 </script>
 <script>
-/* GL3D: tiny dependency-free WebGL helper (lit meshes, soft points, lines) */
 const GL3D = (function () {
   const m4 = {
     I() { return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]); },
@@ -1334,7 +632,6 @@ const GL3D = (function () {
     return api;
   }
 
-  /* ---- geometry builders: {pos, nor, col} flat arrays ---- */
   const G = {
     fib(n, r) { const a = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), t = i * 2.399963; a.push([Math.cos(t) * rr * r, y * r, Math.sin(t) * rr * r]); } return a; },
     merge(parts) { const o = { pos: [], nor: [], col: [] }; parts.forEach(p => { for (let i = 0; i < p.pos.length; i++) { o.pos.push(p.pos[i]); o.nor.push(p.nor[i]); o.col.push(p.col[i]); } }); return o; },

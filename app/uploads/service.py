@@ -48,7 +48,7 @@ def schedule_photo_ml_analysis(photo_id: int) -> None:
 
 class UploadService:
     ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
-    MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
+    MAX_FILE_SIZE = 10 * 1024 * 1024
 
     def _allowed_file(self, filename: str) -> bool:
         return (

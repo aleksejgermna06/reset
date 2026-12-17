@@ -40,7 +40,7 @@ class ReferralProfile(db.Model):
         """Генерация уникального реферального кода"""
         salt = secrets.token_hex(4)
         code = hashlib.blake2b(f"{user_id}{salt}".encode(), digest_size=8).hexdigest()
-        return code[:12]  # берем первые 12 символов
+        return code[:12]
 
     def update_stats(self, earned_amount=0, spent_amount=0):
         if earned_amount > 0:

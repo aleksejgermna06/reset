@@ -12,7 +12,7 @@ class UserWarning(db.Model):
     reason = db.Column(db.String(500))
     moderator_id = db.Column(db.Integer, db.ForeignKey('users.id'))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    expires_at = db.Column(db.DateTime, nullable=True)  # Если временное
+    expires_at = db.Column(db.DateTime, nullable=True)
     is_active = db.Column(db.Boolean, default=True)
 
     user = db.relationship('User', foreign_keys=[user_id])

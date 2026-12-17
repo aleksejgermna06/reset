@@ -9,22 +9,17 @@ class UserSettings(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), unique=True, nullable=False)
 
-    # Настройки уведомлений
     voice_notifications = db.Column(db.Boolean, default=True)
     text_notifications = db.Column(db.Boolean, default=True)
 
-    # Тихие часы (не отправлять уведомления)
     quiet_hours_enabled = db.Column(db.Boolean, default=False)
-    quiet_hours_start = db.Column(db.Integer, default=22)  # 22:00
-    quiet_hours_end = db.Column(db.Integer, default=8)  # 08:00
+    quiet_hours_start = db.Column(db.Integer, default=22)
+    quiet_hours_end = db.Column(db.Integer, default=8)
 
-    # Язык голосовых уведомлений
-    voice_language = db.Column(db.String(2), default='ru')  # ru, en, uz
+    voice_language = db.Column(db.String(2), default='ru')
 
-    # Скорость речи
-    voice_speed = db.Column(db.String(10), default='normal')  # normal, slow
+    voice_speed = db.Column(db.String(10), default='normal')
 
-    # Тип уведомлений
     notification_types = db.Column(db.JSON, default={
         'status_change': True,
         'new_message': True,

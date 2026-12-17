@@ -101,7 +101,7 @@ dialog label{display:grid;gap:4px;margin:10px 0;color:var(--mute);font-size:12px
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const API='/api/v1/satellite',IS_EXPERT=true; // TODO: взять роль из профиля пользователя
+const API='/api/v1/satellite',IS_EXPERT=true;
 const HEX={low:'#1f9d63',medium:'#e0920a',high:'#d63f2d',unknown:'#8696a0'},C=r=>HEX[r]||HEX.unknown;
 const RISK={low:'Низкий',medium:'Средний',high:'Высокий',unknown:'Нет данных'};
 const RTXT={low:'Растительность в норме',medium:'Вегетация ослаблена, проверьте поле',high:'Сильное угнетение, нужен осмотр',unknown:'Спутниковый скан ещё не готов'};
@@ -117,7 +117,6 @@ async function api(path,method='GET',body){
   return r.status===204?null:r.json();
 }
 
-/* ---------- демо-данные, если API недоступен ---------- */
 const sq=(x,y,w,h)=>JSON.stringify({type:'Polygon',coordinates:[[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]]]});
 const ago=d=>new Date(Date.now()-d*864e5).toISOString();
 const DEMO_F=()=>[
@@ -128,7 +127,6 @@ const DEMO_C=()=>[
   {id:1,culture:'Картофель',symptoms:['Пятна на листьях','Увядание'],text:'Бурые пятна после недели дождей, края листьев чернеют.',lat:53.887,lng:27.44,status:'new',author:'Игорь',ts:Date.now()-864e5},
   {id:2,culture:'Яблоня',symptoms:['Налёт'],text:'Белёсый налёт на молодых листьях.',lat:53.905,lng:27.53,status:'work',expert:'Мария К.',author:'Анна',ts:Date.now()-3*864e5}];
 
-/* ---------- карта ---------- */
 const map=L.map('map',{zoomControl:false,worldCopyJump:true,minZoom:2}).setView([53.9,27.5],11);
 L.control.zoom({position:'bottomright'}).addTo(map);
 const gF=L.layerGroup().addTo(map),gC=L.layerGroup().addTo(map);
@@ -145,7 +143,6 @@ $('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
 $$('#base button').forEach(b=>b.onclick=()=>{base=b.dataset.b;$$('#base button').forEach(x=>x.classList.toggle('on',x===b));setBase()});
 applyTheme();
 
-/* ---------- поля ---------- */
 const gj=f=>JSON.parse(f.geometry),ctr=f=>L.geoJSON(gj(f)).getBounds().getCenter();
 async function load(){
   try{
@@ -188,12 +185,11 @@ $('#q').oninput=renderList;
 function tabs(){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===S.tab));$('#q').placeholder=S.tab==='fields'?'Найти поле':'Найти по культуре или симптому'}
 $$('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;tabs();renderList()});
 
-/* ---------- карточка поля и погода ---------- */
 async function wx(f){
   const c=ctr(f),r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=precipitation_sum&timezone=auto&forecast_days=7`);
   if(!r.ok)throw 0;return r.json();
 }
-function fungal(w){ // простая эвристика по влажности, температуре и осадкам
+function fungal(w){
   const c=w.current,p=w.daily.precipitation_sum.slice(0,3).reduce((a,b)=>a+b,0);
   const s=(c.relative_humidity_2m>80?2:c.relative_humidity_2m>65?1:0)+(c.temperature_2m>=12&&c.temperature_2m<=28?1:0)+(p>8?2:p>2?1:0);
   return s>=4?['high','Высокий риск грибковых болезней','Влажно, тепло и ждут осадки. Осмотрите листья и подумайте о профилактике.']
@@ -240,7 +236,6 @@ $('#detail').onclick=async e=>{
     S.fields=S.fields.filter(x=>x!==f);S.sel=null;$('#detail').hidden=true;drawFields();renderList();toast('Поле удалено')}
 };
 
-/* ---------- радар осадков ---------- */
 const R={fr:[],ly:{},i:0,t:null};
 async function radarOn(){
   $('#player').hidden=false;
@@ -272,7 +267,6 @@ $('#gMe').onclick=()=>map.locate({setView:true,maxZoom:14});
 map.on('locationfound',e=>L.circleMarker(e.latlng,{radius:7,color:'#fff',fillColor:'#2f80ed',fillOpacity:1}).addTo(map));
 map.on('locationerror',()=>toast('Нет доступа к геопозиции'));
 
-/* ---------- случаи болезней ---------- */
 function popup(c){
   const s=ST[c.status];
   return `<div class="pp">${c.photo?`<img src="${esc(c.photo)}" alt="Фото растения">`:''}<b>${esc(c.culture)}</b><span class="tag" style="--c:${s[1]}">${s[0]}</span><p>${esc(c.symptoms.join(', '))}</p><p>${esc(c.text)}</p><small>${esc(c.author)}, ${new Date(c.ts).toLocaleDateString('ru')}${c.expert?', эксперт: '+esc(c.expert):''}</small>${c.request_id?`<small>Заявка №${c.request_id}</small>`:c.mine!==false?`<button class="pri" onclick="callExpert(${c.id})">Создать заявку</button>`:''}${(c.can_manage!==undefined?c.can_manage:IS_EXPERT)&&c.status!=='done'?`<button onclick="setStatus(${c.id},'${c.status==='new'?'work':'done'}')">${c.status==='new'?'Взять в работу':'Отметить вылеченным'}</button>`:''}</div>`;
@@ -317,7 +311,6 @@ function openReport(ll){
   };
 }
 
-/* ---------- режимы: рисование поля и выбор места ---------- */
 function setMode(m){
   S.mode=m;S.pts=[];if(S.prev){map.removeLayer(S.prev);S.prev=null}
   map.getContainer().style.cursor=m?'crosshair':'';$('#bar').hidden=!m;

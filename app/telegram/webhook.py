@@ -70,7 +70,7 @@ def send_welcome_message(chat_id):
 
 📊 Ваша статистика:
 • Активных заявок: {get_requests_count(user.id)}
-• Бонусов: {get_bonus_balance(user.id)} ₽
+• Бонусов: {get_bonus_balance(user.id)} Br
 
 Используйте кнопки ниже для навигации."""
     else:
@@ -135,7 +135,7 @@ def show_my_requests(chat_id):
                 status='accepted'
             ).first()
             if accepted_response and accepted_response.price:
-                price = f"{float(accepted_response.price):.0f} ₽"
+                price = f"{float(accepted_response.price):.0f} Br"
 
         description = req.description[:60]
         if len(req.description) > 60:
@@ -174,7 +174,7 @@ def show_balance(chat_id):
     text = f"""💰 <b>Ваш бонусный баланс</b>
 
 👤 <b>Клиентский счет:</b>
-• Бонусы: {get_bonus_balance(user.id)} ₽
+• Бонусы: {get_bonus_balance(user.id)} Br
 
 💳 Для пополнения используйте реферальную ссылку, которую можете получить на сайте в личном кабинете"""
 
@@ -265,11 +265,12 @@ def show_payment_options(chat_id):
         send_telegram_message(chat_id, "📭 Нет заявок, требующих оплаты")
         return
 
+    byn_per_star = float(current_app.config.get('BYN_PER_STAR', 0.05))
     keyboard = []
     for req in unpaid_requests:
-        stars = max(1, req['price'] // 7)
+        stars = max(1, round(float(req['price']) / byn_per_star))
         keyboard.append([{
-            "text": f"📋 Заявка #{req['id']} - {req['price']} ₽ ({stars} ⭐)",
+            "text": f"📋 Заявка #{req['id']} - {req['price']} Br ({stars} ⭐)",
             "callback_data": f"pay_now_{req['id']}_{stars}"
         }])
 
@@ -279,7 +280,7 @@ def show_payment_options(chat_id):
         chat_id,
         "💰 <b>Выберите заявку для оплаты</b>\n\n"
         "Оплата происходит через Telegram Stars — быстро и безопасно.\n\n"
-        f"💡 1 звезда ≈ 7 ₽",
+        f"💡 1 звезда ≈ {byn_per_star:g} Br",
         reply_markup={"inline_keyboard": keyboard}
     )
 
@@ -916,9 +917,6 @@ def confirm_close_group(chat_id, request_id):
 def show_group_stats(chat_id):
     """Показать статистику групп (административная функция)"""
     user = get_user(chat_id)
-    # if not user or user.role != 'admin':УДАЛИТЬ ПОСЛЕ ТЕСТИРОВАНИЯ КОММЕНТАРИИ
-    #     send_telegram_message(chat_id, "❌ Доступ только для администраторов")
-    #     return
 
     stats = GroupService.get_group_stats()
 
@@ -1192,7 +1190,6 @@ def process_message(chat_id, text):
         process_qr_plant_name(chat_id, user_id, text)
 
     else:
-        # text = message.get('text', '').strip()################################################################################
         if text:
             user = get_user(chat_id)
 
@@ -1405,8 +1402,6 @@ def set_voice_language(chat_id, lang):
         f"🌐 Язык изменен на {language_names.get(lang, lang)}",
         reply_markup=back_button()
     )
-
-
 
 
 @telegram_bp.route('/webhook', methods=['POST'])
