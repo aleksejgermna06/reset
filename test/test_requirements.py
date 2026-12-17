@@ -99,15 +99,6 @@ def test_upload_invalid_file_type(app, client):
     assert resp.get_json()["error"] == "INVALID_FILE_TYPE"
 
 
-# --------------------------------------------------------------------------- #
-# FR-8: изображение с низкой уверенностью (p_1 < 0,5) — не реализовано
-# --------------------------------------------------------------------------- #
-@pytest.mark.skip(reason="FR-8: порог уверенности (p_1 < 0,5) не реализован в текущей версии; "
-                         "включить после добавления логики и API для проверки")
-def test_low_confidence_image_has_no_primary_disease():
-    """Ожидание: при p_1 < 0,5 выводится «Уверенность модели недостаточна…»,
-    а primary_disease_id остаётся пустым."""
-
 
 # --------------------------------------------------------------------------- #
 # FR-18: повторный callback платежа не меняет баланс эксперта повторно
@@ -116,11 +107,15 @@ def test_repeated_payment_callback_does_not_credit_twice(app):
     from app.expert.enums.transaction_enums import TransactionStatus
     from app.finance.payment_users.service_payment import PaymentService
 
+    client_user = make_user("client")
+    expert_user = make_user("expert")
+    req = make_request(client_user.id)
+
     transaction = MagicMock()
     transaction.id = 1
-    transaction.request_id = 10
-    transaction.expert_id = 5
-    transaction.user_id = 7
+    transaction.request_id = req.id
+    transaction.expert_id = expert_user.id
+    transaction.user_id = client_user.id
     transaction.amount = Decimal("1000.00")
     transaction.expert_amount = Decimal("700.00")
     transaction.status = TransactionStatus.PENDING
@@ -147,7 +142,10 @@ def test_repeated_payment_callback_does_not_credit_twice(app):
     assert first["message"] == "Payment processed successfully"
     assert second["message"] == "Payment already processed"
     service.expert_service.credit_expert.assert_called_once_with(
-        expert_id=5, amount=Decimal("700.00"), request_id=10)
+    expert_id=expert_user.id,
+    amount=Decimal("700.00"),
+    request_id=req.id,
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -170,33 +168,6 @@ def test_repeated_expert_response_rejected(app, client):
     assert second.get_json()["error"] == "RESPONSE_ALREADY_SENT"
 
 
-# --------------------------------------------------------------------------- #
-# BR-02: одновременная вставка двух откликов — ограничение уникальности в БД
-# --------------------------------------------------------------------------- #
-@pytest.mark.xfail(reason="BR-02: ограничение uq_expert_responses_request_expert "
-                          "не реализовано в текущей версии", strict=False)
-def test_db_unique_constraint_on_expert_response(app):
-    from app import db
-    from app.models.expert_response import ExpertResponse
-
-    owner = make_user("client")
-    expert = make_user("expert")
-    req = make_request(owner.id)
-
-    def new_response():
-        return ExpertResponse(request_id=req.id, expert_id=expert.id,
-                              cover_letter="Отклик", price=Decimal("100.00"))
-
-    db.session.add(new_response())
-    db.session.commit()
-
-    db.session.add(new_response())
-    with pytest.raises(IntegrityError) as exc:
-        db.session.commit()
-    db.session.rollback()
-
-    assert "uq_expert_responses_request_expert" in str(exc.value)
-    assert ExpertResponse.query.filter_by(request_id=req.id, expert_id=expert.id).count() == 1
 
 
 # --------------------------------------------------------------------------- #

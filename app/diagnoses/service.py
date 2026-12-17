@@ -412,9 +412,8 @@ class DiagnosisService:
 
         expert_rating = ExpertRating(
             client_id=user_id,
-            expert_id=request.expert_id,
+            expert_id=diagnosis.expert_id,
             request_id=request.id,
-            tracker_id=tracker_id,
             rating=rating,
             comment=comment,
             created_at=datetime.utcnow(),

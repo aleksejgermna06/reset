@@ -1,10 +1,5 @@
-"""Общие фикстуры автоматических тестов (pytest).
-
-Запуск (из корня проекта, при работающих PostgreSQL и Redis):
-    TEST_DATABASE_URL=postgresql://user:pass@db:5432/test_db pytest tests -v
-"""
+"""Общие фикстуры автоматических тестов (pytest)."""
 import os
-
 import pytest
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL")
@@ -33,6 +28,23 @@ def app():
         db.session.remove()
         db.drop_all()
 
+@pytest.fixture
+def auth_headers(client):
+    register(client, "profile_user@test.by", "profile_user")
+    token = login(client, "profile_user@test.by")
+    return auth(token)
+
+
+@pytest.fixture(autouse=True)
+def _clean_db(app):
+    with app.app_context():
+        db.session.rollback()
+    yield
+    with app.app_context():
+        db.session.rollback()
+        for table in reversed(db.metadata.sorted_tables):
+            db.session.execute(table.delete())
+        db.session.commit()
 
 @pytest.fixture()
 def client(app):
