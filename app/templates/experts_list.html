@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/static/role.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наши эксперты - Detective for Plants</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06130f;--ink2:#0c231c;--leaf:#4aa675;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.015em;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:22px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.76);backdrop-filter:blur(18px) saturate(1.4);padding:12px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{white-space:nowrap;font:500 1.55rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.brand i{color:var(--sage);font-size:1.05rem}
+.nlink{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:.9rem;font-weight:400;transition:.3s}
+.nlink:hover{border-color:#fff;color:#fff}
+
+.ph{background:radial-gradient(760px 520px at 78% 40%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:140px 0 150px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .pg{position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:30px}
+.ph h1{font-size:clamp(3rem,6vw,5.2rem);font-weight:400;letter-spacing:-.025em;margin-bottom:20px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p.sub{color:#b3c9bc;max-width:26em;margin:0 0 26px;font-size:1.1rem}
+.cnt{display:inline-block;font-size:.84rem;padding:5px 16px;border-radius:99px;border:1px solid var(--hair);color:var(--mint);min-height:30px}
+
+.drum{perspective:1500px;height:400px;display:grid;place-items:center;transition:transform .4s ease-out}
+.drum-in{--w:176px;position:relative;width:var(--w);height:236px;transform-style:preserve-3d;animation:rot 46s linear infinite}
+.drum:hover .drum-in{animation-play-state:paused}
+@keyframes rot{to{transform:rotateY(-360deg)}}
+.dcard{position:absolute;inset:0;border-radius:20px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:linear-gradient(155deg,#17392e,#0b1f18);border:1px solid rgba(207,232,214,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);backface-visibility:hidden;transform:rotateY(calc(var(--i) * var(--step))) translateZ(var(--r))}
+.dcard img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid rgba(207,232,214,.5);padding:3px;background:#143026}
+.dcard b{font:500 1.35rem/1.1 var(--serif);color:#fff}
+.dcard small{color:#9fb8aa;font-size:.76rem;line-height:1.3}
+.dcard .st{color:var(--mint);font-size:.8rem;letter-spacing:1px;margin-top:auto}
+
+main{padding-bottom:120px}
+#experts{margin-top:-70px;position:relative;z-index:3}
+.experts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px}
+.expert-card{background:#fbf9f4;border:1px solid var(--line);border-radius:26px;padding:30px;cursor:pointer;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s;animation:rise .6s both}
+.expert-card:nth-child(2){animation-delay:.05s}.expert-card:nth-child(3){animation-delay:.1s}.expert-card:nth-child(4){animation-delay:.15s}.expert-card:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.expert-card:hover{transform:translateY(-4px);border-color:var(--deep);box-shadow:0 34px 50px -30px rgba(20,35,29,.4)}
+.expert-header{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--line);padding:3px;background:#fff;flex:none;transition:transform .4s}
+.expert-card:hover .avatar{transform:scale(1.05)}
+.name{font:500 1.75rem/1.05 var(--serif);margin-bottom:6px}
+.specialization{font-size:.84rem;color:var(--deep);font-weight:400;margin-bottom:6px}
+.specialization i{margin-right:6px}
+.rating{color:var(--tx);font-size:.9rem;letter-spacing:1px}
+.rating .e{color:#c4c8bd}
+.rating span{color:var(--mu);margin-left:6px;letter-spacing:0;font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:16px 6px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat-value{font:500 1.7rem/1 var(--serif);white-space:nowrap}
+.stat-label{font-size:.74rem;color:var(--mu);margin-top:6px}
+.btn-order{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:14px;border-radius:999px;background:var(--ink);color:#fff;font:500 .93rem 'Onest',sans-serif;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn-order:hover{background:var(--deep);transform:translateY(-2px);color:#fff}
+.loading,.empty-state{background:#fbf9f4;border:1px solid var(--line);border-radius:26px;text-align:center;padding:72px 20px;color:var(--mu)}
+.loading-spinner{width:42px;height:42px;border-radius:50%;border:2px solid rgba(47,107,79,.2);border-top-color:var(--deep);animation:spin .9s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state>i{font-size:2.2rem;color:var(--deep);margin-bottom:12px;display:block}
+.empty-state h3{font-size:2rem;color:var(--tx);margin-bottom:6px}
+.btn-retry{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:12px 26px;border-radius:999px;border:1px solid rgba(20,35,29,.3);background:none;font:500 .93rem 'Onest',sans-serif;cursor:pointer;transition:.25s}
+.btn-retry:hover{border-color:var(--tx)}
+
+@media(max-width:900px){
+  .ph{padding:120px 0 110px}
+  .ph .pg{grid-template-columns:1fr;gap:10px}
+  .drum{height:330px}
+  .experts-grid{grid-template-columns:1fr}
+  .expert-card{padding:22px}
+  .name{font-size:1.5rem}
+}
+@media(max-width:600px){.brand{font-size:1.2rem;gap:8px}.nlink{padding:8px 16px;font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.drum-in{transform:rotateY(-20deg)}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" data-home href="/dashboard"><i class="fas fa-leaf"></i>Detective for Plants</a>
+    <a data-home href="/dashboard" class="nlink"><i class="fas fa-home"></i>На главную</a>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="wrap pg">
+    <div>
+      <h1>Наши <em>эксперты</em></h1>
+      <p class="sub">Выберите специалиста, который поможет диагностировать ваше растение</p>
+      <span class="cnt" id="expertCount"></span>
+    </div>
+    <div class="drum" id="drum" aria-hidden="true"><div class="drum-in" id="drumIn"></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="experts" class="loading">
+    <div class="loading-spinner"></div>
+    <p class="mb-0">Загрузка экспертов...</p>
+  </div>
+</main>
+
+<script>
+const navEl = document.getElementById('nav');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+
+function escapeHtml(text) {
+  if (text === null || text === undefined) return '';
+  return String(text).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function getStars(rating) {
+  const full = Math.max(0, Math.min(5, Math.round(rating)));
+  return '★'.repeat(full) + '<span class="e">' + '★'.repeat(5 - full) + '</span>';
+}
+function plainStars(rating) {
+  const full = Math.max(0, Math.min(5, Math.round(rating)));
+  return '★'.repeat(full) + '☆'.repeat(5 - full);
+}
+
+function buildDrum(experts) {
+  const host = document.getElementById('drumIn');
+  let list = experts.slice(0, 8);
+  while (list.length < 6) list = list.concat(experts).slice(0, Math.max(6, list.length + 1));
+  const n = list.length, w = 176, r = Math.round((w / 2) / Math.tan(Math.PI / n)) + 16;
+  host.style.setProperty('--step', (360 / n) + 'deg');
+  host.style.setProperty('--r', r + 'px');
+  host.innerHTML = list.map((e, i) =>
+    '<div class="dcard" style="--i:' + i + '"><img src="' + escapeHtml(e.avatar) + '" alt="" onerror="this.onerror=null;this.src=\'/static/default-avatar.png\'">' +
+    '<b>' + escapeHtml(e.name) + '</b><small>' + escapeHtml(e.specialization) + '</small>' +
+    '<div class="st">' + plainStars(e.rating) + '</div></div>').join('');
+}
+
+function loadExperts() {
+  fetch('/api/v1/experts/requests/public/list')
+    .then(response => {
+      if (!response.ok) throw new Error('Ошибка загрузки');
+      return response.json();
+    })
+    .then(data => {
+      const box = document.getElementById('experts');
+      if (!data.experts || data.experts.length === 0) {
+        box.className = '';
+        box.innerHTML = '<div class="empty-state"><i class="fas fa-user-slash"></i><h3>Пока нет экспертов</h3><p class="mb-0">Загляните позже</p></div>';
+        return;
+      }
+      document.getElementById('expertCount').textContent = 'Специалистов: ' + data.experts.length;
+      buildDrum(data.experts);
+
+      let html = '<div class="experts-grid">';
+      data.experts.forEach(expert => {
+        const id = encodeURIComponent(expert.id);
+        html += '<div class="expert-card" tabindex="0" role="link" onclick="location.href=\'/expert/' + id + '\'" onkeydown="if(event.key===\'Enter\')location.href=\'/expert/' + id + '\'">' +
+          '<div class="expert-header">' +
+          '<img src="' + escapeHtml(expert.avatar) + '" class="avatar" alt="" onerror="this.onerror=null;this.src=\'/static/default-avatar.png\'">' +
+          '<div class="expert-info">' +
+          '<div class="name">' + escapeHtml(expert.name) + '</div>' +
+          '<div class="specialization"><i class="fas fa-graduation-cap"></i>' + escapeHtml(expert.specialization) + '</div>' +
+          '<div class="rating">' + getStars(expert.rating) + ' <span>(' + escapeHtml(expert.reviews_count) + ')</span></div>' +
+          '</div></div>' +
+          '<div class="stats">' +
+          '<div class="stat"><div class="stat-value">' + escapeHtml(expert.completed_orders) + '</div><div class="stat-label">Заказов</div></div>' +
+          '<div class="stat"><div class="stat-value">' + Number(expert.rating).toFixed(1) + '</div><div class="stat-label">Рейтинг</div></div>' +
+          '<div class="stat"><div class="stat-value">' + escapeHtml(expert.price_from) + ' Br</div><div class="stat-label">Цена от</div></div>' +
+          '</div>' +
+          '<a class="btn-order" href="/create-request?expert=' + id + '" onclick="event.stopPropagation()"><i class="fas fa-calendar-check"></i>Заказать консультацию</a>' +
+          '</div>';
+      });
+      html += '</div>';
+      box.className = '';
+      box.innerHTML = html;
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      const box = document.getElementById('experts');
+      box.className = '';
+      box.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Ошибка загрузки</h3><p class="mb-0">' + escapeHtml(error.message) + '</p><button class="btn-retry" onclick="location.reload()"><i class="fas fa-redo"></i>Попробовать снова</button></div>';
+    });
+}
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const drum = document.getElementById('drum');
+  drum.addEventListener('pointermove', e => {
+    const r = drum.getBoundingClientRect(), y = (e.clientY - r.top) / r.height - .5;
+    drum.style.transform = 'rotateX(' + (-y * 16) + 'deg)';
+  });
+  drum.addEventListener('pointerleave', () => { drum.style.transform = ''; });
+}
+
+loadExperts();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/templates/common.js"></script>
+</body>
+</html>

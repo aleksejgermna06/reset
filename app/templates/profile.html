@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="/static/role.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective for Plants — Профиль</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06130f;--ink2:#0c231c;--leaf:#4aa675;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.015em;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:22px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.76);backdrop-filter:blur(18px) saturate(1.4);padding:12px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:500 1.55rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.brand i{color:var(--sage);font-size:1.05rem}
+.menu{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);list-style:none;margin:0;padding:0}
+.menu a.l,.menu .btn-apply,.menu .dropdown-toggle,.brand{white-space:nowrap}
+.menu a.l{opacity:.72;font-size:.9rem;font-weight:400;transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent}
+.menu a.l:hover{opacity:1}
+.menu a.l i{margin-right:7px;color:var(--sage);opacity:.85}
+.menu .dropdown-toggle,.menu button{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:var(--ink2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(207,232,214,.1);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+
+.ph{background:radial-gradient(760px 520px at 78% 35%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:140px 0 150px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .pg{position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:40px}
+.ph h1{font-size:clamp(3rem,6vw,5.2rem);font-weight:400;letter-spacing:-.025em;margin-bottom:20px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p.sub{color:#b3c9bc;max-width:24em;margin:0;font-size:1.1rem}
+
+.mc-wrap{perspective:1400px;display:grid;place-items:center;gap:18px;justify-items:center}
+.mc{--mx:30%;--my:0%;position:relative;width:min(440px,100%);aspect-ratio:1.586;border-radius:26px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#16392e 0%,#0a1d17 58%,#0d2820 100%);border:1px solid rgba(207,232,214,.3);box-shadow:0 55px 70px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12);transform-style:preserve-3d;transform:rotateY(-13deg) rotateX(6deg);transition:transform .25s ease-out}
+.mc::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px 260px at var(--mx) var(--my),rgba(255,255,255,.17),transparent 62%);pointer-events:none;transform:translateZ(2px)}
+.mc>*{transform:translateZ(28px)}
+.mc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc-brand{white-space:nowrap;font:500 1.15rem var(--serif);color:#dfeee4;letter-spacing:.02em}
+.chip{white-space:nowrap;font-size:.74rem;padding:4px 12px;border-radius:99px;border:1px solid rgba(207,232,214,.35);color:var(--mint)}
+.chip.no{border-style:dashed;color:#c4cfc8}
+.mc-mid{display:flex;align-items:center;gap:20px}
+.profile-avatar{position:relative;width:92px;height:92px;border-radius:50%;flex:none;cursor:pointer;border:1px solid rgba(207,232,214,.5);padding:4px;transform:translateZ(26px);transition:.3s}
+.profile-avatar:hover{border-color:var(--mint)}
+.profile-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#143026}
+.profile-avatar::after{content:'\f030';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;inset:4px;border-radius:50%;display:grid;place-items:center;background:rgba(6,19,15,.6);color:#fff;opacity:0;transition:.3s;font-size:1.1rem}
+.profile-avatar:hover::after{opacity:1}
+#profileUsername{font:500 2.1rem/1.05 var(--serif);color:#fff;margin-bottom:8px;word-break:break-word}
+.role-badge-premium{display:inline-block;padding:3px 14px;border-radius:99px;background:rgba(207,232,214,.12);border:1px solid rgba(207,232,214,.3);color:var(--mint);font-size:.78rem;font-weight:400}
+.mc-bot{font-size:.82rem;color:#9fb8aa}
+.mc-hint{font-size:.85rem;color:#8fa99b}
+.mc-hint i{margin-right:6px}
+
+main{padding-bottom:120px}
+.cg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:-80px;position:relative;z-index:3;align-items:start}
+.col-s{display:grid;gap:28px}
+.card-premium{background:#fbf9f4;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.card-header-premium{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 34px 8px}
+.card-header-premium h5{font-size:1.9rem}
+.card-body-premium{padding:8px 34px 34px}
+.info-row-premium{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.info-row-premium:first-child{border-top:0}
+.info-label-premium{color:var(--mu);font-size:.88rem}
+.info-label-premium i{color:var(--deep);width:20px}
+.info-value-premium{font-weight:400;word-break:break-word}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn.btn-premium,.btn.btn-premium-outline,.btn.btn-outline-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font:500 .93rem 'Onest',sans-serif;border:1px solid transparent;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn.btn-premium{background:var(--ink);color:#fff}
+.btn.btn-premium:hover{background:var(--deep);transform:translateY(-2px);color:#fff}
+.btn.btn-premium:disabled{opacity:.5}
+.btn.btn-premium-outline{background:none;border-color:rgba(20,35,29,.3);color:var(--tx)}
+.btn.btn-premium-outline:hover{border-color:var(--tx);color:var(--tx)}
+.btn.btn-outline-danger{background:none;border-color:rgba(140,43,29,.4);color:#8c2b1d}
+.btn.btn-outline-danger:hover{background:#8c2b1d;color:#fff}
+.btn.btn-sm{padding:8px 20px;font-size:.84rem}
+.fld,.form-control-premium{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
+.fld:focus,.form-control-premium:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+.form-control-premium[readonly]{background:#f0ede4;color:var(--mu)}
+.form-label{font-weight:500;font-size:.88rem;margin-bottom:8px}
+.alert-premium{padding:14px 20px;border-radius:14px;font-weight:400;margin-top:22px}
+.alert-success-premium{background:#dcebe1;color:#1d5a3f}
+.alert-danger-premium{background:#f4dcd8;color:#8c2b1d}
+
+.referral-card{background:radial-gradient(420px 300px at 80% 0,rgba(74,166,117,.22),transparent 70%),var(--ink);color:#fff;border-radius:26px;border:1px solid rgba(207,232,214,.12);overflow:hidden}
+.referral-header{padding:28px 32px 6px}
+.referral-header h5{font-size:1.9rem;margin-bottom:4px}
+.referral-header h5 i{color:var(--sage);font-size:1.1rem}
+.referral-header small{color:#9fb8aa}
+.referral-body{padding:20px 32px 30px}
+.referral-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:24px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat-item{padding:18px 8px;border-left:1px solid var(--hair)}
+.stat-item:first-child{border-left:0;padding-left:0}
+.stat-number{font:500 2.4rem/1 var(--serif)}
+.stat-label{font-size:.76rem;color:#8fa99b;line-height:1.35;margin-top:6px}
+.referral-link-box{display:flex;gap:8px;margin-bottom:14px}
+.referral-link-box input{flex:1;min-width:0;border:1px solid var(--hair);background:rgba(207,232,214,.07);color:#dfeee4;border-radius:12px;padding:11px 14px;font:300 .85rem 'Onest',sans-serif}
+.btn-copy{border:0;border-radius:12px;background:var(--mint);color:var(--ink);padding:0 18px;font:500 .85rem 'Onest',sans-serif;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-copy:hover{background:#fff}
+.referral-body .btn-premium-outline{border-color:var(--hair);color:#dfeee4;background:none}
+.referral-body .btn-premium-outline:hover{border-color:var(--mint);color:#fff}
+
+.tg-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.badge{font-weight:500;padding:6px 14px;border-radius:99px;font-size:.76rem}
+.badge.bg-success{background:var(--ink)!important;color:var(--mint)!important}
+.badge.bg-secondary{background:#e3e0d6!important;color:#4d5a53!important}
+.alert{border:0;border-radius:14px}
+.alert-success{background:#dcebe1;color:#1d5a3f}
+.alert-info{background:#ebe7dc;color:#44514a}
+.alert-danger{background:#f4dcd8;color:#8c2b1d}
+.border.rounded-3{border-color:var(--line)!important;border-radius:14px!important;background:#fff}
+.text-muted{color:var(--mu)!important}
+.text-success{color:var(--deep)!important}
+.text-warning{color:#7a5a1c!important}
+.spinner-border.text-primary{color:var(--deep)!important}
+
+.modal-content{border:1px solid var(--hair);border-radius:24px;background:#fbf9f4;overflow:hidden}
+.modal-header{border-bottom:1px solid var(--line);padding:20px 28px}
+.modal-title{font:500 1.6rem var(--serif)}
+.modal-title i{color:var(--deep)}
+.modal-body{padding:28px}
+.modal-footer{border-top:1px solid var(--line);padding:16px 28px}
+.modal-backdrop.show{opacity:.7;background:var(--ink)}
+.prev{width:190px;height:190px;border-radius:50%;object-fit:cover;border:1px solid var(--line);padding:5px;background:#fff}
+
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:24px}
+  .menu.open{display:flex}
+}
+@media(max-width:980px){
+  .ph{padding:120px 0 110px}
+  .ph .pg{grid-template-columns:1fr;gap:30px}
+  .cg{grid-template-columns:1fr;margin-top:-70px}
+  .card-header-premium{padding:22px 22px 6px}.card-body-premium{padding:6px 22px 26px}
+  .info-row-premium{grid-template-columns:1fr;gap:2px}
+  .referral-header,.referral-body{padding-left:22px;padding-right:22px}
+  .mc{padding:20px;border-radius:22px}
+  .mc-brand{font-size:.95rem}.chip{font-size:.66rem;padding:3px 9px}
+  .profile-avatar{width:72px;height:72px}
+  #profileUsername{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#" id="homeLink"><i class="fas fa-leaf"></i>Detective for Plants</a>
+    <button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="menu" id="menu">
+      <li><a class="l" href="/satellite"><i class="fa-solid fa-globe"></i>Карта</a></li>
+      <li><a class="l" href="/experts"><i class="fa-solid fa-user-doctor"></i>Наши эксперты</a></li>
+      <li><a class="l" href="/my-requests"><i class="fas fa-clipboard-list"></i>Мои заявки</a></li>
+      <li><a class="l" href="/create-request"><i class="fas fa-plus-circle"></i>Создать заявку</a></li>
+      <li><a class="l" href="/payments"><i class="fas fa-credit-card"></i>Платежи</a></li>
+      <li class="dropdown">
+        <a class="l dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"><i class="fas fa-user-circle"></i><span id="userName">Пользователь</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Профиль</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="wrap pg">
+    <div>
+      <h1>Мой <em>профиль</em></h1>
+      <p class="sub">Личные данные, безопасность и уведомления</p>
+    </div>
+    <div class="mc-wrap" id="mcWrap">
+      <div class="mc" id="mc">
+        <div class="mc-top"><span class="mc-brand">Detective for Plants</span><span class="chip no" id="cardVerified">—</span></div>
+        <div class="mc-mid">
+          <div class="profile-avatar" id="avatarClick" title="Изменить фото">
+            <img src="/static/placeholder.png" alt="Avatar" id="avatarPreview">
+          </div>
+          <div>
+            <h3 id="profileUsername">Загрузка...</h3>
+            <span id="profileRole" class="role-badge-premium">Загрузка...</span>
+          </div>
+        </div>
+        <div class="mc-bot">Участник с <span id="cardSince">—</span></div>
+      </div>
+      <div class="mc-hint"><i class="fas fa-camera"></i>Нажмите на фото, чтобы изменить</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cg">
+    <div class="card-premium">
+      <div class="card-header-premium"><h5>Личные данные</h5></div>
+      <div class="card-body-premium">
+        <div id="viewMode">
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-envelope"></i><span>Email</span></div><div class="info-value-premium" id="viewEmail">—</div></div>
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-user"></i><span>Имя пользователя</span></div><div class="info-value-premium" id="viewUsername">—</div></div>
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-signature"></i><span>Полное имя</span></div><div class="info-value-premium" id="viewFullName">—</div></div>
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-phone-alt"></i><span>Телефон</span></div><div class="info-value-premium" id="viewPhone">—</div></div>
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-info-circle"></i><span>О себе</span></div><div class="info-value-premium" id="viewBio">—</div></div>
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-calendar-alt"></i><span>Дата регистрации</span></div><div class="info-value-premium" id="viewCreatedAt">—</div></div>
+          <div class="info-row-premium"><div class="info-label-premium"><i class="fas fa-shield-alt"></i><span>Верификация</span></div>
+            <div class="info-value-premium" id="viewVerification">
+              <span id="verificationStatus">—</span>
+              <button id="verifyBtn" class="btn btn-sm btn-premium-outline ms-2" style="display: none;" onclick="sendVerificationCode()"><i class="fas fa-envelope"></i>Подтвердить</button>
+            </div>
+          </div>
+          <div class="acts">
+            <button class="btn btn-premium" onclick="enableEdit()"><i class="fas fa-edit"></i>Редактировать профиль</button>
+            <button class="btn btn-premium-outline" onclick="changePassword()"><i class="fas fa-key"></i>Сменить пароль</button>
+          </div>
+        </div>
+
+        <div id="editMode" style="display: none;">
+          <form id="profileForm" onsubmit="return false">
+            <div class="mb-4"><label class="form-label">Email</label><input type="email" id="editEmail" class="form-control-premium" readonly><small class="text-muted">Email нельзя изменить</small></div>
+            <div class="mb-4"><label class="form-label">Имя пользователя</label><input type="text" id="editUsername" class="form-control-premium" readonly><small class="text-muted">Имя пользователя нельзя изменить</small></div>
+            <div class="mb-4"><label class="form-label">Полное имя</label><input type="text" id="editFullName" class="form-control-premium" placeholder="Введите полное имя"></div>
+            <div class="mb-4"><label class="form-label">Телефон</label><input type="tel" id="editPhone" class="form-control-premium" placeholder="+7 (999) 123-45-67"></div>
+            <div class="mb-4"><label class="form-label">О себе</label><textarea id="editBio" class="form-control-premium" rows="4" placeholder="Расскажите о себе..."></textarea></div>
+            <div class="d-flex gap-3 flex-wrap">
+              <button type="button" class="btn btn-premium" onclick="saveProfile()"><i class="fas fa-save"></i>Сохранить изменения</button>
+              <button type="button" class="btn btn-premium-outline" onclick="cancelEdit()"><i class="fas fa-times"></i>Отмена</button>
+            </div>
+          </form>
+        </div>
+        <div id="message" class="alert-premium" style="display: none;"></div>
+      </div>
+    </div>
+
+    <div class="col-s">
+      <div class="referral-card">
+        <div class="referral-header">
+          <h5><i class="fas fa-gift me-2"></i>Реферальная программа</h5>
+          <small>Приглашайте друзей и получайте бонусы!</small>
+        </div>
+        <div class="referral-body">
+          <div class="referral-stats">
+            <div class="stat-item"><div class="stat-number" id="refBonusBalance">0</div><div class="stat-label">Бонусов</div></div>
+            <div class="stat-item"><div class="stat-number" id="refTotalEarned">0</div><div class="stat-label">Заработано за все время</div></div>
+            <div class="stat-item"><div class="stat-number" id="refConversions">0</div><div class="stat-label">Приглашено</div></div>
+          </div>
+          <div class="referral-link-box">
+            <input type="text" id="referralLink" readonly placeholder="Загрузка ссылки...">
+            <button class="btn-copy" onclick="copyReferralLink()"><i class="fas fa-copy me-1"></i>Копировать</button>
+          </div>
+          <button class="btn btn-premium-outline w-100" onclick="loadReferralStats()"><i class="fas fa-chart-line"></i>Обновить статистику</button>
+        </div>
+      </div>
+
+      <div class="card-premium">
+        <div class="card-header-premium">
+          <div class="tg-head w-100">
+            <h5><i class="fab fa-telegram me-2" style="color:var(--deep);font-size:1.3rem"></i>Telegram</h5>
+            <span id="telegramBadge" class="badge bg-secondary">Не подключен</span>
+          </div>
+        </div>
+        <div class="card-body-premium" id="telegramContent">
+          <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 text-muted">Загрузка статуса...</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="avatarModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-camera me-2"></i>Фото профиля</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="mb-4"><img id="previewImage" class="prev" src="/static/placeholder.png" alt=""></div>
+        <div class="d-grid gap-3">
+          <label for="avatarUpload" class="btn btn-premium" style="cursor: pointer;"><i class="fas fa-cloud-upload-alt"></i>Выбрать фото с компьютера</label>
+          <input type="file" id="avatarUpload" accept="image/*" style="display: none">
+          <button class="btn btn-premium-outline" id="deleteAvatarModalBtn"><i class="fas fa-trash-alt"></i>Удалить текущее фото</button>
+        </div>
+        <div id="avatarMessage" class="alert-premium" style="display: none;"></div>
+      </div>
+      <div class="modal-footer justify-content-center gap-3">
+        <button type="button" class="btn btn-premium-outline" data-bs-dismiss="modal">Отмена</button>
+        <button type="button" class="btn btn-premium" id="saveAvatarBtn" disabled><i class="fas fa-save"></i>Сохранить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-premium" id="passwordModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-key me-2"></i>Смена пароля</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-4"><label class="form-label">Текущий пароль</label><input type="password" id="currentPassword" class="form-control-premium" placeholder="••••••••"></div>
+        <div class="mb-4"><label class="form-label">Новый пароль</label><input type="password" id="newPassword" class="form-control-premium" placeholder="минимум 6 символов"></div>
+        <div class="mb-2"><label class="form-label">Подтверждение пароля</label><input type="password" id="confirmPassword" class="form-control-premium" placeholder="••••••••"></div>
+        <div id="passwordMessage" class="alert-premium" style="display: none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-premium-outline" data-bs-dismiss="modal">Отмена</button>
+        <button type="button" class="btn btn-premium" onclick="submitPasswordChange()">Изменить пароль</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-premium" id="verifyModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-envelope me-2"></i>Подтверждение email</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Мы отправили код подтверждения на ваш email: <strong id="verifyEmail" class="text-success"></strong></p>
+        <div class="mb-2"><label class="form-label">Код подтверждения</label><input type="text" id="verificationCode" class="form-control-premium" placeholder="Введите 6-значный код" maxlength="6"></div>
+        <div id="verifyMessage" class="alert-premium" style="display: none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-premium-outline" data-bs-dismiss="modal">Отмена</button>
+        <button type="button" class="btn btn-premium" onclick="submitVerificationCode()">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/templates/common.js"></script>
+<script>
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
+
+const API_BASE = '/api/v1';
+        let currentUser = {};
+        let refreshTimer = null;
+        let selectedFile = null;
+        let currentAvatarUrl = null;
+
+        function getToken() { return localStorage.getItem('access_token'); }
+        function getRefreshToken() { return localStorage.getItem('refresh_token'); }
+
+        function logout() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            localStorage.clear();
+            window.location.href = '/';
+        }
+
+        document.getElementById('saveAvatarBtn').addEventListener('click', async function() {
+            if (!selectedFile) {
+                showAvatarMessage('Выберите файл', true);
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('avatar', selectedFile);
+            const token = localStorage.getItem('access_token');
+
+            try {
+                const response = await fetch('/api/v1/profiles/me/avatar', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    const newAvatarUrl = data.avatar_url + '?t=' + Date.now();
+                    document.getElementById('avatarPreview').src = newAvatarUrl;
+                    document.getElementById('previewImage').src = newAvatarUrl;
+                    showAvatarMessage('Аватар успешно обновлен!', false);
+                    setTimeout(() => {
+                        bootstrap.Modal.getInstance(document.getElementById('avatarModal')).hide();
+                        loadProfile();
+                    }, 1500);
+                } else {
+                    showAvatarMessage(data.message || 'Ошибка загрузки', true);
+                }
+            } catch (error) {
+                showAvatarMessage('Ошибка соединения с сервером', true);
+            }
+        });
+
+        document.getElementById('deleteAvatarModalBtn').addEventListener('click', async function() {
+            if (!confirm('Вы уверены, что хотите удалить фото профиля?')) return;
+            const token = localStorage.getItem('access_token');
+
+            try {
+                const response = await fetch('/api/v1/profiles/me/avatar', {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const defaultAvatar = '/static/placeholder.png';
+                    document.getElementById('avatarPreview').src = defaultAvatar;
+                    document.getElementById('previewImage').src = defaultAvatar;
+                    document.getElementById('avatarUpload').value = '';
+                    selectedFile = null;
+                    document.getElementById('saveAvatarBtn').disabled = true;
+                    showAvatarMessage('Фото удалено', false);
+                    setTimeout(() => {
+                        bootstrap.Modal.getInstance(document.getElementById('avatarModal')).hide();
+                        loadProfile();
+                    }, 1500);
+                } else {
+                    showAvatarMessage('Ошибка удаления', true);
+                }
+            } catch (error) {
+                showAvatarMessage('Ошибка соединения', true);
+            }
+        });
+
+        function showAvatarMessage(text, isError = true) {
+            const msgDiv = document.getElementById('avatarMessage');
+            msgDiv.textContent = text;
+            msgDiv.className = `alert-premium ${isError ? 'alert-danger-premium' : 'alert-success-premium'}`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => { msgDiv.style.display = 'none'; }, 3000);
+        }
+
+        const avatarClickElement = document.getElementById('avatarClick');
+        if (avatarClickElement) {
+            avatarClickElement.addEventListener('click', function() {
+                const avatarPreview = document.getElementById('avatarPreview');
+                const previewImage = document.getElementById('previewImage');
+                if (previewImage && avatarPreview) previewImage.src = avatarPreview.src;
+                selectedFile = null;
+                const saveBtn = document.getElementById('saveAvatarBtn');
+                if (saveBtn) saveBtn.disabled = true;
+                const upload = document.getElementById('avatarUpload');
+                if (upload) upload.value = '';
+                const avatarModal = new bootstrap.Modal(document.getElementById('avatarModal'));
+                avatarModal.show();
+            });
+        }
+
+        const avatarUpload = document.getElementById('avatarUpload');
+        if (avatarUpload) {
+            avatarUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'];
+                if (!allowedTypes.includes(file.type)) {
+                    showAvatarMessage('Разрешены только: JPG, PNG, GIF, WEBP', true);
+                    return;
+                }
+                if (file.size > 5 * 1024 * 1024) {
+                    showAvatarMessage('Файл не должен превышать 5MB', true);
+                    return;
+                }
+                selectedFile = file;
+                const saveBtn = document.getElementById('saveAvatarBtn');
+                if (saveBtn) saveBtn.disabled = false;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewImage = document.getElementById('previewImage');
+                    if (previewImage) previewImage.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+                showAvatarMessage('Файл выбран. Нажмите "Сохранить"', false);
+            });
+        }
+
+        function showMessage(text, isError = true) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = text;
+            msgDiv.className = `alert-premium ${isError ? 'alert-danger-premium' : 'alert-success-premium'}`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => { msgDiv.style.display = 'none'; }, 3000);
+        }
+
+        function showPasswordMessage(text, isError = true) {
+            const msgDiv = document.getElementById('passwordMessage');
+            msgDiv.textContent = text;
+            msgDiv.className = `alert-premium ${isError ? 'alert-danger-premium' : 'alert-success-premium'}`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => { msgDiv.style.display = 'none'; }, 3000);
+        }
+
+        function showVerifyMessage(text, isError = true) {
+            const msgDiv = document.getElementById('verifyMessage');
+            msgDiv.textContent = text;
+            msgDiv.className = `alert-premium ${isError ? 'alert-danger-premium' : 'alert-success-premium'}`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => { msgDiv.style.display = 'none'; }, 3000);
+        }
+
+        async function refreshToken() {
+            const refreshToken = getRefreshToken();
+            if (!refreshToken) { logout(); return false; }
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${refreshToken}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access_token);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    return true;
+                } else { logout(); return false; }
+            } catch (error) { logout(); return false; }
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            let token = getToken();
+            if (!token) { logout(); throw new Error('No token'); }
+            let response = await fetch(url, {
+                ...options,
+                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }
+            });
+            if (response.status === 401) {
+                const refreshed = await refreshToken();
+                if (refreshed) {
+                    const newToken = getToken();
+                    response = await fetch(url, {
+                        ...options,
+                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }
+                    });
+                }
+            }
+            return response;
+        }
+
+        function startRefreshTimer() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);
+        }
+
+        function getDashboardUrl() {
+            const userRole = getUserRole();
+            if (userRole === 'expert') return '/expert/dashboard';
+            else if (userRole === 'admin') return '/admin/dashboard';
+            else return '/dashboard';
+        }
+
+        function updateHomeLink() {
+            const homeLink = document.getElementById('homeLink');
+            if (homeLink) homeLink.href = getDashboardUrl();
+        }
+
+        async function loadReferralStats() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/referral/stats`);
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('refBonusBalance').textContent = data.bonus_balance || 0;
+                    document.getElementById('refTotalEarned').textContent = data.total_earned || 0;
+                    document.getElementById('refConversions').textContent = data.total_conversions || 0;
+                    const linkInput = document.getElementById('referralLink');
+                    if (data.referral_link) {
+                        linkInput.value = data.referral_link;
+                    } else if (data.referral_code) {
+                        linkInput.value = `${window.location.origin}/register?ref=${data.referral_code}`;
+                    }
+                } else {
+                    console.error('Failed to load referral stats');
+                }
+            } catch (error) {
+                console.error('Error loading referral stats:', error);
+            }
+        }
+
+        async function copyReferralLink() {
+            const linkInput = document.getElementById('referralLink');
+            if (!linkInput.value) {
+                showMessage('Сначала загрузите реферальную ссылку', true);
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(linkInput.value);
+                showMessage('Ссылка скопирована!', false);
+                const btn = document.querySelector('.btn-copy');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check me-1"></i>Скопировано!';
+                setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
+            } catch (err) {
+                showMessage('Не удалось скопировать ссылку', true);
+            }
+        }
+
+        function displayProfile(user) {
+            document.getElementById('profileUsername').textContent = user.username;
+            document.getElementById('userName').textContent = user.username;
+            const avatarUrl = user.avatar || user.profile?.avatar || '/static/placeholder.png';
+            document.getElementById('avatarPreview').src = avatarUrl;
+            const role = user.role || 'client';
+            const roleBadge = document.getElementById('profileRole');
+            if (role === 'expert') roleBadge.textContent = 'Эксперт';
+            else if (role === 'admin') roleBadge.textContent = 'Администратор';
+            else roleBadge.textContent = 'Клиент';
+            const profile = user.profile || {};
+            document.getElementById('viewEmail').textContent = user.email || '—';
+            document.getElementById('viewUsername').textContent = user.username || '—';
+            document.getElementById('viewFullName').textContent = profile.full_name || user.full_name || '—';
+            document.getElementById('viewPhone').textContent = profile.phone || user.phone || '—';
+            document.getElementById('viewBio').textContent = profile.bio || user.bio || '—';
+            document.getElementById('viewCreatedAt').textContent = user.created_at ? new Date(user.created_at).toLocaleDateString('ru-RU') : '—';
+            const verificationSpan = document.getElementById('verificationStatus');
+            const verifyBtn = document.getElementById('verifyBtn');
+            if (user.is_verified) {
+                verificationSpan.innerHTML = '<span class="text-success"><i class="fas fa-check-circle"></i> Подтвержден</span>';
+                if (verifyBtn) verifyBtn.style.display = 'none';
+            } else {
+                verificationSpan.innerHTML = '<span class="text-warning"><i class="fas fa-exclamation-triangle"></i> Не подтвержден</span>';
+                if (verifyBtn) verifyBtn.style.display = 'inline-block';
+            }
+            document.getElementById('editEmail').value = user.email || '';
+            document.getElementById('editUsername').value = user.username || '';
+            document.getElementById('editFullName').value = profile.full_name || user.full_name || '';
+            document.getElementById('editPhone').value = profile.phone || user.phone || '';
+            document.getElementById('editBio').value = profile.bio || user.bio || '';
+        }
+
+        async function loadProfile() {
+            if (!getToken()) { window.location.href = '/'; return; }
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);
+                if (response.ok) {
+                    currentUser = await response.json();
+                    localStorage.setItem('user_role', currentUser.role);
+                    updateHomeLink();
+                    displayProfile(currentUser);
+                    await loadReferralStats();
+                    await loadTelegramStatus();
+                } else { showMessage('Ошибка загрузки профиля'); }
+            } catch (error) { showMessage('Ошибка соединения'); }
+        }
+
+        function enableEdit() {
+            document.getElementById('viewMode').style.display = 'none';
+            document.getElementById('editMode').style.display = 'block';
+        }
+
+        function cancelEdit() {
+            document.getElementById('editMode').style.display = 'none';
+            document.getElementById('viewMode').style.display = 'block';
+            displayProfile(currentUser);
+        }
+
+        async function saveProfile() {
+            const fullName = document.getElementById('editFullName').value;
+            const phone = document.getElementById('editPhone').value;
+            const bio = document.getElementById('editBio').value;
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ full_name: fullName, phone: phone, bio: bio })
+                });
+                if (response.ok) {
+                    await loadProfile();
+                    cancelEdit();
+                    showMessage('Профиль обновлен успешно!', false);
+                } else {
+                    const error = await response.json();
+                    showMessage(error.message || 'Ошибка обновления профиля');
+                }
+            } catch (error) { showMessage('Ошибка соединения'); }
+        }
+
+        function changePassword() {
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            new bootstrap.Modal(document.getElementById('passwordModal')).show();
+        }
+
+        async function submitPasswordChange() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (!currentPassword || !newPassword || !confirmPassword) { showPasswordMessage('Заполните все поля'); return; }
+            if (newPassword.length < 6) { showPasswordMessage('Новый пароль должен быть не менее 6 символов'); return; }
+            if (newPassword !== confirmPassword) { showPasswordMessage('Пароли не совпадают'); return; }
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/auth/change-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ current_password: currentPassword, new_password: newPassword })
+                });
+                if (response.ok) {
+                    showPasswordMessage('Пароль успешно изменен!', false);
+                    setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('passwordModal')).hide(); }, 1500);
+                } else {
+                    const error = await response.json();
+                    showPasswordMessage(error.message || 'Ошибка смены пароля');
+                }
+            } catch (error) { showPasswordMessage('Ошибка соединения'); }
+        }
+
+        async function sendVerificationCode() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/verify/send`, { method: 'POST' });
+                if (response.ok) {
+                    document.getElementById('verifyEmail').textContent = currentUser.email;
+                    new bootstrap.Modal(document.getElementById('verifyModal')).show();
+                    showMessage('Код отправлен на вашу почту!', false);
+                } else {
+                    const error = await response.json();
+                    showMessage(error.message || 'Ошибка отправки кода');
+                }
+            } catch (error) { showMessage('Ошибка соединения'); }
+        }
+
+        async function submitVerificationCode() {
+            const code = document.getElementById('verificationCode').value;
+            if (!code || code.length !== 6) { showVerifyMessage('Введите 6-значный код'); return; }
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                if (response.ok) {
+                    showVerifyMessage('Email подтвержден!', false);
+                    setTimeout(() => {
+                        bootstrap.Modal.getInstance(document.getElementById('verifyModal')).hide();
+                        loadProfile();
+                    }, 1500);
+                } else {
+                    const error = await response.json();
+                    showVerifyMessage(error.message || 'Неверный код');
+                }
+            } catch (error) { showVerifyMessage('Ошибка соединения'); }
+        }
+
+        if (!getToken()) { window.location.href = '/'; }
+        else { startRefreshTimer(); loadProfile(); }
+
+        async function loadTelegramStatus() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/telegram/status`);
+                if (response.ok) {
+                    const data = await response.json();
+                    renderTelegramStatus(data);
+                }
+            } catch (error) {
+                console.error('Error loading telegram status:', error);
+                document.getElementById('telegramContent').innerHTML = '<div class="alert alert-danger mb-0">Ошибка загрузки статуса Telegram</div>';
+            }
+        }
+
+        function renderTelegramStatus(status) {
+            const container = document.getElementById('telegramContent');
+            const badge = document.getElementById('telegramBadge');
+
+            if (status.is_active) {
+                badge.className = 'badge bg-success';
+                badge.textContent = 'Подключен';
+
+                container.innerHTML = `
+                    <div class="alert alert-success mb-4 py-2 small">
+                        <i class="fas fa-check-circle me-2"></i> Telegram подключен! Вы будете получать уведомления о важных событиях.
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="border rounded-3 p-3 text-center">
+                                <div class="text-muted small mb-1"><i class="fab fa-telegram"></i> Статус</div>
+                                <div class="fw-semibold">Активен</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded-3 p-3 text-center">
+                                <div class="text-muted small mb-1"><i class="far fa-calendar-alt"></i> Подключен</div>
+                                <div class="fw-semibold">${status.verified_at ? new Date(status.verified_at).toLocaleDateString('ru-RU') : 'неизвестно'}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border rounded-3 p-3 text-center">
+                                <div class="text-muted small mb-1"><i class="fas fa-chart-line"></i> Отправлено</div>
+                                <div class="fw-semibold">${status.notifications_sent || 0} уведомлений</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-3 justify-content-end">
+                        <button class="btn btn-premium-outline btn-sm px-4" onclick="testTelegramMessage()">
+                            <i class="fas fa-paper-plane me-2"></i>Тест
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm px-4" onclick="disconnectTelegram()">
+                            <i class="fas fa-unlink me-2"></i>Отключить
+                        </button>
+                    </div>
+                `;
+            } else {
+                badge.className = 'badge bg-secondary';
+                badge.textContent = 'Не подключен';
+
+                container.innerHTML = `
+                    <div class="alert alert-info mb-4 small">
+                        <i class="fas fa-info-circle me-2"></i> Подключите Telegram, чтобы получать уведомления о новых откликах, сообщениях и статусах заявок.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Как подключить:</label>
+                        <ol class="small text-muted ps-3 mb-0">
+                            <li>Нажмите кнопку <strong>"Сгенерировать код"</strong> ниже.</li>
+                            <li>Скопируйте полученный <strong>6-значный код</strong>.</li>
+                            <li>Перейдите в Telegram и найдите бота <strong>@DetectiveForPlantsBot</strong>.</li>
+                            <li>Нажмите <strong>/start</strong> и отправьте боту этот код.</li>
+                            <li>Готово! Вы будете получать уведомления.</li>
+                        </ol>
+                    </div>
+                    <div id="telegramCodeSection" style="display: none;" class="mb-3">
+                        <div class="alert alert-success py-2 small">
+                            <i class="fas fa-key me-2"></i> Ваш код подтверждения:
+                            <strong id="verificationCodeDisplay" class="ms-2" style="font-family: monospace; font-size: 1.2rem; letter-spacing: 2px;">------</strong>
+                            <span class="d-block mt-1">Отправьте этот код боту <strong>@DetectiveForPlantsBot</strong> в Telegram.</span>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-premium" onclick="generateTelegramCode()" id="generateCodeBtn">
+                            <i class="fab fa-telegram me-2"></i>Сгенерировать код
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        async function generateTelegramCode() {
+            const btn = document.getElementById('generateCodeBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Генерация...';
+
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/telegram/generate-code`, { method: 'POST' });
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('verificationCodeDisplay').textContent = data.code;
+                    document.getElementById('telegramCodeSection').style.display = 'block';
+                    showMessage(`Код ${data.code} сгенерирован! Отправьте его боту @${data.bot_username}`, false);
+                } else {
+                    showMessage(data.error || 'Ошибка генерации кода', true);
+                }
+            } catch (error) {
+                showMessage('Ошибка соединения', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function disconnectTelegram() {
+            if (!confirm('Отключить Telegram уведомления?')) return;
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/telegram/disconnect`, { method: 'POST' });
+                if (response.ok) {
+                    showMessage('Telegram уведомления отключены', false);
+                    await loadTelegramStatus();
+                } else {
+                    showMessage('Ошибка отключения', true);
+                }
+            } catch (error) {
+                showMessage('Ошибка соединения', true);
+            }
+        }
+
+        async function testTelegramMessage() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Отправка...';
+
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/telegram/test`, { method: 'POST' });
+                if (response.ok) {
+                    showMessage('Тестовое сообщение отправлено! Проверьте Telegram.', false);
+                } else {
+                    const data = await response.json();
+                    showMessage(data.error || 'Ошибка отправки', true);
+                }
+            } catch (error) {
+                showMessage('Ошибка соединения', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+
+const _displayProfile = displayProfile;
+displayProfile = function (user) {
+  _displayProfile(user);
+  document.getElementById('cardSince').textContent = user.created_at ? new Date(user.created_at).toLocaleDateString('ru-RU') : '—';
+  const v = document.getElementById('cardVerified');
+  v.textContent = user.is_verified ? 'Email подтверждён' : 'Email не подтверждён';
+  v.className = 'chip' + (user.is_verified ? '' : ' no');
+};
+(function () {
+  const wrap = document.getElementById('mcWrap'), mc = document.getElementById('mc');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.addEventListener('pointermove', e => {
+    const r = mc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const cx = Math.max(-.2, Math.min(1.2, x)), cy = Math.max(-.2, Math.min(1.2, y));
+    mc.style.transform = 'rotateY(' + ((cx - .5) * 26) + 'deg) rotateX(' + (-(cy - .5) * 20) + 'deg)';
+    mc.style.setProperty('--mx', (cx * 100) + '%'); mc.style.setProperty('--my', (cy * 100) + '%');
+  });
+  wrap.addEventListener('pointerleave', () => { mc.style.transform = ''; mc.style.setProperty('--mx', '30%'); mc.style.setProperty('--my', '0%'); });
+})();
+</script>
+<script src="/templates/common.js"></script>
+</body>
+</html>

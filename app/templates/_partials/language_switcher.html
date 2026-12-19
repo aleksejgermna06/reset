@@ -1,0 +1,34 @@
+<div class="lang-switcher d-flex align-items-center gap-1 ms-2">
+    {% for code in supported_locales %}
+    <a href="/api/v1/translation/set-language/{{ code }}?redirect={{ request.path | urlencode }}"
+       class="lang-switcher__btn{% if current_locale == code %} lang-switcher__btn--active{% endif %}"
+       title="{{ language_labels[code] }}">
+        {{ code | upper }}
+    </a>
+    {% endfor %}
+</div>
+<style>
+    .lang-switcher__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid rgba(46, 125, 50, 0.35);
+        transition: background 0.2s, color 0.2s;
+    }
+    .lang-switcher__btn:hover {
+        background: rgba(46, 125, 50, 0.12);
+        color: #2e7d32;
+    }
+    .lang-switcher__btn--active {
+        background: #2e7d32;
+        color: #fff;
+        border-color: #2e7d32;
+    }
+</style>

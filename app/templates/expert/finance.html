@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Финансы - Detective for Plants</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06130f;--ink2:#0c231c;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.8);backdrop-filter:blur(18px) saturate(1.4);padding:11px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font:500 1.5rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand i{color:var(--sage);font-size:1rem}
+.tag{font:400 .68rem 'Onest',sans-serif;letter-spacing:.14em;padding:3px 10px;border-radius:99px;border:1px solid rgba(207,232,214,.4);color:var(--mint)}
+.menu{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.menu a.l{opacity:.74;font-size:.9rem;font-weight:400;transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap;display:inline-flex;align-items:center}
+.menu a.l:hover{opacity:1}
+.menu a.l>i:first-child{margin-right:7px;color:var(--sage);opacity:.85}
+.menu a.l.act{opacity:1;border-color:var(--sage)}
+.menu .rt{display:inline-flex;gap:5px;align-items:center;margin-right:10px;padding:2px 10px;border-radius:99px;border:1px solid var(--hair);font-size:.8rem}
+.menu .rt i{color:var(--mint);margin:0!important}
+.menu .dropdown-toggle{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:var(--ink2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px;color:#dfeee4}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(207,232,214,.1);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.menu .dropdown-header{color:#fff;font-family:var(--serif);font-size:1.2rem}
+.menu .badge{font-size:.62rem}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+
+.ph{background:radial-gradient(760px 520px at 80% 40%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:128px 0 150px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .pg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
+.ph h1{font-size:clamp(2.8rem,5.6vw,4.9rem);font-weight:400;letter-spacing:-.025em;margin-bottom:18px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p.sub{color:#b3c9bc;max-width:27em;margin:0 0 26px;font-size:1.08rem}
+.crumb{display:flex;gap:10px;align-items:center;font-size:.84rem;color:#8fa99b;margin-bottom:20px;flex-wrap:wrap}
+.crumb a:hover{color:var(--mint)}
+.crumb i{font-size:.6rem;opacity:.6}
+.crumb b{font-weight:400;color:#dfeee4}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:400px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.8rem;color:#8fa99b;white-space:nowrap;padding:4px 14px;border:1px solid var(--hair);border-radius:99px;background:rgba(6,19,15,.5)}
+.stage .cap b{color:var(--mint);font-weight:500}
+
+.main-content{margin-top:-84px;position:relative;z-index:3;padding-bottom:110px}
+.main-content>.container{max-width:1200px}
+
+.btn{border-radius:999px;font-weight:500;font-size:.93rem;padding:11px 26px;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn-sm{padding:7px 18px;font-size:.84rem}
+.btn-lg{padding:14px 34px}
+.btn-premium,.btn-success,.btn-primary{background:var(--ink)!important;border:1px solid var(--ink)!important;color:#fff!important}
+.btn-premium:hover,.btn-success:hover,.btn-primary:hover{background:var(--deep)!important;border-color:var(--deep)!important;transform:translateY(-2px);color:#fff!important}
+.btn-premium:disabled{opacity:.5;transform:none}
+.btn-outline-premium,.btn-outline-success,.btn-outline-primary,.btn-outline-secondary{background:none!important;border:1px solid rgba(20,35,29,.3)!important;color:var(--tx)!important}
+.btn-outline-premium:hover,.btn-outline-success:hover,.btn-outline-primary:hover,.btn-outline-secondary:hover{border-color:var(--tx)!important;background:none!important;color:var(--tx)!important}
+.btn-outline-danger{background:none!important;border:1px solid rgba(140,43,29,.4)!important;color:#8c2b1d!important}
+.btn-outline-danger:hover{background:#8c2b1d!important;color:#fff!important}
+.btn-danger{background:#8c2b1d!important;border-color:#8c2b1d!important}
+.btn-light{background:var(--bone)!important;color:var(--ink)!important;border:0!important}
+.btn-warning{background:#ece6d4!important;color:#5f4d1f!important;border:0!important}
+.btn-info{background:var(--mint)!important;color:var(--ink)!important;border:0!important}
+.btn-respond-premium,.btn-video-premium{background:var(--ink)!important;color:var(--mint)!important;border:1px solid var(--deep)!important}
+.btn-respond-premium:hover,.btn-video-premium:hover{background:var(--deep)!important;color:#fff!important}
+.btn-save{background:var(--ink);border:1px solid var(--ink);color:#fff;padding:11px 26px;border-radius:999px;cursor:pointer}
+.btn-cancel{background:none;border:1px solid rgba(20,35,29,.3);color:var(--tx);padding:11px 26px;border-radius:999px;cursor:pointer}
+.ph .btn-outline-premium{border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+.ph .btn-outline-premium:hover{border-color:#fff!important;color:#fff!important}
+.ph .btn-light{background:var(--bone)!important}
+
+.card-premium,.stat-card-premium,.reviews-card{background:#fbf9f4;border:1px solid var(--line);border-radius:26px}
+.card-premium{padding:30px;margin-bottom:24px}
+.card-title-premium{font:500 1.7rem var(--serif);margin-bottom:20px;display:flex;align-items:center;gap:10px;line-height:1.1}
+.card-title-premium i{color:var(--deep);font-size:1rem}
+.card-header-premium{padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.card-header-premium h5{font:500 1.6rem var(--serif);margin:0}
+.card-header-premium h5 i{color:var(--deep)}
+.stat-card-premium{padding:26px;text-align:center;height:100%}
+.stat-icon-premium{width:44px;height:44px;border-radius:50%;background:var(--ink)!important;color:var(--mint);display:grid;place-items:center;margin:0 auto 14px;font-size:.95rem}
+.stat-number-premium{font:500 2.8rem/1 var(--serif)}
+.stat-label{color:var(--mu);font-size:.9rem}
+.stat-card-premium .d-flex .stat-icon-premium{margin:0}
+.stat-card-premium h6{font:500 1.4rem var(--serif)}
+.hero-section,.hero-premium{display:none}
+.empty-state-premium{text-align:center;padding:60px 20px;color:var(--mu)}
+.empty-state-premium i{color:var(--deep);opacity:.7}
+.text-muted{color:var(--mu)!important}
+.text-secondary{color:#3b4a43!important}
+.text-success{color:var(--deep)!important}
+.text-warning{color:#6d5522!important}
+.text-primary{color:var(--deep)!important}
+.text-danger{color:#8c2b1d!important}
+.border-bottom,.border-top{border-color:var(--line)!important}
+hr{border-color:var(--line);opacity:1}
+
+.tabs-premium,.nav-tabs-premium{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;list-style:none;padding:0;scrollbar-width:none}
+.tab-premium,.nav-tabs-premium .nav-link{padding:16px 20px;cursor:pointer;color:var(--mu);position:relative;white-space:nowrap;border:0;background:none;font-weight:400;border-radius:0}
+.tab-premium i,.nav-tabs-premium .nav-link i{color:var(--deep);margin-right:6px}
+.tab-premium:hover,.nav-tabs-premium .nav-link:hover{color:var(--tx)}
+.tab-premium.active,.nav-tabs-premium .nav-link.active{color:var(--tx);font-weight:500;background:none}
+.tab-premium.active::after,.nav-tabs-premium .nav-link.active::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--deep)}
+.tab-premium .badge,.nav-tabs-premium .badge{background:rgba(20,35,29,.08)!important;color:var(--tx)!important;font-weight:500}
+.filter-bar-premium{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.pagination-premium{display:flex;justify-content:center;gap:8px;list-style:none;padding:0}
+.page-link-premium{display:grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border-radius:50%;border:1px solid rgba(20,35,29,.18);font:500 1.1rem var(--serif);color:var(--tx);transition:.25s;cursor:pointer;background:none}
+.page-link-premium:hover{border-color:var(--deep);color:var(--deep)}
+.page-item-premium.active .page-link-premium{background:var(--ink);border-color:var(--ink);color:var(--mint)}
+.page-item-premium.disabled{opacity:.35;pointer-events:none}
+
+.request-card-premium,.transaction-card-premium,.withdrawal-card-premium,.review-card-premium{background:#fbf9f4;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-bottom:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;animation:rise .5s both}
+.request-card-premium:hover,.transaction-card-premium:hover,.withdrawal-card-premium:hover{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 30px 44px -30px rgba(20,35,29,.4)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.request-card-premium{cursor:pointer}
+.request-image-premium{width:84px;height:84px;border-radius:18px;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:1.5rem;flex:none;overflow:hidden}
+.request-image-premium img{width:100%;height:100%;object-fit:cover}
+.request-card-premium .fw-bold,.transaction-card-premium h6,.withdrawal-card-premium h6{font:500 1.45rem/1.1 var(--serif)}
+.transaction-card-premium h6 i,.withdrawal-card-premium h6 i{color:var(--deep);font-size:.9rem}
+.transaction-card-premium .h5,.withdrawal-card-premium .h5{font:500 1.7rem var(--serif)!important;color:var(--tx)!important;margin-bottom:4px}
+.plant-badge-premium{display:inline-block;padding:1px 12px;border-radius:99px;background:#e8efe6;color:var(--deep);font-size:.78rem}
+.chat-icon{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--deep);cursor:pointer;transition:.25s}
+.chat-icon:hover{border-color:var(--deep)}
+.badge-notification{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.65rem;display:grid;place-items:center;padding:0 5px}
+.review-card-premium{padding:22px 0;border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;margin:0}
+.review-card-premium:last-child{border-bottom:0}
+
+.status-badge-premium{display:inline-block;white-space:nowrap;font-size:.76rem;font-weight:500;padding:5px 14px;border-radius:99px;border:1px solid transparent}
+.status-new-premium,.status-available-premium{background:#dcebe1;color:#1d5a3f}
+.status-in-progress-premium,.status-progress-premium,.status-processing-premium,.status-expert-premium{background:#e4ebe6;color:#2f6b4f;border-color:rgba(47,107,79,.25)}
+.status-completed-premium,.status-success-premium,.status-paid-premium,.status-diagnosed-premium{background:var(--ink);color:var(--mint)}
+.status-pending-premium,.status-waiting-premium{background:none;border:1px dashed rgba(20,35,29,.4);color:#4d5a53}
+.status-declined-premium,.status-rejected-premium{background:#f4dcd8;color:#8c2b1d}
+.status-closed-premium{background:#e7e5dc;color:#6b6f68}
+
+.form-label{font-weight:500;font-size:.88rem;margin-bottom:8px}
+.form-control,.form-select,.form-control-premium,.filter-select-premium{width:100%;border:1px solid var(--line);border-radius:14px;background-color:#fff;padding:12px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
+.filter-select-premium{width:auto;min-width:180px}
+.form-control:focus,.form-select:focus,.form-control-premium:focus,.filter-select-premium:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14);background:#fff}
+textarea.form-control,textarea.form-control-premium{line-height:1.6}
+.form-text{color:var(--mu)}
+.form-check-input:checked{background-color:var(--deep);border-color:var(--deep)}
+
+.alert{border:0;border-radius:14px}
+.alert-premium{padding:14px 20px;border-radius:14px;font-weight:400}
+.alert-success-premium,.alert-success{background:#dcebe1;color:#1d5a3f}
+.alert-info-premium,.alert-info{background:#ebe7dc;color:#44514a}
+.alert-warning-premium,.alert-warning{background:#f3ead2;color:#6d5522}
+.alert-danger-premium,.alert-danger{background:#f4dcd8;color:#8c2b1d}
+.toast,.toast-premium{border-radius:16px!important;border:1px solid var(--hair)!important;background:var(--ink)!important;color:#fff!important}
+.toast.bg-success{border-left:3px solid #5ee6a0!important}.toast.bg-danger{border-left:3px solid #f0a9a0!important}
+.spinner-border.text-success,.spinner-border.text-primary{color:var(--deep)!important}
+.badge.bg-success,.badge.bg-primary{background:var(--ink)!important;color:var(--mint)!important}
+.badge.bg-danger{background:#a8321f!important}
+.badge.bg-warning{background:#ece6d4!important;color:#5f4d1f!important}
+.badge.bg-white{background:rgba(20,35,29,.08)!important;color:var(--tx)!important}
+.bg-success.bg-opacity-10{background:rgba(47,107,79,.1)!important}
+
+.modal-content{border:1px solid var(--hair);border-radius:24px;background:#fbf9f4;overflow:hidden}
+.modal-header{border-bottom:1px solid var(--line);padding:20px 28px}
+.modal-title{font:500 1.6rem var(--serif)}
+.modal-title i{color:var(--deep)}
+.modal-body{padding:28px}
+.modal-footer{border-top:1px solid var(--line);padding:16px 28px}
+.modal-backdrop.show{opacity:.7;background:var(--ink)}
+
+.photo-grid,.photo-gallery-premium{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.photo-item-premium{position:relative;border-radius:16px;overflow:hidden;background:#ebe7dc;border:1px solid var(--line);cursor:pointer}
+.photo-item-premium img{display:block;width:100%;height:130px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo-item-premium:hover img{transform:scale(1.06)}
+.condition-tag-premium{display:inline-flex;gap:6px;align-items:center;padding:5px 14px;border-radius:99px;background:#efeadf;border:1px solid var(--line);font-size:.82rem;margin:0 6px 6px 0}
+.condition-tag-premium i{color:var(--deep)}
+.ml-card-premium{background:#f0ede4;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.ml-badge,.disease-badge{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.76rem;font-weight:500}
+.diagnosis-card-premium{background:#f0ede4;border:1px solid var(--line);border-left:3px solid var(--deep);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.progress-premium{height:8px;border-radius:8px;background:#e4e9e1;overflow:hidden}
+.progress-bar-premium{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--deep),var(--sage))}
+.progress-bar{background:var(--deep)}
+
+.rating-circle-premium{width:190px;height:190px;border-radius:50%;margin:0 auto 22px;display:grid;place-content:center;text-align:center;background:var(--ink);color:#fff;border:1px solid var(--hair);box-shadow:0 30px 40px -26px rgba(6,19,15,.7)}
+.rating-number-premium{font:500 3.8rem/1 var(--serif)}
+.rating-stars-premium{color:var(--mint);letter-spacing:3px;font-size:1rem}
+.rt-bal{background:#f0ede4!important;border:1px solid var(--line)}
+
+.chat-container{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fbf9f4}
+.chat-messages{height:440px;overflow-y:auto;padding:22px;background:var(--bone);display:flex;flex-direction:column;gap:6px}
+.chat-messages>.text-center{margin:auto}
+.message{display:flex;animation:rise .35s both}
+.message-own{justify-content:flex-end}
+.message-bubble{position:relative;max-width:min(78%,520px);padding:10px 15px 7px;border-radius:18px;font-size:.94rem;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.message-other .message-bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px}
+.message-own .message-bubble{background:var(--ink);color:#f1f7f3;border-radius:18px 18px 4px 18px}
+.message-time{font-size:.7rem;margin-top:4px;opacity:.6;text-align:right}
+.read-icon{font-size:.68rem;margin-left:4px}
+.message-own .read-icon.text-primary{color:var(--sage)!important}
+.message-own .read-icon.text-muted{color:rgba(255,255,255,.55)!important}
+.message-edited,.message-deleted{font-size:.7rem;opacity:.6}
+.message-reactions{display:flex;gap:6px;flex-wrap:wrap}
+.message-reactions:empty{display:none}
+.reaction{font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:#f4f1ea;color:var(--tx);cursor:pointer;margin-top:6px}
+.message-own .reaction{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.reaction-active{border-color:var(--sage)!important;background:rgba(157,195,171,.28)!important}
+.message-actions{position:absolute;top:-15px;right:10px;display:none;gap:2px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 6px;box-shadow:0 12px 24px -12px rgba(6,19,15,.35)}
+.message-bubble:hover .message-actions{display:flex}
+.message-actions button{border:0;background:none;color:var(--mu);width:26px;height:26px;border-radius:50%;font-size:.72rem;cursor:pointer}
+.message-date-divider{display:flex;justify-content:center;margin:14px 0 6px}
+.message-date-divider span{font-size:.76rem;color:var(--mu);padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:#fbf9f4}
+.typing-indicator{padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.82rem;color:var(--mu)}
+.chat-input{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#fbf9f4;border-top:1px solid var(--line)}
+.input-wrapper{position:relative;flex:1}
+.input-wrapper input{width:100%;padding:12px 52px 12px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:300 1rem 'Onest',sans-serif}
+.input-wrapper input:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+.emoji-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mu);border-radius:50%;cursor:pointer}
+.chat-input>button{padding:11px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 .92rem 'Onest',sans-serif;cursor:pointer;transition:.3s}
+.chat-input>button:hover{background:var(--deep)}
+.reactions-picker,.emoji-panel{background:#fff!important;border:1px solid var(--line);box-shadow:0 30px 50px -20px rgba(6,19,15,.35)!important}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.edit-modal{position:fixed;inset:0;background:rgba(6,19,15,.7);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:3000}
+.edit-modal-content{width:min(520px,calc(100% - 32px));background:#fbf9f4;border-radius:24px;overflow:hidden;border:1px solid var(--hair)}
+.edit-modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.edit-modal-header h5{font-size:1.6rem}
+.edit-modal-close{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--mu);cursor:pointer}
+.edit-modal-body{padding:24px 26px}
+.edit-modal-body textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font:300 1rem 'Onest',sans-serif}
+.edit-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px;border-top:1px solid var(--line)}
+.chat-error-toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:4000;padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;border:1px solid var(--hair)}
+
+.notification-item{padding:12px 16px;border-bottom:1px solid var(--hair);color:#dfeee4;font-size:.9rem;position:relative}
+.notification-item.unread{background:rgba(207,232,214,.08)}
+.notification-close{background:none;border:0;color:#8fa99b;position:absolute;top:8px;right:10px;cursor:pointer}
+
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:22px 24px;gap:16px}
+  .menu.open{display:flex}
+  .menu .dropdown-menu{position:static!important;transform:none!important;margin-top:8px}
+}
+@media(max-width:900px){
+  .ph{padding:112px 0 120px}
+  .ph .pg{grid-template-columns:1fr;gap:8px}
+  .stage{height:300px}
+  .card-premium{padding:22px}
+  .request-card-premium,.transaction-card-premium,.withdrawal-card-premium{padding:18px}
+  .request-image-premium{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="brand" href="/expert/dashboard"><i class="fas fa-leaf"></i>Detective for Plants<span class="tag">ЭКСПЕРТ</span></a>
+<button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<ul class="menu" id="menu">
+<li><a class="l" href="/expert/dashboard"><i class="fas fa-tachometer-alt"></i>Дашборд</a></li>
+<li><a class="l" href="/expert/requests"><i class="fas fa-clipboard-list"></i>Заявки</a></li>
+<li><a class="l act" href="/expert/finance"><i class="fas fa-chart-line"></i>Финансы</a></li>
+<li class="dropdown"><a class="l dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"><span class="rt"><i class="fas fa-star"></i><span id="expertRating">0.0</span></span><i class="fas fa-user-md"></i><span id="expertName">Загрузка...</span></a>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Мой профиль</a></li>
+<li><a class="dropdown-item" href="/expert/stats"><i class="fas fa-chart-line me-2"></i>Моя статистика</a></li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>
+</ul></li>
+</ul></div></nav>
+<header class="ph"><div class="wrap pg">
+<div>
+<h1>Мои <em>финансы</em></h1>
+<p class="sub">Заработок, выплаты и история транзакций</p>
+<div class="hbtns"><button class="btn btn-light" onclick="loadAllData()"><i class="fas fa-sync-alt me-2"></i>Обновить</button></div>
+</div>
+<div class="stage" aria-hidden="true"><canvas id="gl"></canvas><div class="cap">Рельеф заработка за 12 месяцев</div></div>
+</div></header>
+<div class="main-content">
+        <div class="container">
+
+
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card-premium">
+                        <div class="stat-icon-premium stat-icon-earned">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-number-premium" id="totalEarned">0 Br</div>
+                        <div class="text-muted mt-2">Всего заработано</div>
+                        <div class="text-muted mt-2">Сумма уже с учётом комиссии платформы</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card-premium">
+                        <div class="stat-icon-premium stat-icon-available">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-number-premium" id="availableBalance">0 Br</div>
+                        <div class="text-muted mt-2">Доступно для вывода</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card-premium">
+                        <div class="stat-icon-premium stat-icon-pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-number-premium" id="pendingBalance">0 Br</div>
+                        <div class="text-muted mt-2">В обработке</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-premium text-center">
+                <div class="card-body">
+                    <button class="btn btn-premium btn-lg" onclick="openWithdrawalModal()">
+                        <i class="fas fa-money-bill-wave me-2"></i>Запросить вывод средств
+                    </button>
+                    <p class="text-muted mt-2 mb-0 small">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Минимальная сумма вывода: 500 Br. Средства поступают в течение 3-5 рабочих дней.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tabs-premium">
+                <div class="tab-premium active" onclick="switchTab('transactions')">
+                    <i class="fas fa-history me-1"></i>История выплат
+                </div>
+                <div class="tab-premium" onclick="switchTab('withdrawals')">
+                    <i class="fas fa-list me-1"></i>Запросы на вывод
+                </div>
+            </div>
+
+            <div id="transactionsTab">
+                <div id="loadingTransactions" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-success"></div>
+                    <p class="mt-3 text-muted">Загрузка...</p>
+                </div>
+                <div id="transactionsList"></div>
+                <div id="transactionsPagination" class="pagination-premium mt-4" style="display: none;"></div>
+            </div>
+
+            <div id="withdrawalsTab" style="display: none;">
+                <div id="loadingWithdrawals" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-success"></div>
+                    <p class="mt-3 text-muted">Загрузка...</p>
+                </div>
+                <div id="withdrawalsList"></div>
+                <div id="withdrawalsPagination" class="pagination-premium mt-4" style="display: none;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade modal-premium" id="withdrawalModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-money-bill-wave text-success me-2"></i>Запросить вывод средств
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Сумма вывода (Br)</label>
+                        <input type="number" class="form-control form-control-premium" id="withdrawalAmount" placeholder="Минимум 500 Br">
+                        <div class="form-text">Доступно: <span id="availableAmountDisplay" class="fw-bold text-success">0</span> Br</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Название банка</label>
+                        <input type="text" class="form-control form-control-premium" id="bankName" placeholder="Пример: Беларусбанк">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Номер счета/карты</label>
+                        <input type="text" class="form-control form-control-premium" id="accountNumber" placeholder="BY20 AKBB 1010 0000 0000 0000 0000">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Держатель счета</label>
+                        <input type="text" class="form-control form-control-premium" id="accountHolder" placeholder="Иванов Иван Иванович">
+                    </div>
+                    <div id="withdrawalMessage" class="alert" style="display: none;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-premium" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-premium" onclick="submitWithdrawal()">
+                        <i class="fas fa-check me-2"></i>Отправить запрос
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
+</script>
+<script>
+
+
+        const API_BASE = '/api/v1';
+        let currentTab = 'transactions';
+        let transactionsData = [];
+        let withdrawalsData = [];
+        let transactionsPage = 1;
+        let withdrawalsPage = 1;
+        let transactionsTotalPages = 1;
+        let withdrawalsTotalPages = 1;
+        const perPage = 10;
+
+        function getToken() { return localStorage.getItem('access_token'); }
+        function getRefreshToken() { return localStorage.getItem('refresh_token'); }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = '/';
+        }
+
+        async function refreshToken() {
+            const refreshToken = getRefreshToken();
+            if (!refreshToken) return false;
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${refreshToken}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access_token);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    return true;
+                } else { logout(); return false; }
+            } catch (error) { return false; }
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            let token = getToken();
+
+            let response = await fetch(url, {
+                ...options,
+                headers: {
+                    ...options.headers,
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.status === 401) {
+                const refreshed = await refreshToken();
+                if (refreshed) {
+                    const newToken = getToken();
+                    response = await fetch(url, {
+                        ...options,
+                        headers: {
+                            ...options.headers,
+                            'Authorization': `Bearer ${newToken}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                }
+            }
+            return response;
+        }
+
+        function showToast(message, type = 'success') {
+            let toastContainer = document.querySelector('.toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+                toastContainer.style.zIndex = '1100';
+                document.body.appendChild(toastContainer);
+            }
+
+            const toastId = 'toast-' + Date.now();
+            const bgClass = type === 'success' ? 'bg-success' : (type === 'error' ? 'bg-danger' : 'bg-info');
+            const icon = type === 'success' ? 'fa-check-circle' : (type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle');
+
+            const toastHtml = `
+                <div id="${toastId}" class="toast align-items-center text-white ${bgClass} border-0 mb-2" role="alert" style="min-width: 280px;">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas ${icon} fa-lg"></i>
+                                <span>${message}</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+
+            toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+            toast.show();
+            toastElement.addEventListener('hidden.bs.toast', () => toastElement.remove());
+        }
+
+        function getStatusBadge(status, type = 'transaction') {
+            if (type === 'transaction') {
+                if (status === 'completed') return '<span class="status-badge-premium status-completed-premium">Выплачено</span>';
+                if (status === 'pending') return '<span class="status-badge-premium status-pending-premium">Ожидает</span>';
+                return '<span class="status-badge-premium status-rejected-premium">Ошибка</span>';
+            } else {
+                if (status === 'completed') return '<span class="status-badge-premium status-completed-premium">Выполнен</span>';
+                if (status === 'pending') return '<span class="status-badge-premium status-pending-premium">На рассмотрении</span>';
+                if (status === 'processing') return '<span class="status-badge-premium status-processing-premium">В обработке</span>';
+                return '<span class="status-badge-premium status-rejected-premium">Отклонен</span>';
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'неизвестно';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ru-RU') + ' ' + date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderTransactionsPagination() {
+            if (transactionsTotalPages <= 1) { document.getElementById('transactionsPagination').style.display = 'none'; return; }
+            let html = '<div class="pagination-premium">';
+            html += `<div class="page-item-premium ${transactionsPage === 1 ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changeTransactionsPage(${transactionsPage - 1}); return false;"><i class="fas fa-chevron-left"></i></a></div>`;
+            let startPage = Math.max(1, transactionsPage - 2);
+            let endPage = Math.min(transactionsTotalPages, transactionsPage + 2);
+            if (startPage > 1) {
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changeTransactionsPage(1); return false;">1</a></div>`;
+                if (startPage > 2) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+            }
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<div class="page-item-premium ${i === transactionsPage ? 'active' : ''}"><a class="page-link-premium" href="#" onclick="changeTransactionsPage(${i}); return false;">${i}</a></div>`;
+            }
+            if (endPage < transactionsTotalPages) {
+                if (endPage < transactionsTotalPages - 1) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changeTransactionsPage(${transactionsTotalPages}); return false;">${transactionsTotalPages}</a></div>`;
+            }
+            html += `<div class="page-item-premium ${transactionsPage === transactionsTotalPages ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changeTransactionsPage(${transactionsPage + 1}); return false;"><i class="fas fa-chevron-right"></i></a></div>`;
+            html += '</div>';
+            document.getElementById('transactionsPagination').innerHTML = html;
+            document.getElementById('transactionsPagination').style.display = 'block';
+        }
+
+        function renderWithdrawalsPagination() {
+            if (withdrawalsTotalPages <= 1) { document.getElementById('withdrawalsPagination').style.display = 'none'; return; }
+            let html = '<div class="pagination-premium">';
+            html += `<div class="page-item-premium ${withdrawalsPage === 1 ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changeWithdrawalsPage(${withdrawalsPage - 1}); return false;"><i class="fas fa-chevron-left"></i></a></div>`;
+            let startPage = Math.max(1, withdrawalsPage - 2);
+            let endPage = Math.min(withdrawalsTotalPages, withdrawalsPage + 2);
+            if (startPage > 1) {
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changeWithdrawalsPage(1); return false;">1</a></div>`;
+                if (startPage > 2) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+            }
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<div class="page-item-premium ${i === withdrawalsPage ? 'active' : ''}"><a class="page-link-premium" href="#" onclick="changeWithdrawalsPage(${i}); return false;">${i}</a></div>`;
+            }
+            if (endPage < withdrawalsTotalPages) {
+                if (endPage < withdrawalsTotalPages - 1) html += `<div class="page-item-premium disabled"><span class="page-link-premium">...</span></div>`;
+                html += `<div class="page-item-premium"><a class="page-link-premium" href="#" onclick="changeWithdrawalsPage(${withdrawalsTotalPages}); return false;">${withdrawalsTotalPages}</a></div>`;
+            }
+            html += `<div class="page-item-premium ${withdrawalsPage === withdrawalsTotalPages ? 'disabled' : ''}"><a class="page-link-premium" href="#" onclick="changeWithdrawalsPage(${withdrawalsPage + 1}); return false;"><i class="fas fa-chevron-right"></i></a></div>`;
+            html += '</div>';
+            document.getElementById('withdrawalsPagination').innerHTML = html;
+            document.getElementById('withdrawalsPagination').style.display = 'block';
+        }
+
+        function changeTransactionsPage(page) { if (page < 1 || page > transactionsTotalPages) return; transactionsPage = page; displayTransactionsPage(); }
+        function changeWithdrawalsPage(page) { if (page < 1 || page > withdrawalsTotalPages) return; withdrawalsPage = page; displayWithdrawalsPage(); }
+
+        function displayTransactionsPage() {
+            const container = document.getElementById('transactionsList');
+            const startIndex = (transactionsPage - 1) * perPage;
+            const endIndex = startIndex + perPage;
+            const pageTransactions = transactionsData.slice(startIndex, endIndex);
+            if (pageTransactions.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-chart-line"></i><h4 class="mt-3">Нет транзакций</h4><p class="text-muted">У вас пока нет выплат.</p></div>`;
+            } else {
+                container.innerHTML = pageTransactions.map(trans => {
+                    const hasCommission = trans.admin_fee !== undefined && trans.admin_fee > 0;
+
+                    return `
+                        <div class="transaction-card-premium">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div>
+                                    <h6 class="mb-1 fw-bold"><i class="fas fa-leaf text-success me-2"></i>Заявка #${trans.request_id || '—'}</h6>
+                                    <small class="text-muted"><i class="far fa-calendar-alt me-1"></i>${formatDate(trans.created_at)}</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold h5 text-success">${trans.amount.toFixed(2)} Br</div>
+                                    <div class="small text-muted">*после вычита комиссии</div>
+                                    ${getStatusBadge(trans.status, 'transaction')}
+                                </div>
+                            </div>
+
+                            ${hasCommission ? `
+                                <div class="row mt-3 pt-2 border-top">
+                                    <div class="col-6">
+                                        <small class="text-muted">Оплачено клиентом:</small>
+                                        <div class="fw-semibold">${(trans.amount + trans.admin_fee).toFixed(2)} Br</div>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <small class="text-muted">Комиссия платформы (30%):</small>
+                                        <div class="fw-semibold text-danger">-${trans.admin_fee.toFixed(2)} Br</div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+            renderTransactionsPagination();
+        }
+
+        function displayWithdrawalsPage() {
+            const container = document.getElementById('withdrawalsList');
+            const startIndex = (withdrawalsPage - 1) * perPage;
+            const endIndex = startIndex + perPage;
+            const pageWithdrawals = withdrawalsData.slice(startIndex, endIndex);
+            if (pageWithdrawals.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-list"></i><h4 class="mt-3">Нет запросов</h4><p class="text-muted">Вы еще не создавали запросов на вывод средств.</p></div>`;
+            } else {
+                container.innerHTML = pageWithdrawals.map(w => `
+                    <div class="withdrawal-card-premium">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap">
+                            <div>
+                                <h6 class="mb-1 fw-bold"><i class="fas fa-money-bill-wave text-success me-2"></i>Запрос #${w.id}</h6>
+                                <small class="text-muted"><i class="far fa-calendar-alt me-1"></i>${formatDate(w.created_at)}</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold h5 text-success">${w.amount.toFixed(2)} Br</div>
+                                ${getStatusBadge(w.status, 'withdrawal')}
+                            </div>
+                        </div>
+                        ${w.payment_details ? `<div class="mt-2 small text-muted"><i class="fas fa-university me-1"></i>${escapeHtml(w.payment_details.bank_name || '—')} | ${escapeHtml(w.payment_details.account_number || '—')}</div>` : ''}
+                        ${w.rejection_reason ? `<div class="mt-2 small text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Причина отказа: ${escapeHtml(w.rejection_reason)}</div>` : ''}
+                    </div>
+                `).join('');
+            }
+            renderWithdrawalsPagination();
+        }
+
+        async function loadBalance() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/finance/experts/balance`);
+                if (response.ok) {
+                    const balance = await response.json();
+                    document.getElementById('totalEarned').textContent = `${balance.total_earned.toFixed(2)} Br`;
+                    document.getElementById('availableBalance').textContent = `${balance.available_balance.toFixed(2)} Br`;
+                    document.getElementById('pendingBalance').textContent = `${balance.pending_balance.toFixed(2)} Br`;
+
+                }
+            } catch (error) { console.error('Error loading balance:', error); }
+            return null;
+        }
+
+<!--        async function loadBalance() {-->
+<!--            try {-->
+<!--                const response = await fetchWithAuth(`${API_BASE}/finance/experts/balance`);-->
+<!--                if (response.ok) {-->
+<!--                    const balance = await response.json();-->
+<!--                    document.getElementById('totalEarned').textContent = `${balance.total_earned.toFixed(2)} Br`;-->
+<!--                    document.getElementById('availableBalance').textContent = `${balance.available_balance.toFixed(2)} Br`;-->
+<!--                    document.getElementById('pendingBalance').textContent = `${balance.pending_balance.toFixed(2)} Br`;-->
+<!--                    document.getElementById('availableAmountDisplay').textContent = balance.available_balance.toFixed(2);-->
+<!--                    document.getElementById('expertRating').textContent = balance.avg_rating || '0.0';-->
+<!--                    document.getElementById('expertName').textContent = localStorage.getItem('user_name') || 'Эксперт';-->
+<!--                    return balance;-->
+<!--                }-->
+<!--            } catch (error) { console.error('Error loading balance:', error); }-->
+<!--            return null;-->
+<!--        }-->
+
+        async function loadTransactions() {
+            const loading = document.getElementById('loadingTransactions');
+            loading.style.display = 'block';
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/finance/experts/transactions`);
+                if (response.ok) {
+                    const data = await response.json();
+                    transactionsData = data.transactions || [];
+                    transactionsData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                    transactionsTotalPages = Math.ceil(transactionsData.length / perPage);
+                    transactionsPage = 1;
+                    displayTransactionsPage();
+                } else { document.getElementById('transactionsList').innerHTML = '<div class="alert alert-danger">Ошибка загрузки транзакций</div>'; }
+            } catch (error) { document.getElementById('transactionsList').innerHTML = '<div class="alert alert-danger">Ошибка загрузки транзакций</div>'; }
+            finally { loading.style.display = 'none'; }
+        }
+
+        async function loadWithdrawals() {
+            const loading = document.getElementById('loadingWithdrawals');
+            loading.style.display = 'block';
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/finance/experts/withdrawals`);
+                if (response.ok) {
+                    const data = await response.json();
+                    withdrawalsData = data.withdrawals || [];
+                    withdrawalsData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                    withdrawalsTotalPages = Math.ceil(withdrawalsData.length / perPage);
+                    withdrawalsPage = 1;
+                    displayWithdrawalsPage();
+                } else { document.getElementById('withdrawalsList').innerHTML = '<div class="alert alert-danger">Ошибка загрузки запросов</div>'; }
+            } catch (error) { document.getElementById('withdrawalsList').innerHTML = '<div class="alert alert-danger">Ошибка загрузки запросов</div>'; }
+            finally { loading.style.display = 'none'; }
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-premium').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('transactionsTab').style.display = tab === 'transactions' ? 'block' : 'none';
+            document.getElementById('withdrawalsTab').style.display = tab === 'withdrawals' ? 'block' : 'none';
+            if (tab === 'transactions') loadTransactions();
+            else loadWithdrawals();
+        }
+
+        function openWithdrawalModal() {
+            const availableAmount = parseFloat(document.getElementById('availableBalance').textContent);
+            if (availableAmount < 500) { showToast(`Недостаточно средств. Минимальная сумма вывода 500 Br. Доступно: ${availableAmount.toFixed(2)} Br`, 'error'); return; }
+            document.getElementById('withdrawalAmount').value = '';
+            document.getElementById('bankName').value = '';
+            document.getElementById('accountNumber').value = '';
+            document.getElementById('accountHolder').value = '';
+            document.getElementById('withdrawalMessage').style.display = 'none';
+            new bootstrap.Modal(document.getElementById('withdrawalModal')).show();
+        }
+
+        async function submitWithdrawal() {
+            const amount = parseFloat(document.getElementById('withdrawalAmount').value);
+            const bankName = document.getElementById('bankName').value;
+            const accountNumber = document.getElementById('accountNumber').value;
+            const accountHolder = document.getElementById('accountHolder').value;
+            const availableAmount = parseFloat(document.getElementById('availableBalance').textContent);
+            const msgDiv = document.getElementById('withdrawalMessage');
+            if (!amount || amount < 500) { msgDiv.className = 'alert alert-danger'; msgDiv.textContent = 'Минимальная сумма вывода 500 Br'; msgDiv.style.display = 'block'; return; }
+            if (amount > availableAmount) { msgDiv.className = 'alert alert-danger'; msgDiv.textContent = `Недостаточно средств. Доступно: ${availableAmount.toFixed(2)} Br`; msgDiv.style.display = 'block'; return; }
+            if (!bankName || !accountNumber || !accountHolder) { msgDiv.className = 'alert alert-danger'; msgDiv.textContent = 'Заполните все поля реквизитов'; msgDiv.style.display = 'block'; return; }
+            msgDiv.className = 'alert alert-info'; msgDiv.textContent = 'Отправка запроса...'; msgDiv.style.display = 'block';
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/finance/experts/withdrawals`, {
+                    method: 'POST',
+                    body: JSON.stringify({ amount, bank_name: bankName, account_number: accountNumber, account_holder: accountHolder })
+                });
+                if (response.ok) {
+                    showToast('Запрос на вывод успешно отправлен!', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('withdrawalModal')).hide();
+                    await loadBalance();
+                    await loadWithdrawals();
+                } else {
+                    const error = await response.json();
+                    msgDiv.className = 'alert alert-danger'; msgDiv.textContent = error.message || 'Ошибка отправки запроса';
+                }
+            } catch (error) { msgDiv.className = 'alert alert-danger'; msgDiv.textContent = 'Ошибка соединения'; }
+        }
+
+        async function loadAllData() {
+            await loadBalance();
+            if (currentTab === 'transactions') await loadTransactions();
+            else await loadWithdrawals();
+            showToast('Данные обновлены', 'success');
+        }
+
+        async function loadUserInfo() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);
+                if (response.ok) {
+                    const user = await response.json();
+                    document.getElementById('expertName').textContent = user.username || 'Эксперт';
+                    localStorage.setItem('user_name', user.username || 'Эксперт');
+                }
+            } catch (error) {}
+        }
+
+        if (!getToken()) { window.location.href = '/'; }
+        else { loadUserInfo(); loadBalance(); loadTransactions(); }
+
+</script>
+<script>
+const GL3D = (function () {
+  const m4 = {
+    I() { return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]); },
+    mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k*4+j] * b[i*4+k]; o[i*4+j] = s; } return o; },
+    persp(f, a, n, r) { const t = 1 / Math.tan(f / 2); return new Float32Array([t/a,0,0,0, 0,t,0,0, 0,0,(r+n)/(n-r),-1, 0,0,2*r*n/(n-r),0]); },
+    T(x, y, z) { const m = m4.I(); m[12] = x; m[13] = y; m[14] = z; return m; },
+    rx(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+    ry(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
+    rz(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+    S(x, y, z) { return new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]); }
+  };
+  const VS_M = 'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 uMVP;uniform mat4 uMV;varying vec3 vN;varying vec3 vC;varying float vZ;void main(){vN=(uMV*vec4(n,0.)).xyz;vC=c;vec4 v=uMV*vec4(p,1.);vZ=-v.z;gl_Position=uMVP*vec4(p,1.);}';
+  const FS_M = 'precision mediump float;varying vec3 vN;varying vec3 vC;varying float vZ;uniform vec3 uL;uniform vec3 uFog;uniform vec2 uFR;uniform float uA;void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;float l=max(dot(N,normalize(uL)),0.);float rim=pow(1.-abs(N.z),2.5);vec3 col=vC*(.3+.8*l)+vec3(.5,.85,.65)*rim*.4;float f=clamp((vZ-uFR.x)/(uFR.y-uFR.x),0.,1.);col=mix(col,uFog,f*.7);gl_FragColor=vec4(col,uA);}';
+  const VS_P = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform mat4 uMVP;uniform mat4 uMV;uniform float uK;varying vec4 vC;void main(){vec4 v=uMV*vec4(p,1.);gl_Position=uMVP*vec4(p,1.);gl_PointSize=s*uK/max(-v.z,.1);vC=c;}';
+  const FS_P = 'precision mediump float;varying vec4 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.05,d);gl_FragColor=vec4(vC.rgb,vC.a*a);}';
+  const VS_L = 'attribute vec3 p;attribute vec4 c;uniform mat4 uMVP;varying vec4 vC;void main(){gl_Position=uMVP*vec4(p,1.);vC=c;}';
+  const FS_L = 'precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}';
+
+  function create(cv, o) {
+    o = Object.assign({ fov: 40, dist: 6, light: [.5, .8, .7], fog: [.024, .075, .06], fogR: [4, 9] }, o || {});
+    const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) return null;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
+    const pr = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return p; };
+    const PM = pr(VS_M, FS_M), PP = pr(VS_P, FS_P), PL = pr(VS_L, FS_L);
+    const loc = (p, n) => gl.getUniformLocation(p, n), at = (p, n) => gl.getAttribLocation(p, n);
+    const mkbuf = (arr, dyn) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr instanceof Float32Array ? arr : new Float32Array(arr), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; };
+    const upd = (b, arr) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr instanceof Float32Array ? arr : new Float32Array(arr)); };
+    const api = {
+      gl, m4,
+      mesh(g) { return { k: 'm', n: g.pos.length / 3, p: mkbuf(g.pos), nb: mkbuf(g.nor), c: mkbuf(g.col, true), col: g.col, setColor(rgb) { for (let i = 0; i < this.col.length; i += 3) { this.col[i] = rgb[0]; this.col[i+1] = rgb[1]; this.col[i+2] = rgb[2]; } upd(this.c, this.col); } }; },
+      points(pos, col, size) { return { k: 'p', n: pos.length / 3, p: mkbuf(pos), c: mkbuf(col, true), s: mkbuf(size, true), col, size, push() { upd(this.c, this.col); upd(this.s, this.size); } }; },
+      lines(pos, col) { return { k: 'l', n: pos.length / 3, p: mkbuf(pos), c: mkbuf(col), col }; },
+      render(items, cam) {
+        const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(cv.clientWidth * d)), h = Math.max(1, Math.round(cv.clientHeight * d));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        const P = m4.persp(o.fov * Math.PI / 180, w / h, .1, 60);
+        const G = m4.mul(m4.T(cam.x || 0, cam.y || 0, -(cam.dist || o.dist)), m4.mul(m4.rx(cam.rx || 0), m4.ry(cam.ry || 0)));
+        gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
+        const pass = (kind) => items.forEach(it => {
+          if (it.o.k !== kind) return;
+          const MV = m4.mul(G, it.m || m4.I()), MVP = m4.mul(P, MV), ob = it.o;
+          if (kind === 'm') {
+            gl.useProgram(PM); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniformMatrix4fv(loc(PM, 'uMVP'), false, MVP); gl.uniformMatrix4fv(loc(PM, 'uMV'), false, MV);
+            gl.uniform3fv(loc(PM, 'uL'), o.light); gl.uniform3fv(loc(PM, 'uFog'), o.fog); gl.uniform2fv(loc(PM, 'uFR'), o.fogR); gl.uniform1f(loc(PM, 'uA'), it.a === undefined ? 1 : it.a);
+            [['p', ob.p, 3], ['n', ob.nb, 3], ['c', ob.c, 3]].forEach(([n, b, s]) => { const a = at(PM, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.TRIANGLES, 0, ob.n);
+            ['p', 'n', 'c'].forEach(n => gl.disableVertexAttribArray(at(PM, n)));
+          } else if (kind === 'l') {
+            gl.useProgram(PL); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniformMatrix4fv(loc(PL, 'uMVP'), false, MVP);
+            [['p', ob.p, 3], ['c', ob.c, 4]].forEach(([n, b, s]) => { const a = at(PL, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.LINES, 0, ob.n);
+            ['p', 'c'].forEach(n => gl.disableVertexAttribArray(at(PL, n)));
+          } else {
+            gl.useProgram(PP); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.uniformMatrix4fv(loc(PP, 'uMVP'), false, MVP); gl.uniformMatrix4fv(loc(PP, 'uMV'), false, MV); gl.uniform1f(loc(PP, 'uK'), (h * .016 / (2 * Math.tan(o.fov * Math.PI / 360))) * (it.k || 1));
+            [['p', ob.p, 3], ['c', ob.c, 4], ['s', ob.s, 1]].forEach(([n, b, s]) => { const a = at(PP, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.POINTS, 0, ob.n);
+            ['p', 'c', 's'].forEach(n => gl.disableVertexAttribArray(at(PP, n)));
+          }
+        });
+        pass('m'); pass('l'); pass('p');
+      },
+      run(cb) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, host = cv.parentElement, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+        let vis = true; const t0 = performance.now();
+        addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); ptr.x = Math.max(-.7, Math.min(.7, (e.clientX - r.left) / r.width - .5)); ptr.y = Math.max(-.7, Math.min(.7, (e.clientY - r.top) / r.height - .5)); }, { passive: true });
+        new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
+        const frame = (t) => { ptr.sx += (ptr.x - ptr.sx) * .06; ptr.sy += (ptr.y - ptr.sy) * .06; cb(t, ptr, reduce); };
+        if (reduce) { new ResizeObserver(() => frame(1.4)).observe(host); frame(1.4); return; }
+        (function loop(now) { if (vis && !document.hidden) frame((now - t0) / 1000); requestAnimationFrame(loop); })(performance.now());
+      }
+    };
+    return api;
+  }
+
+  const G = {
+    fib(n, r) { const a = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), t = i * 2.399963; a.push([Math.cos(t) * rr * r, y * r, Math.sin(t) * rr * r]); } return a; },
+    merge(parts) { const o = { pos: [], nor: [], col: [] }; parts.forEach(p => { for (let i = 0; i < p.pos.length; i++) { o.pos.push(p.pos[i]); o.nor.push(p.nor[i]); o.col.push(p.col[i]); } }); return o; },
+    sphere(r, sg, rg, col, cx, cy, cz, bump) {
+      const o = { pos: [], nor: [], col: [] }; cx = cx || 0; cy = cy || 0; cz = cz || 0;
+      const pt = (i, j) => { const th = i / sg * Math.PI * 2, ph = j / rg * Math.PI, nx = Math.sin(ph) * Math.cos(th), ny = Math.cos(ph), nz = Math.sin(ph) * Math.sin(th), k = r * (1 + (bump ? bump(nx, ny, nz) : 0)); return [nx * k + cx, ny * k + cy, nz * k + cz, nx, ny, nz]; };
+      for (let i = 0; i < sg; i++) for (let j = 0; j < rg; j++) { [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j), pt(i + 1, j + 1), pt(i, j + 1)].forEach(v => { o.pos.push(v[0], v[1], v[2]); o.nor.push(v[3], v[4], v[5]); o.col.push(col[0], col[1], col[2]); }); }
+      return o;
+    },
+    tube(a, b, r1, r2, seg, col) {
+      const o = { pos: [], nor: [], col: [] }, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1, f = d.map(x => x / L);
+      let u = Math.abs(f[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+      let s = [f[1] * u[2] - f[2] * u[1], f[2] * u[0] - f[0] * u[2], f[0] * u[1] - f[1] * u[0]]; const sl = Math.hypot(...s); s = s.map(x => x / sl);
+      const v = [f[1] * s[2] - f[2] * s[1], f[2] * s[0] - f[0] * s[2], f[0] * s[1] - f[1] * s[0]];
+      const rad = (t) => [s[0] * Math.cos(t) + v[0] * Math.sin(t), s[1] * Math.cos(t) + v[1] * Math.sin(t), s[2] * Math.cos(t) + v[2] * Math.sin(t)];
+      const P = (t, e) => { const q = rad(t), r = e ? r2 : r1, base = e ? b : a; return [base[0] + q[0] * r, base[1] + q[1] * r, base[2] + q[2] * r, q[0], q[1], q[2]]; };
+      for (let i = 0; i < seg; i++) { const t0 = i / seg * Math.PI * 2, t1 = (i + 1) / seg * Math.PI * 2; [P(t0, 0), P(t1, 0), P(t1, 1), P(t0, 0), P(t1, 1), P(t0, 1)].forEach(q => { o.pos.push(q[0], q[1], q[2]); o.nor.push(q[3], q[4], q[5]); o.col.push(col[0], col[1], col[2]); }); }
+      return o;
+    },
+    star(R, r, depth, col, n) {
+      n = n || 5; const o = { pos: [], nor: [], col: [] }, pts = [];
+      for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, k = i % 2 ? r : R; pts.push([Math.cos(a) * k, Math.sin(a) * k]); }
+      const add = (p, nn) => { o.pos.push(p[0], p[1], p[2]); o.nor.push(nn[0], nn[1], nn[2]); o.col.push(col[0], col[1], col[2]); }, h = depth / 2;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        add([0, 0, h], [0, 0, 1]); add([a[0], a[1], h], [0, 0, 1]); add([b[0], b[1], h], [0, 0, 1]);
+        add([0, 0, -h], [0, 0, -1]); add([b[0], b[1], -h], [0, 0, -1]); add([a[0], a[1], -h], [0, 0, -1]);
+        const ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey), nn = [ey / l, -ex / l, 0];
+        add([a[0], a[1], h], nn); add([a[0], a[1], -h], nn); add([b[0], b[1], -h], nn);
+        add([a[0], a[1], h], nn); add([b[0], b[1], -h], nn); add([b[0], b[1], h], nn);
+      }
+      return o;
+    },
+    ln(pairs, rgba) { const pos = [], col = []; pairs.forEach(p => { pos.push(...p[0], ...p[1]); col.push(...rgba, ...rgba); }); return { pos, col }; }
+  };
+  return { create, m4, G };
+})();
+
+const SAGE = [.62, .77, .67], MINT = [.81, .91, .84];
+function sceneTerrain(cv, getMonthly) {
+  const g = GL3D.create(cv, { fov: 36, dist: 8.6, fogR: [6, 11] }); if (!g) return false;
+  const GX = 72, GZ = 26, W = 5.2, D = 2.6; let sig = '', mesh = null, wire = null, tops = null;
+  function build(vals) {
+    const mx = Math.max(...vals, 0), n = vals.length;
+    const H = (u, v) => { const x = u * (n - 1), i = Math.min(n - 2, Math.floor(x)), f = x - i, s = (1 - Math.cos(f * Math.PI)) / 2, val = mx > 0 ? (vals[i] * (1 - s) + vals[i + 1] * s) / mx : 0; return (mx > 0 ? val * 1.45 : .06) * (.3 + .7 * Math.exp(-v * v * 1.7)) + .035 * Math.sin(u * 26 + v * 3) * (mx > 0 ? .5 : 1); };
+    const P = (a, b) => { const u = a / GX, v = b / GZ * 2 - 1; return [(u - .5) * W, H(u, v), v * D / 2]; };
+    const pos = [], nor = [], col = [], pairs = [];
+    const col3 = (y) => { const k = Math.min(1, y / 1.5); return [.1 + k * .76, .28 + k * .68, .22 + k * .66]; };
+    const push = (p) => { const e = .02, u = (p[0] / W) + .5, v = p[2] / (D / 2); const hx = (H(Math.min(1, u + e), v) - H(Math.max(0, u - e), v)) / (2 * e * W), hz = (H(u, Math.min(1, v + e)) - H(u, Math.max(-1, v - e))) / (2 * e * D / 2); const L = Math.hypot(hx, 1, hz); pos.push(...p); nor.push(-hx / L, 1 / L, -hz / L); col.push(...col3(p[1])); };
+    for (let a = 0; a < GX; a++) for (let b = 0; b < GZ; b++) { [P(a, b), P(a + 1, b), P(a + 1, b + 1), P(a, b), P(a + 1, b + 1), P(a, b + 1)].forEach(push); if (a % 3 === 0 && b < GZ) pairs.push([P(a, b), P(a, b + 1)]); if (b % 3 === 0 && a < GX) pairs.push([P(a, b), P(a + 1, b)]); }
+    const lift = pairs.map(([p, q]) => [[p[0], p[1] + .006, p[2]], [q[0], q[1] + .006, q[2]]]), w = GL3D.G.ln(lift, [.82, .94, .86, .26]);
+    mesh = g.mesh({ pos, nor, col }); wire = g.lines(w.pos, w.col);
+    const tp = [], tc = [], ts = []; vals.forEach((v, i) => { const u = i / (n - 1), y = (mx > 0 ? v / mx * 1.45 : .06) + .04; if (v > 0) { tp.push((u - .5) * W, y, 0); tc.push(.9, 1, .93, .95); ts.push(9); } });
+    tops = g.points(tp.length ? tp : [0, -9, 0], tc.length ? tc : [0, 0, 0, 0], ts.length ? ts : [1]);
+  }
+  g.run((t, p) => {
+    const vals = getMonthly(), s = vals.join(','); if (s !== sig || !mesh) { sig = s; build(vals); }
+    const m = GL3D.m4.T(0, -.55, 0);
+    g.render([{ o: mesh, m }, { o: wire, m }, { o: tops, m }], { rx: .56 + p.sy * .3, ry: -.5 + p.sx * .8 + Math.sin(t * .3) * .12, dist: 8.6 });
+  });
+  return true;
+}
+
+function monthlyEarnings(){const now=new Date(),out=[];let data=[];try{data=transactionsData||[]}catch(e){}
+for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+out.push(data.filter(t=>{const x=new Date(t.created_at);return x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()&&t.status!=='rejected'&&t.status!=='failed'}).reduce((s,t)=>s+(+t.amount||0),0));}
+return out;}
+(function(){const cv=document.getElementById('gl');if(!sceneTerrain(cv,monthlyEarnings)){cv.parentElement.classList.add('nogl');}})();
+</script>
+<script src="/static/common.js"></script>
+</body>
+</html>

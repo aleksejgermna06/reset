@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Постановка диагноза - Detective for Plants</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/offline-sync.css">
+<link rel="stylesheet" href="/static/css/recommendations.css">
+<style>
+:root{--ink:#06130f;--ink2:#0c231c;--mint:#cfe8d6;--sage:#9dc3ab;--deep:#2f6b4f;--bone:#f4f1ea;--tx:#14231d;--mu:#667269;--hair:rgba(207,232,214,.2);--line:rgba(20,35,29,.14);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--tx);font:300 1.02rem/1.7 'Onest',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:20px 0;color:#fff;transition:.4s}
+.nav.s{background:rgba(6,19,15,.8);backdrop-filter:blur(18px) saturate(1.4);padding:11px 0;box-shadow:0 1px 0 var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font:500 1.5rem var(--serif);letter-spacing:.01em;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand i{color:var(--sage);font-size:1rem}
+.tag{font:400 .68rem 'Onest',sans-serif;letter-spacing:.14em;padding:3px 10px;border-radius:99px;border:1px solid rgba(207,232,214,.4);color:var(--mint)}
+.menu{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.menu a.l{opacity:.74;font-size:.9rem;font-weight:400;transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap;display:inline-flex;align-items:center}
+.menu a.l:hover{opacity:1}
+.menu a.l>i:first-child{margin-right:7px;color:var(--sage);opacity:.85}
+.menu a.l.act{opacity:1;border-color:var(--sage)}
+.menu .rt{display:inline-flex;gap:5px;align-items:center;margin-right:10px;padding:2px 10px;border-radius:99px;border:1px solid var(--hair);font-size:.8rem}
+.menu .rt i{color:var(--mint);margin:0!important}
+.menu .dropdown-toggle{color:#fff}
+.menu .dropdown-menu{border:1px solid var(--hair);border-radius:14px;background:var(--ink2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:8px;margin-top:14px;color:#dfeee4}
+.menu .dropdown-item{border-radius:8px;padding:9px 14px;color:#dfeee4;font-size:.92rem}
+.menu .dropdown-item:hover{background:rgba(207,232,214,.1);color:#fff}
+.menu .dropdown-divider{border-color:var(--hair)}
+.menu .dropdown-header{color:#fff;font-family:var(--serif);font-size:1.2rem}
+.menu .badge{font-size:.62rem}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+
+.ph{background:radial-gradient(760px 520px at 80% 40%,rgba(74,166,117,.26),transparent 70%),var(--ink);color:#fff;padding:128px 0 150px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .pg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
+.ph h1{font-size:clamp(2.8rem,5.6vw,4.9rem);font-weight:400;letter-spacing:-.025em;margin-bottom:18px}
+.ph h1 em{font-style:italic;color:var(--sage)}
+.ph p.sub{color:#b3c9bc;max-width:27em;margin:0 0 26px;font-size:1.08rem}
+.crumb{display:flex;gap:10px;align-items:center;font-size:.84rem;color:#8fa99b;margin-bottom:20px;flex-wrap:wrap}
+.crumb a:hover{color:var(--mint)}
+.crumb i{font-size:.6rem;opacity:.6}
+.crumb b{font-weight:400;color:#dfeee4}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:400px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.8rem;color:#8fa99b;white-space:nowrap;padding:4px 14px;border:1px solid var(--hair);border-radius:99px;background:rgba(6,19,15,.5)}
+.stage .cap b{color:var(--mint);font-weight:500}
+
+.main-content{margin-top:-84px;position:relative;z-index:3;padding-bottom:110px}
+.main-content>.container{max-width:1200px}
+
+.btn{border-radius:999px;font-weight:500;font-size:.93rem;padding:11px 26px;transition:.3s cubic-bezier(.2,.7,.2,1)}
+.btn-sm{padding:7px 18px;font-size:.84rem}
+.btn-lg{padding:14px 34px}
+.btn-premium,.btn-success,.btn-primary{background:var(--ink)!important;border:1px solid var(--ink)!important;color:#fff!important}
+.btn-premium:hover,.btn-success:hover,.btn-primary:hover{background:var(--deep)!important;border-color:var(--deep)!important;transform:translateY(-2px);color:#fff!important}
+.btn-premium:disabled{opacity:.5;transform:none}
+.btn-outline-premium,.btn-outline-success,.btn-outline-primary,.btn-outline-secondary{background:none!important;border:1px solid rgba(20,35,29,.3)!important;color:var(--tx)!important}
+.btn-outline-premium:hover,.btn-outline-success:hover,.btn-outline-primary:hover,.btn-outline-secondary:hover{border-color:var(--tx)!important;background:none!important;color:var(--tx)!important}
+.btn-outline-danger{background:none!important;border:1px solid rgba(140,43,29,.4)!important;color:#8c2b1d!important}
+.btn-outline-danger:hover{background:#8c2b1d!important;color:#fff!important}
+.btn-danger{background:#8c2b1d!important;border-color:#8c2b1d!important}
+.btn-light{background:var(--bone)!important;color:var(--ink)!important;border:0!important}
+.btn-warning{background:#ece6d4!important;color:#5f4d1f!important;border:0!important}
+.btn-info{background:var(--mint)!important;color:var(--ink)!important;border:0!important}
+.btn-respond-premium,.btn-video-premium{background:var(--ink)!important;color:var(--mint)!important;border:1px solid var(--deep)!important}
+.btn-respond-premium:hover,.btn-video-premium:hover{background:var(--deep)!important;color:#fff!important}
+.btn-save{background:var(--ink);border:1px solid var(--ink);color:#fff;padding:11px 26px;border-radius:999px;cursor:pointer}
+.btn-cancel{background:none;border:1px solid rgba(20,35,29,.3);color:var(--tx);padding:11px 26px;border-radius:999px;cursor:pointer}
+.ph .btn-outline-premium{border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+.ph .btn-outline-premium:hover{border-color:#fff!important;color:#fff!important}
+.ph .btn-light{background:var(--bone)!important}
+
+.card-premium,.stat-card-premium,.reviews-card{background:#fbf9f4;border:1px solid var(--line);border-radius:26px}
+.card-premium{padding:30px;margin-bottom:24px}
+.card-title-premium{font:500 1.7rem var(--serif);margin-bottom:20px;display:flex;align-items:center;gap:10px;line-height:1.1}
+.card-title-premium i{color:var(--deep);font-size:1rem}
+.card-header-premium{padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.card-header-premium h5{font:500 1.6rem var(--serif);margin:0}
+.card-header-premium h5 i{color:var(--deep)}
+.stat-card-premium{padding:26px;text-align:center;height:100%}
+.stat-icon-premium{width:44px;height:44px;border-radius:50%;background:var(--ink)!important;color:var(--mint);display:grid;place-items:center;margin:0 auto 14px;font-size:.95rem}
+.stat-number-premium{font:500 2.8rem/1 var(--serif)}
+.stat-label{color:var(--mu);font-size:.9rem}
+.stat-card-premium .d-flex .stat-icon-premium{margin:0}
+.stat-card-premium h6{font:500 1.4rem var(--serif)}
+.hero-section,.hero-premium{display:none}
+.empty-state-premium{text-align:center;padding:60px 20px;color:var(--mu)}
+.empty-state-premium i{color:var(--deep);opacity:.7}
+.text-muted{color:var(--mu)!important}
+.text-secondary{color:#3b4a43!important}
+.text-success{color:var(--deep)!important}
+.text-warning{color:#6d5522!important}
+.text-primary{color:var(--deep)!important}
+.text-danger{color:#8c2b1d!important}
+.border-bottom,.border-top{border-color:var(--line)!important}
+hr{border-color:var(--line);opacity:1}
+
+.tabs-premium,.nav-tabs-premium{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;list-style:none;padding:0;scrollbar-width:none}
+.tab-premium,.nav-tabs-premium .nav-link{padding:16px 20px;cursor:pointer;color:var(--mu);position:relative;white-space:nowrap;border:0;background:none;font-weight:400;border-radius:0}
+.tab-premium i,.nav-tabs-premium .nav-link i{color:var(--deep);margin-right:6px}
+.tab-premium:hover,.nav-tabs-premium .nav-link:hover{color:var(--tx)}
+.tab-premium.active,.nav-tabs-premium .nav-link.active{color:var(--tx);font-weight:500;background:none}
+.tab-premium.active::after,.nav-tabs-premium .nav-link.active::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--deep)}
+.tab-premium .badge,.nav-tabs-premium .badge{background:rgba(20,35,29,.08)!important;color:var(--tx)!important;font-weight:500}
+.filter-bar-premium{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.pagination-premium{display:flex;justify-content:center;gap:8px;list-style:none;padding:0}
+.page-link-premium{display:grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border-radius:50%;border:1px solid rgba(20,35,29,.18);font:500 1.1rem var(--serif);color:var(--tx);transition:.25s;cursor:pointer;background:none}
+.page-link-premium:hover{border-color:var(--deep);color:var(--deep)}
+.page-item-premium.active .page-link-premium{background:var(--ink);border-color:var(--ink);color:var(--mint)}
+.page-item-premium.disabled{opacity:.35;pointer-events:none}
+
+.request-card-premium,.transaction-card-premium,.withdrawal-card-premium,.review-card-premium{background:#fbf9f4;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-bottom:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;animation:rise .5s both}
+.request-card-premium:hover,.transaction-card-premium:hover,.withdrawal-card-premium:hover{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 30px 44px -30px rgba(20,35,29,.4)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.request-card-premium{cursor:pointer}
+.request-image-premium{width:84px;height:84px;border-radius:18px;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:1.5rem;flex:none;overflow:hidden}
+.request-image-premium img{width:100%;height:100%;object-fit:cover}
+.request-card-premium .fw-bold,.transaction-card-premium h6,.withdrawal-card-premium h6{font:500 1.45rem/1.1 var(--serif)}
+.transaction-card-premium h6 i,.withdrawal-card-premium h6 i{color:var(--deep);font-size:.9rem}
+.transaction-card-premium .h5,.withdrawal-card-premium .h5{font:500 1.7rem var(--serif)!important;color:var(--tx)!important;margin-bottom:4px}
+.plant-badge-premium{display:inline-block;padding:1px 12px;border-radius:99px;background:#e8efe6;color:var(--deep);font-size:.78rem}
+.chat-icon{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--deep);cursor:pointer;transition:.25s}
+.chat-icon:hover{border-color:var(--deep)}
+.badge-notification{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.65rem;display:grid;place-items:center;padding:0 5px}
+.review-card-premium{padding:22px 0;border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;margin:0}
+.review-card-premium:last-child{border-bottom:0}
+
+.status-badge-premium{display:inline-block;white-space:nowrap;font-size:.76rem;font-weight:500;padding:5px 14px;border-radius:99px;border:1px solid transparent}
+.status-new-premium,.status-available-premium{background:#dcebe1;color:#1d5a3f}
+.status-in-progress-premium,.status-progress-premium,.status-processing-premium,.status-expert-premium{background:#e4ebe6;color:#2f6b4f;border-color:rgba(47,107,79,.25)}
+.status-completed-premium,.status-success-premium,.status-paid-premium,.status-diagnosed-premium{background:var(--ink);color:var(--mint)}
+.status-pending-premium,.status-waiting-premium{background:none;border:1px dashed rgba(20,35,29,.4);color:#4d5a53}
+.status-declined-premium,.status-rejected-premium{background:#f4dcd8;color:#8c2b1d}
+.status-closed-premium{background:#e7e5dc;color:#6b6f68}
+
+.form-label{font-weight:500;font-size:.88rem;margin-bottom:8px}
+.form-control,.form-select,.form-control-premium,.filter-select-premium{width:100%;border:1px solid var(--line);border-radius:14px;background-color:#fff;padding:12px 18px;font:300 1rem 'Onest',sans-serif;color:var(--tx);transition:border-color .25s,box-shadow .25s}
+.filter-select-premium{width:auto;min-width:180px}
+.form-control:focus,.form-select:focus,.form-control-premium:focus,.filter-select-premium:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14);background:#fff}
+textarea.form-control,textarea.form-control-premium{line-height:1.6}
+.form-text{color:var(--mu)}
+.form-check-input:checked{background-color:var(--deep);border-color:var(--deep)}
+
+.alert{border:0;border-radius:14px}
+.alert-premium{padding:14px 20px;border-radius:14px;font-weight:400}
+.alert-success-premium,.alert-success{background:#dcebe1;color:#1d5a3f}
+.alert-info-premium,.alert-info{background:#ebe7dc;color:#44514a}
+.alert-warning-premium,.alert-warning{background:#f3ead2;color:#6d5522}
+.alert-danger-premium,.alert-danger{background:#f4dcd8;color:#8c2b1d}
+.toast,.toast-premium{border-radius:16px!important;border:1px solid var(--hair)!important;background:var(--ink)!important;color:#fff!important}
+.toast.bg-success{border-left:3px solid #5ee6a0!important}.toast.bg-danger{border-left:3px solid #f0a9a0!important}
+.spinner-border.text-success,.spinner-border.text-primary{color:var(--deep)!important}
+.badge.bg-success,.badge.bg-primary{background:var(--ink)!important;color:var(--mint)!important}
+.badge.bg-danger{background:#a8321f!important}
+.badge.bg-warning{background:#ece6d4!important;color:#5f4d1f!important}
+.badge.bg-white{background:rgba(20,35,29,.08)!important;color:var(--tx)!important}
+.bg-success.bg-opacity-10{background:rgba(47,107,79,.1)!important}
+
+.modal-content{border:1px solid var(--hair);border-radius:24px;background:#fbf9f4;overflow:hidden}
+.modal-header{border-bottom:1px solid var(--line);padding:20px 28px}
+.modal-title{font:500 1.6rem var(--serif)}
+.modal-title i{color:var(--deep)}
+.modal-body{padding:28px}
+.modal-footer{border-top:1px solid var(--line);padding:16px 28px}
+.modal-backdrop.show{opacity:.7;background:var(--ink)}
+
+.photo-grid,.photo-gallery-premium{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.photo-item-premium{position:relative;border-radius:16px;overflow:hidden;background:#ebe7dc;border:1px solid var(--line);cursor:pointer}
+.photo-item-premium img{display:block;width:100%;height:130px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo-item-premium:hover img{transform:scale(1.06)}
+.condition-tag-premium{display:inline-flex;gap:6px;align-items:center;padding:5px 14px;border-radius:99px;background:#efeadf;border:1px solid var(--line);font-size:.82rem;margin:0 6px 6px 0}
+.condition-tag-premium i{color:var(--deep)}
+.ml-card-premium{background:#f0ede4;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.ml-badge,.disease-badge{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--ink);color:var(--mint);font-size:.76rem;font-weight:500}
+.diagnosis-card-premium{background:#f0ede4;border:1px solid var(--line);border-left:3px solid var(--deep);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.progress-premium{height:8px;border-radius:8px;background:#e4e9e1;overflow:hidden}
+.progress-bar-premium{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--deep),var(--sage))}
+.progress-bar{background:var(--deep)}
+
+.rating-circle-premium{width:190px;height:190px;border-radius:50%;margin:0 auto 22px;display:grid;place-content:center;text-align:center;background:var(--ink);color:#fff;border:1px solid var(--hair);box-shadow:0 30px 40px -26px rgba(6,19,15,.7)}
+.rating-number-premium{font:500 3.8rem/1 var(--serif)}
+.rating-stars-premium{color:var(--mint);letter-spacing:3px;font-size:1rem}
+.rt-bal{background:#f0ede4!important;border:1px solid var(--line)}
+
+.chat-container{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fbf9f4}
+.chat-messages{height:440px;overflow-y:auto;padding:22px;background:var(--bone);display:flex;flex-direction:column;gap:6px}
+.chat-messages>.text-center{margin:auto}
+.message{display:flex;animation:rise .35s both}
+.message-own{justify-content:flex-end}
+.message-bubble{position:relative;max-width:min(78%,520px);padding:10px 15px 7px;border-radius:18px;font-size:.94rem;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.message-other .message-bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px}
+.message-own .message-bubble{background:var(--ink);color:#f1f7f3;border-radius:18px 18px 4px 18px}
+.message-time{font-size:.7rem;margin-top:4px;opacity:.6;text-align:right}
+.read-icon{font-size:.68rem;margin-left:4px}
+.message-own .read-icon.text-primary{color:var(--sage)!important}
+.message-own .read-icon.text-muted{color:rgba(255,255,255,.55)!important}
+.message-edited,.message-deleted{font-size:.7rem;opacity:.6}
+.message-reactions{display:flex;gap:6px;flex-wrap:wrap}
+.message-reactions:empty{display:none}
+.reaction{font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:#f4f1ea;color:var(--tx);cursor:pointer;margin-top:6px}
+.message-own .reaction{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.reaction-active{border-color:var(--sage)!important;background:rgba(157,195,171,.28)!important}
+.message-actions{position:absolute;top:-15px;right:10px;display:none;gap:2px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 6px;box-shadow:0 12px 24px -12px rgba(6,19,15,.35)}
+.message-bubble:hover .message-actions{display:flex}
+.message-actions button{border:0;background:none;color:var(--mu);width:26px;height:26px;border-radius:50%;font-size:.72rem;cursor:pointer}
+.message-date-divider{display:flex;justify-content:center;margin:14px 0 6px}
+.message-date-divider span{font-size:.76rem;color:var(--mu);padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:#fbf9f4}
+.typing-indicator{padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.82rem;color:var(--mu)}
+.chat-input{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#fbf9f4;border-top:1px solid var(--line)}
+.input-wrapper{position:relative;flex:1}
+.input-wrapper input{width:100%;padding:12px 52px 12px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:300 1rem 'Onest',sans-serif}
+.input-wrapper input:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+.emoji-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mu);border-radius:50%;cursor:pointer}
+.chat-input>button{padding:11px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 .92rem 'Onest',sans-serif;cursor:pointer;transition:.3s}
+.chat-input>button:hover{background:var(--deep)}
+.reactions-picker,.emoji-panel{background:#fff!important;border:1px solid var(--line);box-shadow:0 30px 50px -20px rgba(6,19,15,.35)!important}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.edit-modal{position:fixed;inset:0;background:rgba(6,19,15,.7);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:3000}
+.edit-modal-content{width:min(520px,calc(100% - 32px));background:#fbf9f4;border-radius:24px;overflow:hidden;border:1px solid var(--hair)}
+.edit-modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.edit-modal-header h5{font-size:1.6rem}
+.edit-modal-close{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--mu);cursor:pointer}
+.edit-modal-body{padding:24px 26px}
+.edit-modal-body textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font:300 1rem 'Onest',sans-serif}
+.edit-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px;border-top:1px solid var(--line)}
+.chat-error-toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:4000;padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;border:1px solid var(--hair)}
+
+.notification-item{padding:12px 16px;border-bottom:1px solid var(--hair);color:#dfeee4;font-size:.9rem;position:relative}
+.notification-item.unread{background:rgba(207,232,214,.08)}
+.notification-close{background:none;border:0;color:#8fa99b;position:absolute;top:8px;right:10px;cursor:pointer}
+
+@media(max-width:1100px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(6,19,15,.97);backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;padding:22px 24px;gap:16px}
+  .menu.open{display:flex}
+  .menu .dropdown-menu{position:static!important;transform:none!important;margin-top:8px}
+}
+@media(max-width:900px){
+  .ph{padding:112px 0 120px}
+  .ph .pg{grid-template-columns:1fr;gap:8px}
+  .stage{height:300px}
+  .card-premium{padding:22px}
+  .request-card-premium,.transaction-card-premium,.withdrawal-card-premium{padding:18px}
+  .request-image-premium{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="brand" href="/expert/dashboard"><i class="fas fa-leaf"></i>Detective for Plants<span class="tag">ЭКСПЕРТ</span></a>
+<button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+<ul class="menu" id="menu">
+<li><a class="l" href="/expert/dashboard"><i class="fas fa-tachometer-alt"></i>Дашборд</a></li>
+<li><a class="l act" href="/expert/requests"><i class="fas fa-clipboard-list"></i>Заявки</a></li>
+<li><a class="l" href="/expert/finance"><i class="fas fa-chart-line"></i>Финансы</a></li>
+<li class="dropdown"><a class="l dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"><span class="rt"><i class="fas fa-star"></i><span id="expertRating">0.0</span></span><i class="fas fa-user-md"></i><span id="expertName">Загрузка...</span></a>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Мой профиль</a></li>
+<li><a class="dropdown-item" href="/expert/stats"><i class="fas fa-chart-line me-2"></i>Моя статистика</a></li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Выйти</a></li>
+</ul></li>
+</ul></div></nav>
+<header class="ph"><div class="wrap pg">
+<div><div class="crumb"><a href="/expert/dashboard">Главная</a><i class="fas fa-chevron-right"></i><a href="/expert/requests">Заявки</a><i class="fas fa-chevron-right"></i><b>Постановка диагноза</b></div>
+<h1>Постановка <em>диагноза</em></h1>
+<p class="sub">Заявка #<span id="requestId">0</span> — <span id="clientName">Загрузка...</span></p>
+<div class="hbtns"><a href="/expert/requests" class="btn btn-outline-premium"><i class="fas fa-arrow-left me-2"></i>Назад к заявкам</a></div>
+</div>
+<div class="stage" aria-hidden="true"><canvas id="gl"></canvas><div class="cap">Заполнено полей: <b id="hxc">0</b> из 5</div></div>
+</div></header>
+<div class="main-content">
+        <div class="container">
+
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="card-premium">
+                        <div class="card-title-premium">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Информация о заявке</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="fw-semibold text-muted mb-2">Описание проблемы:</div>
+                            <p id="description" class="text-secondary" style="line-height: 1.6;">—</p>
+                        </div>
+                        <div>
+                            <div class="fw-semibold text-muted mb-2">Условия содержания:</div>
+                            <div id="careConditions" class="mt-1"></div>
+                        </div>
+                    </div>
+
+                    <div id="mlAnalysisCard" style="display: none;">
+                        <div class="card-premium">
+                            <div class="card-title-premium">
+                                <i class="fas fa-microchip"></i>
+                                <span>Предварительный ML-анализ</span>
+                            </div>
+                            <div id="mlAnalysisContent"></div>
+                            <div class="alert alert-info-premium mt-3 small">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Это предварительный анализ нейросети. Используйте его как подсказку.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-premium">
+                        <div class="card-title-premium">
+                            <i class="fas fa-camera"></i>
+                            <span>Фотографии растения</span>
+                        </div>
+                        <div id="photosContainer" class="photo-grid">
+                            <div class="text-center py-4">Загрузка фото...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div id="recommendationsWidget" class="mb-3"></div>
+                    <div class="card-premium">
+                        <div class="card-title-premium d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <span><i class="fas fa-file-medical"></i> Диагноз и лечение</span>
+                            <span id="offlineSyncBadge" class="offline-sync-badge offline-sync-badge--online" title="CRDT-синхронизация">
+                                <i class="fas fa-cloud"></i><span id="offlineSyncText">Онлайн</span>
+                            </span>
+                        </div>
+
+                        <div class="alert alert-info-premium mb-4">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            <strong>Совет эксперта:</strong> Чем подробнее ваш диагноз, тем выше шанс помочь растению.
+                        </div>
+                        <div class="alert alert-info-premium mb-4">
+                            <i class="fas fa-brain me-2"></i>
+                            Если итоговый диагноз отличается от варианта AI, корректировка будет сохранена как подтверждённый обучающий пример.
+                        </div>
+
+                        <form id="diagnosisForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Диагноз / Название болезни <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control-premium w-100" id="diagnosisText" placeholder="Например: Мучнистая роса, Корневая гниль...">
+                                <div id="aiDiagnosisHints" class="mt-2 small text-muted"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Описание диагноза <span class="text-danger">*</span></label>
+                                <textarea class="form-control-premium w-100" id="diagnosisDescription" rows="4" placeholder="Опишите, что именно происходит с растением, какие симптомы..."></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">План лечения</label>
+                                <textarea class="form-control-premium w-100" id="treatmentPlan" rows="4" placeholder="Опишите пошаговый план лечения..."></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Рекомендации</label>
+                                <textarea class="form-control-premium w-100" id="recommendations" rows="3" placeholder="Дополнительные рекомендации по уходу, профилактике..."></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Профилактика</label>
+                                <textarea class="form-control-premium w-100" id="prevention" rows="3" placeholder="Как предотвратить повторное появление болезни..."></textarea>
+                            </div>
+
+                            <div class="d-flex gap-3">
+                                <button type="button" class="btn btn-premium flex-grow-1" onclick="submitDiagnosis()">
+                                    <i class="fas fa-save me-2"></i>Сохранить диагноз
+                                </button>
+                                <a href="/expert/requests" class="btn btn-outline-premium">
+                                    <i class="fas fa-times me-2"></i>Отмена
+                                </a>
+                            </div>
+                        </form>
+
+                        <div id="message" class="alert-premium mt-4" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const navEl = document.getElementById('nav'), menuEl = document.getElementById('menu');
+addEventListener('scroll', () => navEl.classList.toggle('s', scrollY > 40), { passive: true });
+document.getElementById('burger').addEventListener('click', () => menuEl.classList.toggle('open'));
+</script>
+<script src="/static/js/offline-sync/crdt-lww-map.js"></script>
+<script src="/static/js/offline-sync/offline-store.js"></script>
+<script src="/static/js/offline-sync/sync-client.js"></script>
+<script src="/static/js/recommendations-widget.js"></script>
+<script>
+
+
+        const API_BASE = '/api/v1';
+        let refreshTimer = null;
+        let requestId = null;
+        let diagnosisCrdt = null;
+
+        const urlParts = window.location.pathname.split('/');
+        requestId = urlParts[urlParts.length - 2];
+
+        function getToken() { return localStorage.getItem('access_token'); }
+        function getRefreshToken() { return localStorage.getItem('refresh_token'); }
+
+        function logout() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            localStorage.clear();
+            window.location.href = '/';
+        }
+
+        async function refreshToken() {
+            const refreshToken = getRefreshToken();
+            if (!refreshToken) return false;
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${refreshToken}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access_token);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    return true;
+                } else { logout(); return false; }
+            } catch (error) { return false; }
+        }
+
+        async function fetchWithAuth(url, options = {}) {
+            let token = getToken();
+            let response = await fetch(url, {
+                ...options,
+                headers: { ...options.headers, 'Authorization': `Bearer ${token}` }
+            });
+            if (response.status === 401) {
+                const refreshed = await refreshToken();
+                if (refreshed) {
+                    const newToken = getToken();
+                    response = await fetch(url, {
+                        ...options,
+                        headers: { ...options.headers, 'Authorization': `Bearer ${newToken}` }
+                    });
+                }
+            }
+            return response;
+        }
+
+        function startRefreshTimer() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(async () => { if (getToken()) await refreshToken(); }, 14 * 60 * 1000);
+        }
+
+        async function loadExpertData() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/profiles/me`);
+                if (response.ok) {
+                    const expert = await response.json();
+                    document.getElementById('expertName').textContent = expert.username || 'Эксперт';
+                    return expert;
+                }
+            } catch (error) {}
+            return null;
+        }
+
+        async function loadExpertRating() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/experts/requests/stats`);
+                if (response.ok) {
+                    const stats = await response.json();
+                    const rating = stats.avg_rating || 0;
+                    document.getElementById('expertRating').textContent = rating.toFixed(1);
+                    return stats;
+                }
+            } catch (error) {}
+            return null;
+        }
+
+        async function loadRequestData() {
+            try {
+                const requestResponse = await fetchWithAuth(`${API_BASE}/user/requests/${requestId}`);
+                if (!requestResponse.ok) {
+                    showMessage('Ошибка загрузки заявки', 'danger');
+                    return;
+                }
+                const requestData = await requestResponse.json();
+
+                const photosResponse = await fetchWithAuth(`${API_BASE}/user/requests/${requestId}/photos`);
+                let photosData = [];
+                if (photosResponse.ok) {
+                    const photosResult = await photosResponse.json();
+                    photosData = photosResult.photos || [];
+                }
+
+                const fullData = {
+                    ...requestData,
+                    photos: photosData
+                };
+
+                console.log('Full request data with photos:', fullData);
+                console.log('Photos with ML:', photosData);
+
+                renderRequestInfo(fullData);
+                renderPhotos(photosData);
+
+            } catch (error) {
+                console.error('Error loading request:', error);
+                showMessage('Ошибка подключения к серверу', 'danger');
+            }
+        }
+
+        function renderPhotos(photos) {
+            const container = document.getElementById('photosContainer');
+            const placeholderImage = '/static/placeholder.png';
+
+            if (!photos || photos.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted">Нет фотографий</div>';
+                return;
+            }
+
+            container.innerHTML = photos.map(photo => {
+                let photoUrl = photo.url || photo.public_url || photo.original_url || photo.s3_url || placeholderImage;
+                if (photoUrl && photoUrl.startsWith('s3://')) photoUrl = placeholderImage;
+
+                let mlBadge = '';
+                if (photo.ml_status === 'done') {
+                    mlBadge = '<span class="position-absolute top-0 end-0 m-2 badge bg-success" style="font-size: 10px;"><i class="fas fa-microchip me-1"></i>AI</span>';
+                } else if (photo.ml_status === 'processing') {
+                    mlBadge = '<span class="position-absolute top-0 end-0 m-2 badge bg-warning" style="font-size: 10px;"><i class="fas fa-spinner fa-spin me-1"></i>ML</span>';
+                }
+
+                return `
+                    <div class="photo-item-premium" style="position: relative;" onclick="window.open('${photoUrl}', '_blank')">
+                        ${mlBadge}
+                        <img src="${photoUrl}" alt="Фото растения" onerror="this.src='${placeholderImage}'">
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRequestInfo(data) {
+            document.getElementById('requestId').textContent = data.id;
+            document.getElementById('clientName').textContent = data.client_name || data.user_name || 'Клиент';
+            document.getElementById('description').textContent = data.description || 'Описание отсутствует';
+
+            const conditions = data.care_conditions || {};
+            const conditionsHtml = [];
+            if (conditions.light) conditionsHtml.push(`<span class="condition-tag-premium"><i class="fas fa-sun me-1"></i>${escapeHtml(conditions.light)}</span>`);
+            if (conditions.watering) conditionsHtml.push(`<span class="condition-tag-premium"><i class="fas fa-tint me-1"></i>${escapeHtml(conditions.watering)}</span>`);
+            if (conditions.soil) conditionsHtml.push(`<span class="condition-tag-premium"><i class="fas fa-mountain me-1"></i>${escapeHtml(conditions.soil)}</span>`);
+            document.getElementById('careConditions').innerHTML = conditionsHtml.length ? conditionsHtml.join('') : '<span class="text-muted">Не указаны</span>';
+
+            renderMlAnalysis(data);
+        }
+
+        function renderMlAnalysis(data) {
+            const mlCard = document.getElementById('mlAnalysisCard');
+            const mlContent = document.getElementById('mlAnalysisContent');
+            const hints = document.getElementById('aiDiagnosisHints');
+
+            if (!mlCard || !mlContent) return;
+
+            console.log('=== ML ANALYSIS DEBUG ===');
+            console.log('Data.photos:', data.photos);
+
+            const analyzedPhotos = (data.photos || []).filter(photo => {
+                const hasMl = photo.ml_status === 'done' && photo.analysis_report;
+                console.log(`Photo ${photo.id}: ml_status=${photo.ml_status}, has_report=${!!photo.analysis_report}, included=${hasMl}`);
+                return hasMl;
+            });
+
+            console.log('Analyzed photos count:', analyzedPhotos.length);
+
+            if (analyzedPhotos.length === 0) {
+                mlCard.style.display = 'none';
+                if (hints) hints.innerHTML = '';
+                return;
+            }
+
+            mlCard.style.display = 'block';
+            let html = '';
+
+            analyzedPhotos.forEach((photo, index) => {
+                let reportHtml = '';
+                if (photo.analysis_report) {
+                    const decodedReport = photo.analysis_report.replace(/\\u[\dA-Fa-f]{4}/g, function(match) {
+                        return String.fromCharCode(parseInt(match.replace(/\\u/g, ''), 16));
+                    });
+                    reportHtml = escapeHtml(decodedReport).replace(/\n/g, '<br>');
+                }
+
+                let diseasesHtml = '';
+                if (photo.primary_diseases && photo.primary_diseases.length) {
+                    diseasesHtml = `
+                        <div class="mt-3">
+                            <strong><i class="fas fa-virus me-1"></i>Предполагаемые болезни:</strong>
+                            <div class="mt-2">
+                                ${photo.primary_diseases.map(d => `<span class="disease-badge">${escapeHtml(d)}</span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                let warningHtml = '';
+                const confidenceMatch = reportHtml.match(/[\d.]+%/);
+                if (confidenceMatch) {
+                    const confidence = parseFloat(confidenceMatch[0]);
+                    if (confidence < 70) {
+                        warningHtml = `
+                            <div class="alert alert-warning mt-2 small py-2">
+                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                Низкая уверенность ML-анализа (${confidence}). Рекомендуется дополнительная проверка.
+                            </div>
+                        `;
+                    }
+                }
+
+                html += `
+                    <div class="ml-card-premium">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <strong class="text-success"><i class="fas fa-robot me-1"></i>Результаты ML-анализа</strong>
+                            ${photo.is_main ? '<span class="badge bg-success">Главное фото</span>' : `<span class="badge bg-secondary">Фото ${index + 1}</span>`}
+                        </div>
+                        <div style="white-space: pre-wrap; font-size: 14px; line-height: 1.6;">${reportHtml || '<em>Анализ выполнен, но нет подробного отчёта</em>'}</div>
+                        ${diseasesHtml}
+                        ${warningHtml}
+                        <hr class="mt-3 mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Это предварительный анализ нейросети. Используйте его как подсказку для постановки профессионального диагноза.
+                        </small>
+                    </div>
+                `;
+            });
+
+            mlContent.innerHTML = html;
+
+            const suggestedDiseases = [...new Set(
+                analyzedPhotos.flatMap(photo => Array.isArray(photo.primary_diseases) ? photo.primary_diseases : [])
+            )].slice(0, 5);
+            if (hints && suggestedDiseases.length) {
+                hints.innerHTML = `
+                    <div class="mb-1"><strong>AI-варианты для быстрого выбора:</strong></div>
+                    <div>
+                        ${suggestedDiseases.map(d => `<button type="button" class="btn btn-sm btn-outline-success me-2 mb-2" onclick="applyAiDiagnosisHint(decodeURIComponent('${encodeURIComponent(d)}'))">${escapeHtml(d)}</button>`).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function applyAiDiagnosisHint(value) {
+            const input = document.getElementById('diagnosisText');
+            if (!input) return;
+            input.value = value;
+            input.focus();
+        }
+
+        async function loadMlAnalysis() {
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/diagnoses/requests/${requestId}/ml-analysis`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const mlCard = document.getElementById('mlAnalysisCard');
+                    const mlContent = document.getElementById('mlAnalysisContent');
+
+                    if (data.has_ml_analysis && data.ml_results && data.ml_results.length > 0) {
+                        mlCard.style.display = 'block';
+                        let html = '';
+                        data.ml_results.forEach(result => {
+                            html += `
+                                <div class="ml-card-premium">
+                                    <strong class="text-success"><i class="fas fa-robot me-1"></i>ML Анализ</strong>
+                                    <div class="mt-2">${escapeHtml(result.analysis_report || 'Нет данных')}</div>
+                                </div>
+                            `;
+                        });
+                        mlContent.innerHTML = html;
+                    } else {
+                        mlCard.style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading ML analysis:', error);
+            }
+        }
+
+        async function loadPhotos() {
+            const container = document.getElementById('photosContainer');
+            container.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-success"></div></div>';
+
+            try {
+                const response = await fetchWithAuth(`${API_BASE}/user/requests/${requestId}/photos`);
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Photos response:', data);
+
+                    const photos = data.photos || [];
+                    const placeholderImage = '/static/placeholder.png';
+
+                    console.log('Photos array:', photos);
+                    console.log('Photos count:', photos.length);
+
+                    if (photos.length === 0) {
+                        container.innerHTML = '<div class="text-center text-muted">Нет фотографий</div>';
+                        return;
+                    }
+
+                    container.innerHTML = photos.map(photo => {
+                        let photoUrl = photo.url || photo.public_url || photo.original_url || photo.s3_url || placeholderImage;
+                        if (photoUrl && photoUrl.startsWith('s3://')) photoUrl = placeholderImage;
+
+                        const mlBadge = photo.ml_status === 'done' ?
+                            '<span class="position-absolute top-0 end-0 m-2 badge bg-success" style="font-size: 10px;"><i class="fas fa-microchip me-1"></i>AI</span>' :
+                            (photo.ml_status === 'processing' ?
+                                '<span class="position-absolute top-0 end-0 m-2 badge bg-warning" style="font-size: 10px;"><i class="fas fa-spinner fa-spin me-1"></i>ML</span>' : '');
+
+                        return `
+                            <div class="photo-item-premium" style="position: relative;" onclick="window.open('${photoUrl}', '_blank')">
+                                ${mlBadge}
+                                <img src="${photoUrl}" alt="Фото растения" onerror="this.src='${placeholderImage}'">
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<div class="text-center text-muted">Не удалось загрузить фото</div>';
+                }
+            } catch (error) {
+                console.error('Error loading photos:', error);
+                container.innerHTML = '<div class="text-center text-muted">Ошибка загрузки фото</div>';
+            }
+        }
+
+        function updateSyncBadge(status) {
+            const badge = document.getElementById('offlineSyncBadge');
+            const text = document.getElementById('offlineSyncText');
+            if (!badge || !text) return;
+            badge.className = 'offline-sync-badge';
+            if (status === 'offline_saved' || status === 'finalize_queued') {
+                badge.classList.add('offline-sync-badge--offline');
+                text.textContent = 'Офлайн — сохранено';
+            } else if (status === 'syncing') {
+                badge.classList.add('offline-sync-badge--syncing');
+                text.textContent = 'Синхронизация...';
+            } else if (status === 'sync_error') {
+                badge.classList.add('offline-sync-badge--error');
+                text.textContent = 'Ошибка синхр.';
+            } else {
+                badge.classList.add(navigator.onLine ? 'offline-sync-badge--online' : 'offline-sync-badge--offline');
+                text.textContent = navigator.onLine ? 'Синхронизировано' : 'Офлайн';
+            }
+        }
+
+        async function initDiagnosisCrdt() {
+            if (!window.PlantCrdtSync || !requestId) return;
+            diagnosisCrdt = new PlantCrdtSync.CrdtSyncClient({
+                apiBase: API_BASE,
+                fetchWithAuth,
+                docType: 'diagnosis_draft',
+                scopeKey: String(requestId),
+                requestId: parseInt(requestId, 10),
+            });
+            diagnosisCrdt.onStatusChange((status) => updateSyncBadge(status));
+            await diagnosisCrdt.init();
+            diagnosisCrdt.bindFields({
+                diagnosis_text: document.getElementById('diagnosisText'),
+                treatment_text: document.getElementById('diagnosisDescription'),
+                treatment_plan: document.getElementById('treatmentPlan'),
+                recommendation: document.getElementById('recommendations'),
+                prevention: document.getElementById('prevention'),
+            });
+            PlantCrdtSync.registerServiceWorker();
+        }
+
+        async function submitDiagnosis() {
+            const diagnosis_text = document.getElementById('diagnosisText').value.trim();
+            const treatment_text = document.getElementById('diagnosisDescription').value.trim();
+
+            if (!diagnosis_text || !treatment_text) {
+                showMessage('Пожалуйста, заполните диагноз и описание', 'danger');
+                return;
+            }
+
+            const submitBtn = document.querySelector('#diagnosisForm .btn-premium');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Сохранение...';
+            submitBtn.disabled = true;
+
+            try {
+                if (diagnosisCrdt) {
+                    await diagnosisCrdt.setField('diagnosis_text', diagnosis_text);
+                    await diagnosisCrdt.setField('treatment_text', treatment_text);
+                    await diagnosisCrdt.setField('treatment_plan', document.getElementById('treatmentPlan').value);
+                    await diagnosisCrdt.setField('recommendation', document.getElementById('recommendations').value);
+                    await diagnosisCrdt.setField('prevention', document.getElementById('prevention').value);
+                }
+
+                if (!navigator.onLine && diagnosisCrdt) {
+                    const result = await diagnosisCrdt.finalizeDiagnosis();
+                    if (result.queued) {
+                        showMessage('Диагноз сохранён локально. Отправится при подключении к сети.', 'success');
+                    }
+                    return;
+                }
+
+                if (diagnosisCrdt && navigator.onLine) {
+                    const finalized = await diagnosisCrdt.finalizeDiagnosis();
+                    if (finalized && !finalized.queued) {
+                        showMessage('Диагноз успешно создан! Перенаправление...', 'success');
+                        setTimeout(() => { window.location.href = `/expert/requests/${requestId}`; }, 1500);
+                        return;
+                    }
+                }
+
+                const diagnosisData = {
+                    diagnosis_text,
+                    treatment_text,
+                    treatment_plan: document.getElementById('treatmentPlan').value,
+                    recommendation: document.getElementById('recommendations').value,
+                    prevention: document.getElementById('prevention').value
+                };
+
+                const response = await fetchWithAuth(`${API_BASE}/diagnoses/requests/${requestId}/diagnosis`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(diagnosisData)
+                });
+
+                if (response.ok) {
+                    showMessage('Диагноз успешно создан! Перенаправление...', 'success');
+                    setTimeout(() => { window.location.href = `/expert/requests/${requestId}`; }, 1500);
+                } else {
+                    const error = await response.json();
+                    showMessage('Ошибка: ' + (error.message || 'Не удалось создать диагноз'), 'danger');
+                }
+            } catch (error) {
+                console.error('Error submitting diagnosis:', error);
+                showMessage('' + (error.message || 'Ошибка подключения к серверу'), 'danger');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showMessage(msg, type) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = msg;
+            msgDiv.className = `alert-premium alert-${type}-premium`;
+            msgDiv.style.display = 'block';
+            setTimeout(() => { msgDiv.style.display = 'none'; }, 4000);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        if (!getToken()) { window.location.href = '/'; }
+        else if (!requestId || isNaN(requestId)) { showMessage('Неверный ID заявки', 'danger'); }
+        else {
+            startRefreshTimer();
+            loadExpertData();
+            loadExpertRating();
+            loadRequestData();
+            initDiagnosisCrdt().catch((e) => console.warn('CRDT init:', e));
+            if (window.RecommendationsWidget && requestId) {
+                new RecommendationsWidget('#recommendationsWidget', {
+                    apiBase: API_BASE,
+                    fetchWithAuth,
+                    requestId: parseInt(requestId, 10),
+                }).load();
+            }
+            window.addEventListener('online', () => {
+                if (diagnosisCrdt) diagnosisCrdt.syncNow();
+                PlantCrdtSync.processPendingFinalizes(fetchWithAuth, API_BASE);
+            });
+        }
+
+</script>
+<script>
+const GL3D = (function () {
+  const m4 = {
+    I() { return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]); },
+    mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k*4+j] * b[i*4+k]; o[i*4+j] = s; } return o; },
+    persp(f, a, n, r) { const t = 1 / Math.tan(f / 2); return new Float32Array([t/a,0,0,0, 0,t,0,0, 0,0,(r+n)/(n-r),-1, 0,0,2*r*n/(n-r),0]); },
+    T(x, y, z) { const m = m4.I(); m[12] = x; m[13] = y; m[14] = z; return m; },
+    rx(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+    ry(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
+    rz(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+    S(x, y, z) { return new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]); }
+  };
+  const VS_M = 'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 uMVP;uniform mat4 uMV;varying vec3 vN;varying vec3 vC;varying float vZ;void main(){vN=(uMV*vec4(n,0.)).xyz;vC=c;vec4 v=uMV*vec4(p,1.);vZ=-v.z;gl_Position=uMVP*vec4(p,1.);}';
+  const FS_M = 'precision mediump float;varying vec3 vN;varying vec3 vC;varying float vZ;uniform vec3 uL;uniform vec3 uFog;uniform vec2 uFR;uniform float uA;void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;float l=max(dot(N,normalize(uL)),0.);float rim=pow(1.-abs(N.z),2.5);vec3 col=vC*(.3+.8*l)+vec3(.5,.85,.65)*rim*.4;float f=clamp((vZ-uFR.x)/(uFR.y-uFR.x),0.,1.);col=mix(col,uFog,f*.7);gl_FragColor=vec4(col,uA);}';
+  const VS_P = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform mat4 uMVP;uniform mat4 uMV;uniform float uK;varying vec4 vC;void main(){vec4 v=uMV*vec4(p,1.);gl_Position=uMVP*vec4(p,1.);gl_PointSize=s*uK/max(-v.z,.1);vC=c;}';
+  const FS_P = 'precision mediump float;varying vec4 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.05,d);gl_FragColor=vec4(vC.rgb,vC.a*a);}';
+  const VS_L = 'attribute vec3 p;attribute vec4 c;uniform mat4 uMVP;varying vec4 vC;void main(){gl_Position=uMVP*vec4(p,1.);vC=c;}';
+  const FS_L = 'precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}';
+
+  function create(cv, o) {
+    o = Object.assign({ fov: 40, dist: 6, light: [.5, .8, .7], fog: [.024, .075, .06], fogR: [4, 9] }, o || {});
+    const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) return null;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
+    const pr = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return p; };
+    const PM = pr(VS_M, FS_M), PP = pr(VS_P, FS_P), PL = pr(VS_L, FS_L);
+    const loc = (p, n) => gl.getUniformLocation(p, n), at = (p, n) => gl.getAttribLocation(p, n);
+    const mkbuf = (arr, dyn) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr instanceof Float32Array ? arr : new Float32Array(arr), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; };
+    const upd = (b, arr) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr instanceof Float32Array ? arr : new Float32Array(arr)); };
+    const api = {
+      gl, m4,
+      mesh(g) { return { k: 'm', n: g.pos.length / 3, p: mkbuf(g.pos), nb: mkbuf(g.nor), c: mkbuf(g.col, true), col: g.col, setColor(rgb) { for (let i = 0; i < this.col.length; i += 3) { this.col[i] = rgb[0]; this.col[i+1] = rgb[1]; this.col[i+2] = rgb[2]; } upd(this.c, this.col); } }; },
+      points(pos, col, size) { return { k: 'p', n: pos.length / 3, p: mkbuf(pos), c: mkbuf(col, true), s: mkbuf(size, true), col, size, push() { upd(this.c, this.col); upd(this.s, this.size); } }; },
+      lines(pos, col) { return { k: 'l', n: pos.length / 3, p: mkbuf(pos), c: mkbuf(col), col }; },
+      render(items, cam) {
+        const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(cv.clientWidth * d)), h = Math.max(1, Math.round(cv.clientHeight * d));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        const P = m4.persp(o.fov * Math.PI / 180, w / h, .1, 60);
+        const G = m4.mul(m4.T(cam.x || 0, cam.y || 0, -(cam.dist || o.dist)), m4.mul(m4.rx(cam.rx || 0), m4.ry(cam.ry || 0)));
+        gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
+        const pass = (kind) => items.forEach(it => {
+          if (it.o.k !== kind) return;
+          const MV = m4.mul(G, it.m || m4.I()), MVP = m4.mul(P, MV), ob = it.o;
+          if (kind === 'm') {
+            gl.useProgram(PM); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniformMatrix4fv(loc(PM, 'uMVP'), false, MVP); gl.uniformMatrix4fv(loc(PM, 'uMV'), false, MV);
+            gl.uniform3fv(loc(PM, 'uL'), o.light); gl.uniform3fv(loc(PM, 'uFog'), o.fog); gl.uniform2fv(loc(PM, 'uFR'), o.fogR); gl.uniform1f(loc(PM, 'uA'), it.a === undefined ? 1 : it.a);
+            [['p', ob.p, 3], ['n', ob.nb, 3], ['c', ob.c, 3]].forEach(([n, b, s]) => { const a = at(PM, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.TRIANGLES, 0, ob.n);
+            ['p', 'n', 'c'].forEach(n => gl.disableVertexAttribArray(at(PM, n)));
+          } else if (kind === 'l') {
+            gl.useProgram(PL); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniformMatrix4fv(loc(PL, 'uMVP'), false, MVP);
+            [['p', ob.p, 3], ['c', ob.c, 4]].forEach(([n, b, s]) => { const a = at(PL, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.LINES, 0, ob.n);
+            ['p', 'c'].forEach(n => gl.disableVertexAttribArray(at(PL, n)));
+          } else {
+            gl.useProgram(PP); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.uniformMatrix4fv(loc(PP, 'uMVP'), false, MVP); gl.uniformMatrix4fv(loc(PP, 'uMV'), false, MV); gl.uniform1f(loc(PP, 'uK'), (h * .016 / (2 * Math.tan(o.fov * Math.PI / 360))) * (it.k || 1));
+            [['p', ob.p, 3], ['c', ob.c, 4], ['s', ob.s, 1]].forEach(([n, b, s]) => { const a = at(PP, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, 0, 0); });
+            gl.drawArrays(gl.POINTS, 0, ob.n);
+            ['p', 'c', 's'].forEach(n => gl.disableVertexAttribArray(at(PP, n)));
+          }
+        });
+        pass('m'); pass('l'); pass('p');
+      },
+      run(cb) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, host = cv.parentElement, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+        let vis = true; const t0 = performance.now();
+        addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); ptr.x = Math.max(-.7, Math.min(.7, (e.clientX - r.left) / r.width - .5)); ptr.y = Math.max(-.7, Math.min(.7, (e.clientY - r.top) / r.height - .5)); }, { passive: true });
+        new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
+        const frame = (t) => { ptr.sx += (ptr.x - ptr.sx) * .06; ptr.sy += (ptr.y - ptr.sy) * .06; cb(t, ptr, reduce); };
+        if (reduce) { new ResizeObserver(() => frame(1.4)).observe(host); frame(1.4); return; }
+        (function loop(now) { if (vis && !document.hidden) frame((now - t0) / 1000); requestAnimationFrame(loop); })(performance.now());
+      }
+    };
+    return api;
+  }
+
+  const G = {
+    fib(n, r) { const a = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), t = i * 2.399963; a.push([Math.cos(t) * rr * r, y * r, Math.sin(t) * rr * r]); } return a; },
+    merge(parts) { const o = { pos: [], nor: [], col: [] }; parts.forEach(p => { for (let i = 0; i < p.pos.length; i++) { o.pos.push(p.pos[i]); o.nor.push(p.nor[i]); o.col.push(p.col[i]); } }); return o; },
+    sphere(r, sg, rg, col, cx, cy, cz, bump) {
+      const o = { pos: [], nor: [], col: [] }; cx = cx || 0; cy = cy || 0; cz = cz || 0;
+      const pt = (i, j) => { const th = i / sg * Math.PI * 2, ph = j / rg * Math.PI, nx = Math.sin(ph) * Math.cos(th), ny = Math.cos(ph), nz = Math.sin(ph) * Math.sin(th), k = r * (1 + (bump ? bump(nx, ny, nz) : 0)); return [nx * k + cx, ny * k + cy, nz * k + cz, nx, ny, nz]; };
+      for (let i = 0; i < sg; i++) for (let j = 0; j < rg; j++) { [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j), pt(i + 1, j + 1), pt(i, j + 1)].forEach(v => { o.pos.push(v[0], v[1], v[2]); o.nor.push(v[3], v[4], v[5]); o.col.push(col[0], col[1], col[2]); }); }
+      return o;
+    },
+    tube(a, b, r1, r2, seg, col) {
+      const o = { pos: [], nor: [], col: [] }, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]) || 1, f = d.map(x => x / L);
+      let u = Math.abs(f[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+      let s = [f[1] * u[2] - f[2] * u[1], f[2] * u[0] - f[0] * u[2], f[0] * u[1] - f[1] * u[0]]; const sl = Math.hypot(...s); s = s.map(x => x / sl);
+      const v = [f[1] * s[2] - f[2] * s[1], f[2] * s[0] - f[0] * s[2], f[0] * s[1] - f[1] * s[0]];
+      const rad = (t) => [s[0] * Math.cos(t) + v[0] * Math.sin(t), s[1] * Math.cos(t) + v[1] * Math.sin(t), s[2] * Math.cos(t) + v[2] * Math.sin(t)];
+      const P = (t, e) => { const q = rad(t), r = e ? r2 : r1, base = e ? b : a; return [base[0] + q[0] * r, base[1] + q[1] * r, base[2] + q[2] * r, q[0], q[1], q[2]]; };
+      for (let i = 0; i < seg; i++) { const t0 = i / seg * Math.PI * 2, t1 = (i + 1) / seg * Math.PI * 2; [P(t0, 0), P(t1, 0), P(t1, 1), P(t0, 0), P(t1, 1), P(t0, 1)].forEach(q => { o.pos.push(q[0], q[1], q[2]); o.nor.push(q[3], q[4], q[5]); o.col.push(col[0], col[1], col[2]); }); }
+      return o;
+    },
+    star(R, r, depth, col, n) {
+      n = n || 5; const o = { pos: [], nor: [], col: [] }, pts = [];
+      for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, k = i % 2 ? r : R; pts.push([Math.cos(a) * k, Math.sin(a) * k]); }
+      const add = (p, nn) => { o.pos.push(p[0], p[1], p[2]); o.nor.push(nn[0], nn[1], nn[2]); o.col.push(col[0], col[1], col[2]); }, h = depth / 2;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        add([0, 0, h], [0, 0, 1]); add([a[0], a[1], h], [0, 0, 1]); add([b[0], b[1], h], [0, 0, 1]);
+        add([0, 0, -h], [0, 0, -1]); add([b[0], b[1], -h], [0, 0, -1]); add([a[0], a[1], -h], [0, 0, -1]);
+        const ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey), nn = [ey / l, -ex / l, 0];
+        add([a[0], a[1], h], nn); add([a[0], a[1], -h], nn); add([b[0], b[1], -h], nn);
+        add([a[0], a[1], h], nn); add([b[0], b[1], -h], nn); add([b[0], b[1], h], nn);
+      }
+      return o;
+    },
+    ln(pairs, rgba) { const pos = [], col = []; pairs.forEach(p => { pos.push(...p[0], ...p[1]); col.push(...rgba, ...rgba); }); return { pos, col }; }
+  };
+  return { create, m4, G };
+})();
+
+const SAGE = [.62, .77, .67], MINT = [.81, .91, .84];
+function sceneHelix(cv, getFilled) {
+  const g = GL3D.create(cv, { fov: 34, dist: 7.6, fogR: [5.5, 10] }); if (!g) return false;
+  const N = 48, Rr = .66, H = 3.7, A = [], B = [], parts = [];
+  for (let i = 0; i < N; i++) { const y = (i / (N - 1) - .5) * H, th = i * .42; A.push([Math.cos(th) * Rr, y, Math.sin(th) * Rr]); B.push([-Math.cos(th) * Rr, y, -Math.sin(th) * Rr]); }
+  for (let i = 0; i < N; i++) {
+    parts.push(GL3D.G.sphere(.078, 9, 6, [.56, .74, .63], A[i][0], A[i][1], A[i][2]), GL3D.G.sphere(.078, 9, 6, [.78, .9, .83], B[i][0], B[i][1], B[i][2]));
+    if (i < N - 1) { parts.push(GL3D.G.tube(A[i], A[i + 1], .024, .024, 5, [.4, .6, .5]), GL3D.G.tube(B[i], B[i + 1], .024, .024, 5, [.55, .72, .62])); }
+    if (i % 2 === 0) parts.push(GL3D.G.tube(A[i], B[i], .011, .011, 4, [.26, .4, .33]));
+  }
+  const body = g.mesh(GL3D.G.merge(parts)), keys = [6, 16, 26, 35, 43], rungs = keys.map(i => g.mesh(GL3D.G.tube(A[i], B[i], .05, .05, 8, [.24, .36, .3])));
+  const gp = [], gc = [], gs = []; keys.forEach(i => { [A[i], B[i], [0, A[i][1], 0]].forEach(p => { gp.push(...p); gc.push(.85, 1, .9, 0); gs.push(11); }); });
+  const glow = g.points(gp, gc, gs), last = [];
+  g.run((t, p) => {
+    const f = getFilled();
+    keys.forEach((i, k) => { const on = !!f[k]; if (last[k] !== on) { last[k] = on; rungs[k].setColor(on ? [.88, 1, .92] : [.24, .36, .3]); for (let j = 0; j < 3; j++) glow.col[(k * 3 + j) * 4 + 3] = on ? (j === 2 ? .6 : .4) : 0; glow.push(); } });
+    const m = GL3D.m4.mul(GL3D.m4.rz(.34), GL3D.m4.ry(t * .5));
+    g.render([{ o: body, m }, ...rungs.map(o => ({ o, m })), { o: glow, m }], { rx: .12 + p.sy * .4, ry: p.sx * 1.0, dist: 7.6 });
+  });
+  return true;
+}
+
+(function(){const ids=['diagnosisText','diagnosisDescription','treatmentPlan','recommendations','prevention'];
+const f=()=>ids.map(i=>{const e=document.getElementById(i);return !!(e&&e.value.trim().length>=3)});
+const cv=document.getElementById('gl');if(!sceneHelix(cv,f))cv.parentElement.classList.add('nogl');
+setInterval(()=>{const c=document.getElementById('hxc');if(c)c.textContent=f().filter(Boolean).length;},400);})();
+</script>
+<script src="/templates/common.js"></script>
+</body>
+</html>
